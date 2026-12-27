@@ -27,3 +27,9 @@ Install with pnpm exec playwright install chromium firefox webkit --only-shell. 
 The original eight unit cases and 21 public scenarios remain. Thirteen new unit cases cover branding, controls, accessible fields, announcements, pricing, bounds and token configuration. Two more public scenarios check the direct showcase 404, sitemap, axe, local SVG safety and stable reduced-motion identity. Each of the three engines runs 23 public scenarios. The showcase suite checks all chapters, keyboard selection, focus, dialogs, drawers, quantity bounds, tooltip dismissal and static replay. These engines emulate viewport sizes. WebKit is not a physical iPhone or desktop Safari.
 
 A fresh pre-change mobile production Lighthouse baseline recorded 100 in all four categories, 1.6 s LCP, zero CLS and 153,089 transferred script bytes. Compare repeated lab observations separately from field data.
+
+### Phase 1 release evidence
+
+The ee1b3a1 release passed 21 unit cases, 69 production-build browser cases, 18 development showcase cases and 69 public browser cases. Each engine ran the same 23 public and six showcase scenarios. The 404 return link uses an explicit zero tab index for consistent WebKit keyboard navigation. The gallery waits for hydration before triggering Escape. Chrome at 200% zoom reflowed the public page into 709 CSS pixels with no horizontal overflow.
+
+The post-change mobile Lighthouse run returned 100 for performance, accessibility, best practices and SEO, 1.6 s LCP and zero CLS. Script transfer rose from 153,089 to 153,891 bytes and stylesheet transfer from 3,327 to 5,782 bytes. The font payload stayed at 28,373 bytes. The hero file remained unchanged. The production route manifest excluded the showcase and direct access returned 404. These lab observations do not measure field INP.

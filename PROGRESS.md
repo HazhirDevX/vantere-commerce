@@ -1,15 +1,17 @@
 # VANTÈRE progress
 
-| Area              | State                                                            |
-| ----------------- | ---------------------------------------------------------------- |
-| Current milestone | Foundation and visual identity                                   |
-| Completed         | Phase 0 initialization, documentation, CI, launch and deployment |
-| In progress       | Phase 1 release verification                                     |
-| Blocked           | None for Phase 0                                                 |
-| Remaining         | Phases 2–19 planned in [ROADMAP.md](ROADMAP.md)                  |
-| Next              | Phase 2 — Product Identity and Asset Creation, pending approval  |
+| Area              | State                                                           |
+| ----------------- | --------------------------------------------------------------- |
+| Current milestone | Foundation and visual identity                                  |
+| Completed         | Phases 0 and 1 · foundation, identity and design system         |
+| In progress       | None                                                            |
+| Blocked           | None                                                            |
+| Remaining         | Phases 2–19 planned in [ROADMAP.md](ROADMAP.md)                 |
+| Next              | Phase 2 — Product Identity and Asset Creation, pending approval |
 
-## Phase 1 work
+## Phase 1 release
+
+[Implementation ee1b3a1](https://github.com/HazhirDevX/vantere-commerce/commit/ee1b3a1a415ffd35e504bd55e167c2d98e0a095f) passed [Quality](https://github.com/HazhirDevX/vantere-commerce/actions/runs/52045040794) and reached production on dpl_9gmsiMPk9jjWoEmpKdCPm5eYNMEM. All 69 public cases passed across Chromium, Firefox and WebKit. See TESTING.md for measurements and limitations.
 
 The suspended-cut identity, twelve-chapter local showcase, reusable components, brand kit sources and three-engine QA matrix are implemented. Large PDF, ZIP and capture deliverables remain outside the app.
 
