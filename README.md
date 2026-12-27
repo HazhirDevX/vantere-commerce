@@ -1,0 +1,49 @@
+# VANTÈRE
+
+_Leave an Invisible Signature._
+
+[Production](https://vantere-commerce.vercel.app) · [Quality runs](https://github.com/HazhirDevX/vantere-commerce/actions/workflows/quality.yml) · [Roadmap](ROADMAP.md) · [Progress](PROGRESS.md)
+
+A fictional fine-fragrance concept by **Hazhir Aso**. Phase 0 publishes a responsive Coming Soon experience with an original bottle study, local fonts, accessible motion, share metadata and custom recovery states. No products are for sale.
+
+The long-term goal is to connect interactive product discovery and sandbox commerce with inventory, business reporting and a safe portfolio demo.
+
+## Run locally
+
+Use Node 24 and pnpm 10.34.10. From a fresh checkout run
+
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open http://localhost:3000. No credentials are required. Copy .env.example to .env.local only for overrides. NEXT_PUBLIC_APP_URL changes the absolute metadata origin. Leave future service fields empty.
+
+## Commands
+
+| pnpm script                       | Purpose                                            |
+| --------------------------------- | -------------------------------------------------- |
+| dev                               | Development server                                 |
+| build / start                     | Compile then serve the production app              |
+| lint / lint:fix                   | Check rules or apply safe fixes                    |
+| typecheck                         | Generate route types and check TypeScript          |
+| format / format:check             | Write or verify Prettier formatting                |
+| test / test:watch / test:coverage | Run Vitest once, interactively or with V8 coverage |
+| test:e2e                          | Exercise an existing production build or SMOKE_URL |
+| check                             | Run every local release gate                       |
+
+Install Chromium with `pnpm exec playwright install chromium --only-shell`, then run `pnpm check`. Push verified changes to main for automatic Vercel production deployment. Check the deployed SHA and run the public tests in [Deployment](DEPLOYMENT.md).
+
+## Repository map
+
+This Next.js 16 modular monolith uses React 19, TypeScript 6 and Tailwind 4. The App Router composes server-rendered HTML with a small client visibility listener.
+
+- src/app contains the storefront route group, root layout, metadata, global styles and recovery states.
+- src/config owns typed public settings. src/components holds reusable behavior.
+- src/fonts contains local WOFF2 files and licenses. public/brand holds the original generated artwork.
+- tests/unit and tests/e2e cover rendering, configuration, accessibility and public responses. .github holds automation and the review template.
+
+## Engineering guides
+
+[Agent workflow](AGENTS.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN_SYSTEM.md) · [Database](DATABASE.md) · [API](API.md) · [Security](SECURITY.md) · [Testing](TESTING.md) · [Change history](CHANGELOG.md)

@@ -1,0 +1,36 @@
+# Application architecture
+
+One Next.js deployment keeps type contracts, releases and operations together while domains evolve. Phase 0 has one public page. Static generation with daily revalidation keeps the UTC copyright current without a per-request database. The first visit after expiration may receive cached markup.
+
+```mermaid
+flowchart LR
+  Git[GitHub main] --> QA[GitHub Actions]
+  Git --> Build[Vercel Next build]
+  Build --> Edge[Cached HTML and assets]
+  Edge --> Browser
+  Browser --> Visibility[Pause CSS when hidden]
+```
+
+The layout loads fonts and sharing metadata. The storefront server component reads validated configuration and emits semantic markup with responsive next/image sources. Only visibility tracking and interactive failure recovery need client code. CSS supplies a static baseline.
+
+## Planned layers
+
+```mermaid
+flowchart TD
+  UI[Storefront, account, admin] --> Entry[Server components, actions and route handlers]
+  Entry --> Guard[Validate and authorize]
+  Guard --> Domain[Feature services]
+  Domain --> Repo[Prisma repositories]
+  Repo --> DB[(Neon PostgreSQL)]
+  DB --> Outbox[Transactional outbox]
+  Outbox --> Worker[Retryable jobs]
+  Worker --> Mail[Resend]
+  Domain --> Media[Cloudinary]
+  Domain --> Pay[Stripe sandbox]
+```
+
+- Add authentication route groups, account, admin and api only with working handlers. Auth.js resolves sessions at entry. Services verify permissions and record ownership on every read and mutation. Keep secrets and Prisma server-only. Server components call services directly to avoid internal HTTP round trips.
+- Create src/features modules as capabilities arrive. Products and collections own catalog facts. Cart and checkout request availability from inventory. Orders own snapshots and fulfillment. Payments reconcile signed events. Customers, authentication, discounts, reviews, recommendations, gifts, analytics, notifications and content each own their rules. Cross-domain writes go through explicit service methods.
+- Keep reusable UI, layout, storefront and dashboard presentation separate from services. Introduce hooks, stores, validators, emails, styles, i18n and provider adapters only with real consumers. Reserve public/models and textures for compressed static assets. Validate managed uploads server-side and persist media IDs and attribution.
+- Use Prisma migrations under prisma/migrations from Phase 5. Atomically write order events and outbox entries. Workers claim jobs with leases, deduplicate by event key, retry with backoff and quarantine persistent failures. Scale workers independently when queue latency justifies it. Index measured slow queries before adding Redis.
+- Consider Lucide, clsx and tailwind-merge for Phase 1 controls, Motion for transitions, GSAP and ScrollTrigger plus Three.js, React Three Fiber and Drei for Phase 4. Load viewers on demand. Add Zod at external boundaries, Zustand for shared client state and React Hook Form with resolvers for complex forms when needed. Keep pricing authoritative on the server.
