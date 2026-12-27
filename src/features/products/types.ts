@@ -152,3 +152,25 @@ export interface Catalog {
     }[];
   };
 }
+type Rendition = { file: string; width: number; height: number; bytes: number };
+export type Photo = ProductAsset &
+  Rendition & {
+    group: "noctis" | "obscura" | "imperium" | "collection";
+    productIds: readonly string[];
+    role: "campaign";
+    category: string;
+    order: number;
+    angle: string;
+    ratio: string;
+    nativeWidth: number;
+    nativeHeight: number;
+    masterBytes: number;
+    rawBytes: number;
+    description: string;
+    reference: readonly string[];
+    completion: "Complete";
+    status: "Optimized";
+    path: string;
+    format: "webp";
+    renditions: readonly [Rendition, Rendition, Rendition];
+  };

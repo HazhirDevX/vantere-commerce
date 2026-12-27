@@ -20,9 +20,6 @@ The authoritative [manifest](../../src/features/products/data/assets.ts) include
 | study-detail          | vnt-01  | drawing   | docs/products/references/detail.svg | 2943   | Concept   | Reviewed |
 | study-sizes           | vnt-01  | drawing   | docs/products/references/sizes.svg  | 9627   | Concept   | Reviewed |
 | study-views           | vnt-01  | drawing   | docs/products/references/views.svg  | 7799   | Concept   | Reviewed |
-| campaign-noctis       | vnt-01  | campaign  | Pending                             | —      | Planned   | Pending  |
-| campaign-obscura      | vnt-02  | campaign  | Pending                             | —      | Planned   | Pending  |
-| campaign-imperium     | vnt-03  | campaign  | Pending                             | —      | Planned   | Pending  |
 | campaign-eclat        | vnt-04  | campaign  | Pending                             | —      | Planned   | Pending  |
 | campaign-lumiere      | vnt-05  | campaign  | Pending                             | —      | Planned   | Pending  |
 | campaign-neige        | vnt-06  | campaign  | Pending                             | —      | Planned   | Pending  |
@@ -34,3 +31,7 @@ The authoritative [manifest](../../src/features/products/data/assets.ts) include
 | campaign-ambre-no-9   | vnt-12  | campaign  | Pending                             | —      | Planned   | Pending  |
 
 Original generated panels and editable imprints travel in the separate owner archive. Keep masters out of public and Git. Recalculate bytes and dimensions on every replacement.
+
+## Published to the development lab
+
+The [typed photography ledger](../../src/features/products/data/photography.ts) replaces three future campaign slots with 35 reviewed records in the main asset array. The table above retains the original studies and nine outstanding products. For group shots productId identifies the lead NOCTIS and productIds contains all three members. Use group for gallery membership. Each record lists source and final byte counts, native dimensions, references, placement and three renditions. See the [optimization ledger](photography/OPTIMIZATION_REPORT.md).

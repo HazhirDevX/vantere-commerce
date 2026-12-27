@@ -15,7 +15,7 @@ The launch artwork uses fluted amber walls, a cylindrical brushed cap and a shaf
 | Suspended Sculpture    | 9        | 9      | 10          | 10          | 8           | 6        | 6         | 6            | 82.5  |
 | Timeless Maison        | 8        | 10     | 7           | 8           | 9           | 8        | 9         | 8            | 83.5  |
 
-Each editorial rating runs to ten. Multiply by each percentage weight in points, sum and divide by ten for a score out of 100. A wins provisionally. Its clear writing field and repeated step read at small sizes. A straight insert can serve every collection. Reserve the cut for crown, heel and a sliver of metal. B has the strongest silhouette but its converging walls shrink the text area and complicate the insert and refraction. C has the richest curved highlights but the round shoulders and disk read closer to familiar vintage forms.
+Each editorial rating runs to ten. Multiply by each percentage weight in points, sum and divide by ten for a score out of 100. The owner approved Concept A as the permanent Architectural Monolith in Phase 2.4. B and C remain historical studies. See the [authoritative photographic fronts](photography/LES_OMBRES.md). Its clear writing field and repeated step read at small sizes. A straight insert can serve every collection. Reserve the cut for crown, heel and a sliver of metal. B has the strongest silhouette but its converging walls shrink the text area and complicate the insert and refraction. C has the richest curved highlights but the round shoulders and disk read closer to familiar vintage forms.
 
 ## Authoritative envelope
 
