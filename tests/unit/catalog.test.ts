@@ -72,7 +72,7 @@ describe("Fragrance catalog", () => {
     expect(c.notes.every((n) => api.getProductsByNote(n.id).length)).toBe(true);
   });
   it("distinguishes real artwork from planned campaigns", () => {
-    expect(c.assets.filter((a) => a.status === "Planned")).toHaveLength(9);
+    expect(c.assets.filter((a) => a.status === "Planned")).toHaveLength(6);
     for (const a of c.assets) {
       if (a.status === "Planned") {
         expect(a.path).toBeNull();

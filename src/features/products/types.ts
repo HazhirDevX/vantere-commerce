@@ -155,7 +155,14 @@ export interface Catalog {
 type Rendition = { file: string; width: number; height: number; bytes: number };
 export type Photo = ProductAsset &
   Rendition & {
-    group: "noctis" | "obscura" | "imperium" | "collection";
+    group:
+      | "noctis"
+      | "obscura"
+      | "imperium"
+      | "eclat"
+      | "lumiere"
+      | "neige"
+      | "collection";
     productIds: readonly string[];
     role: "campaign";
     category: string;
@@ -168,6 +175,12 @@ export type Photo = ProductAsset &
     rawBytes: number;
     description: string;
     reference: readonly string[];
+    rawWidth?: number;
+    rawHeight?: number;
+    whitePercent?: number;
+    colorProfile?: string;
+    review?: string;
+    limitations?: string;
     completion: "Complete";
     status: "Optimized";
     path: string;

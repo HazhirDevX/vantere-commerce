@@ -20,9 +20,6 @@ The authoritative [manifest](../../src/features/products/data/assets.ts) include
 | study-detail          | vnt-01  | drawing   | docs/products/references/detail.svg | 2943   | Concept   | Reviewed |
 | study-sizes           | vnt-01  | drawing   | docs/products/references/sizes.svg  | 9627   | Concept   | Reviewed |
 | study-views           | vnt-01  | drawing   | docs/products/references/views.svg  | 7799   | Concept   | Reviewed |
-| campaign-eclat        | vnt-04  | campaign  | Pending                             | —      | Planned   | Pending  |
-| campaign-lumiere      | vnt-05  | campaign  | Pending                             | —      | Planned   | Pending  |
-| campaign-neige        | vnt-06  | campaign  | Pending                             | —      | Planned   | Pending  |
 | campaign-azure        | vnt-07  | campaign  | Pending                             | —      | Planned   | Pending  |
 | campaign-verde        | vnt-08  | campaign  | Pending                             | —      | Planned   | Pending  |
 | campaign-santal-vii   | vnt-09  | campaign  | Pending                             | —      | Planned   | Pending  |
@@ -34,4 +31,6 @@ Original generated panels and editable imprints travel in the separate owner arc
 
 ## Published to the development lab
 
-The [typed photography ledger](../../src/features/products/data/photography.ts) replaces three future campaign slots with 35 reviewed records in the main asset array. The table above retains the original studies and nine outstanding products. For group shots productId identifies the lead NOCTIS and productIds contains all three members. Use group for gallery membership. Each record lists source and final byte counts, native dimensions, references, placement and three renditions. See the [optimization ledger](photography/OPTIMIZATION_REPORT.md).
+The [typed photography ledger](../../src/features/products/data/photography.ts) replaces three future campaign slots with 35 reviewed records in the main asset array. The table above retains the original studies and six outstanding products. For group shots productId identifies the lead NOCTIS and productIds contains all three members. Use group for gallery membership. Each record lists source and final byte counts, native dimensions, references, placement and three renditions. See the [optimization ledger](photography/OPTIMIZATION_REPORT.md).
+
+The [La Lumière ledger](../../src/features/products/data/light-photography.ts) adds another 35 records. Group frames reference ÉCLAT first and list all three IDs. Scope group by collectionId. See [light delivery](photography/LIGHT_OPTIMIZATION.md) for raw canvas and final framing differences.
