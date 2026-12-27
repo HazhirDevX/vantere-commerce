@@ -23,7 +23,7 @@
 .lab .heroPrint img {
   height: clamp(20rem, 54vw, 42rem);
 }
-.lab #campaign .heroPrint img {
+.lab :is(#campaign, #light-campaign) .heroPrint img {
   height: auto;
   max-height: 76svh;
 }
@@ -109,5 +109,25 @@ body:has(.exhibit dialog[open]) {
 @media (max-height: 480px) {
   .transport {
     margin: 0;
+  }
+}
+.lab [data-theme="light"] {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+.lab [data-theme="light"] .heroPrint {
+  background: var(--surface);
+}
+.lab #light-campaign {
+  margin-bottom: var(--space-7);
+}
+.lab .heroPrint span[role="status"] {
+  position: static;
+  display: block;
+  padding: 3rem 1rem;
+}
+@media (min-width: 75rem) {
+  .lab #lineup .proofs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

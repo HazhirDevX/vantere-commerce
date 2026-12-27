@@ -1,3 +1,4 @@
+import { lightPhotography } from "@/features/products/data/light-photography";
 import { readFileSync } from "node:fs";
 import Image from "next/image";
 import { BrandLogo, BrandMonogram } from "@/components/brand";
@@ -54,7 +55,10 @@ export function ProductLab() {
         <nav aria-label="Studies">
           {[
             ...collections.map((c) => [c.slug, c.name]),
-            ["campaign", "Campaign"],
+            ["campaign", "Dark campaign"],
+            ["light-campaign", "Light campaign"],
+            ["lineup", "Six fronts"],
+            ["light-comparison", "Light studies"],
             ["comparison", "Compare"],
             ["library", "Notes"],
             ["studies", "Bottle"],
@@ -69,7 +73,7 @@ export function ProductLab() {
       </header>
       <section className="spread">
         <div>
-          <small>PRIVATE EDITION / 02.4</small>
+          <small>PRIVATE EDITION / 02.5</small>
           <h1 className="type-display-lg">
             Twelve
             <br />
@@ -95,7 +99,11 @@ export function ProductLab() {
         />
       </section>
       {collections.map((c, i) => (
-        <section id={c.slug} key={c.id}>
+        <section
+          id={c.slug}
+          key={c.id}
+          data-theme={c.id === "col-02" ? "light" : undefined}
+        >
           <div className="spread">
             <div>
               <small>
@@ -109,16 +117,41 @@ export function ProductLab() {
               <Palette colors={c.palette} />
             </div>
           </div>
+          {c.id === "col-02" && (
+            <div id="light-campaign">
+              <nav aria-label="La Lumière studies">
+                {getProductsByCollection(c.id).map((p) => (
+                  <a key={p.id} href={"#" + p.slug}>
+                    {p.name}
+                  </a>
+                ))}
+                <a href="#light-comparison">Compare photographs</a>
+                <a href="#campaign">Les Ombres</a>
+              </nav>
+              <Gallery
+                photos={lightPhotography.filter(
+                  (p) => p.group === "collection",
+                )}
+                title="La Lumière"
+              />
+            </div>
+          )}
           {getProductsByCollection(c.id).map((p) => (
             <article key={p.id} id={p.slug} className="spread">
               <div>
-                {c.id === "col-01" ? (
+                {c.id === "col-01" || c.id === "col-02" ? (
                   <>
                     <Gallery
                       title={p.name}
-                      photos={photography.filter((a) => a.group === p.slug)}
+                      photos={(c.id === "col-01"
+                        ? photography
+                        : lightPhotography
+                      ).filter((a) => a.group === p.slug)}
                     />
                     <p>
+                      {p.bottle.glass} glass · {p.bottle.capMaterial} cap ·{" "}
+                      {p.bottle.collar} collar
+                      <br />
                       {p.packaging.texture} · {p.packaging.structure}
                     </p>
                   </>
@@ -140,7 +173,7 @@ export function ProductLab() {
                   </div>
                 )}
                 <small>
-                  {c.id === "col-01"
+                  {c.id === "col-01" || c.id === "col-02"
                     ? "10 photographs / Reviewed"
                     : "Colour study / Photography planned"}
                 </small>
@@ -208,6 +241,11 @@ export function ProductLab() {
         </section>
       ))}
       <Comparison photos={photography} />
+      <Comparison photos={lightPhotography} mode="light" />
+      <Comparison
+        photos={[...photography, ...lightPhotography]}
+        mode="lineup"
+      />
       <section id="library">
         <small>Olfactory index / Fictional accords</small>
         <h2 className="type-h1">Notes</h2>
@@ -256,7 +294,7 @@ export function ProductLab() {
       </section>
       <section id="index">
         <h2 className="type-h1">Asset register</h2>
-        <p>16 studies · 35 photographs reviewed · 9 campaigns planned</p>
+        <p>16 studies · 70 photographs reviewed · 6 campaigns planned</p>
         {assets.map((a) => (
           <div className="rating" key={a.id}>
             <span>{a.id}</span>

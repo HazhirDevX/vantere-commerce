@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 2.5 — La Lumière
+
+Added 35 digital images, 105 WebP renditions, material guides, light galleries, eight comparisons and a six-fragrance lineup. Extended the existing catalog and development media allowlist. Kept the public launch experience unchanged.
+
 ## Phase 1 — Brand identity and design system
 
 - Replaced the temporary emblem and lettering with original SVG masters, application icons and a social image while retaining the launch artwork.

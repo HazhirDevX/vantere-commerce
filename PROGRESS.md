@@ -1,16 +1,20 @@
 # VANTÈRE progress
 
-Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. Phase 2.5 awaits separate instructions. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
+Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. The 35 [La Lumière images](docs/products/photography/LA_LUMIERE.md) use the same bottle. Phase 2.6 awaits authorization. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
 
 - Phase 2.1 — Fragrance Collection Architecture · Complete
 - Phase 2.2 — Product Information and Structured Catalog · Complete
 - Phase 2.3 — Master Bottle Design and Packaging Architecture · Complete
 - Phase 2.4 — Les Ombres Product Photography · Complete
-- Phase 2.5 — La Lumière Product Photography · Pending
+- Phase 2.5 — La Lumière Product Photography · Complete
 - Phase 2.6 — Les Éléments Product Photography · Pending
 - Phase 2.7 — Les Passions Product Photography · Pending
 - Phase 2.8 — Cinematic Campaigns and Homepage Assets · Pending
 - Phase 2.9 — Asset Optimization and Final Verification · Pending
+
+## Phase 2.5 verification
+
+Starting point 4a34fbd passed 28 unit, 75 public and 30 studio checks. Local verification passed 30 unit and component cases, 78 production browser cases and 33 studio cases. All 70 compositions and 210 WebPs are registered. The author archive preserves originals, vector imprints, drawings and delivery measurements. Studio review covers touch, keyboard, contrast, zoom and six fronts. See TESTING.md and the separate verification report for the release evidence.
 
 ## Phase 1 release
 

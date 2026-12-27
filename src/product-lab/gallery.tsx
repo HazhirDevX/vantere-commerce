@@ -109,8 +109,10 @@ export function Gallery({
       </div>
       <p className="type-caption">{current.description}</p>
       <small>
-        {current.ratio} · {current.nativeWidth} × {current.nativeHeight} native
-        · {current.width} × {current.height} WebP · {current.status}
+        {current.ratio} · {current.rawWidth ?? current.nativeWidth} ×{" "}
+        {current.rawHeight ?? current.nativeHeight} native · {current.width} ×{" "}
+        {current.height} WebP · {current.status} · {current.angle} ·{" "}
+        {Math.round(current.bytes / 1024)} KiB
       </small>
       <dialog
         ref={ref}
@@ -132,12 +134,37 @@ export function Gallery({
     </div>
   );
 }
-export function Comparison({ photos }: { photos: readonly Photo[] }) {
+export function Comparison({
+  photos,
+  mode = "dark",
+}: {
+  photos: readonly Photo[];
+  mode?: "dark" | "light" | "lineup";
+}) {
+  const light = mode === "light",
+    lineup = mode === "lineup";
+  const orders = lineup
+    ? [1]
+    : light
+      ? [1, 2, 3, 4, 6, 7, 8, 9]
+      : [1, 3, 4, 6, 9];
   return (
-    <section id="comparison">
-      <small>Les Ombres / Alignment</small>
-      <h2 className="type-h2">Across the collection</h2>
-      {[1, 3, 4, 6, 9].map((no) => {
+    <section
+      id={lineup ? "lineup" : light ? "light-comparison" : "comparison"}
+      data-theme={light ? "light" : undefined}
+    >
+      <small>
+        {lineup
+          ? "Les Ombres × La Lumière"
+          : light
+            ? "La Lumière"
+            : "Les Ombres"}{" "}
+        / Alignment
+      </small>
+      <h2 className="type-h2">
+        {lineup ? "One silhouette, six finishes" : "Across the collection"}
+      </h2>
+      {orders.map((no) => {
         const set = photos.filter(
           (p) => p.group !== "collection" && p.order === no,
         );
@@ -148,13 +175,20 @@ export function Comparison({ photos }: { photos: readonly Photo[] }) {
               {set.map((p) => (
                 <figure key={p.id}>
                   <Print photo={p} />
-                  <figcaption>{p.group}</figcaption>
+                  <figcaption>
+                    {p.group === "eclat"
+                      ? "ÉCLAT"
+                      : p.group === "lumiere"
+                        ? "LUMIÈRE"
+                        : p.group}
+                  </figcaption>
                 </figure>
               ))}
             </div>
           </div>
         );
       })}
+      <a href="#folio">Return to contents ↑</a>
     </section>
   );
 }

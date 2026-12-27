@@ -41,3 +41,9 @@ The unchanged baseline passed 21 unit, 69 public and 18 development cases. Five 
 ## Phase 2.4 photography checks
 
 The pre-change baseline passed 26 unit, 72 public and 24 studio cases. Check 28 unit, 75 production and 30 development cases with the same two commands. OMBRES_DIR optionally saves six Chromium inspection captures. Verify all 105 WebP files by headers and unique digests. The browser suite exercises thumbnail choice, arrows, focus return, touch controls, zoom, keyboard dismissal, axe, unavailable files and production 404s. Force off-screen lazy images to load only in the decode and capture tests. See docs/products/photography/OPTIMIZATION_REPORT.md for aspect tolerances. Repeat against production with SMOKE_URL.
+
+## Phase 2.5 photography checks
+
+Run pnpm check for formatting, ESLint, type checking, 30 unit and component checks, the production build and 78 public browser cases. The new cases test both manifests, per-format dimensions, 210 distinct WebP digests and development route isolation. A missing file fails the read. Duplicate encodings fail the digest count. Visual review separately checks composition.
+
+Run pnpm test:studio for 33 cases in Chromium, Firefox and WebKit. LIGHT_DIR optionally captures the campaign, three articles, comparisons and mobile controls. Test 17 widths and use the touch, keyboard, axe and image decode checks. Use SMOKE_URL to repeat the public suite on the production alias. Verify release SHA and status separately from public behavior.

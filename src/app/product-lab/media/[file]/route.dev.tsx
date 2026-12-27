@@ -1,13 +1,10 @@
+import { lightPhotography } from "@/features/products/data/light-photography";
 import { readFile } from "node:fs/promises";
 import { photography } from "@/features/products/data/photography";
 const paths = new Map(
-  photography.flatMap((p) =>
+  [...photography, ...lightPhotography].flatMap((p) =>
     p.renditions.map(
-      (r) =>
-        [
-          r.file,
-          "docs/products/photography/" + p.group + "/" + r.file,
-        ] as const,
+      (r) => [r.file, p.path.slice(0, -p.file.length) + r.file] as const,
     ),
   ),
 );
