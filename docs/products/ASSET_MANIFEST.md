@@ -35,3 +35,7 @@ The [La Lumière ledger](../../src/features/products/data/light-photography.ts) 
 [Les Éléments](../../src/features/products/data/elements-photography.ts) contributes 35 more rows via the [combined ledger](../../src/features/products/data/all-photography.ts). The three product IDs are vnt-07 through vnt-09. Group rows carry all three, with AZURE as the primary ID. The original, branded and delivery dimensions are distinct. The four framing records use image-relative percentages. See [optimization](photography/LES_ELEMENTS_OPTIMIZATION.md).
 
 [Les Passions](../../src/features/products/data/passions-photography.ts) replaces the three planned slots with 30 individual and five collection photographs for vnt-10 through vnt-12. Every row carries focus and bounds. Four heroes also record safe areas. The generationRecord path resolves inside the owner master ZIP. [Delivery details](photography/LES_PASSIONS_OPTIMIZATION.md) include source dimensions. The combined registry contains 140 compositions and 420 responsive files.
+
+## Phase 2.8 · Cinematic campaigns
+
+The [cinematic selection](../cinematic/ASSET_AUDIT.md) references existing IDs. Eighteen additional studies have 54 derivatives under docs/cinematic/media and remain separate from the 140 product compositions.

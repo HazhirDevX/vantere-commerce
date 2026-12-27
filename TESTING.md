@@ -57,3 +57,7 @@ Run pnpm test:studio for 39 cases. Set ELEMENTS_DIR to capture the collection, p
 ## Phase 2.7
 
 Run pnpm check for formatting, lint, strict TypeScript, 34 unit cases, the build and 84 production browser cases. Run pnpm test:studio for 48 studio cases. Set PASSIONS_DIR to capture Chromium views. The tests cover all twelve galleries and twenty group frames, 420 unique file digests, dimensions, archive filtering and recovery, keyboard and touch events. On the public host check gallery isolation, console, first-party requests and fifteen screenshots against the preceding release. Mobile Lighthouse is a lab measurement.
+
+## Phase 2.8 · Cinematic campaigns
+
+Run `pnpm check` and `pnpm test:studio` separately. The cinematic tests cover metadata, image integrity, keyboard use, framing, reduced motion, axe and production exclusion. Inspect private review boards independently.

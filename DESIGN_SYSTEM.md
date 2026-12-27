@@ -47,3 +47,7 @@ Use a real link for a destination and a button for an action. Avoid clickable di
 ## Fragrance studies
 
 /product-lab reuses local type, semantic tokens, outlined mark, keyboard focus and the existing editorial scale. Palette gradients are explicitly labeled studies. Only reviewed concept imagery appears. Use [the matrix](docs/products/PRODUCT_DIFFERENTIATION.md) and the approved A geometry and Les Ombres identity sheets.
+
+## Phase 2.8 · Cinematic campaigns
+
+Keep campaign headings live in Bodoni Moda and controls in Manrope. Follow the [protected rectangles](docs/cinematic/RESPONSIVE_FRAMING.md) and keep focus visible in both palettes.

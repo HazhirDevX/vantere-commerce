@@ -42,3 +42,7 @@ The server-rendered launch imports only brand masks, global tokens and the visib
 ## Fragrance boundary
 
 src/features/products/catalog.ts exposes typed selectors independent of React. The development-only product-lab page loads a server component after a development guard. It validates the snapshot, reads internal images from docs/products and embeds them for review. Never import the lab graph into the public layout. See [catalog contract](docs/products/PRODUCT_DATA.md).
+
+## Phase 2.8 · Cinematic campaigns
+
+The [scene contract](docs/cinematic/SCENE_MANIFEST.md) connects src/features/cinematic and src/cinematic-lab via development-only page and media entry points. Keep review data out of shared navigation.

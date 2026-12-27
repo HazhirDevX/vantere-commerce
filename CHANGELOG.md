@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 2.8 — The Journey of a Scent
+
+Added eighteen campaign studies, a private twelve-scene gallery, fifteen transition boards and production specifications. Preserved all existing photography and the public holding page.
+
 ## Phase 2.7 — Les Passions
 
 Added 35 original photographs and 105 responsive files for AURELLE, VELVET ROUGE, AMBRE N°9 and the group. The private lab compares twelve fronts and four collections with filters and horizontal swipe navigation. The owner archive contains separate sources, transfers and exact prompts. Public routes and pricing are unchanged.

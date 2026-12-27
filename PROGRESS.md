@@ -1,6 +1,6 @@
 # VANTÈRE progress
 
-Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. The 35 [La Lumière images](docs/products/photography/LA_LUMIERE.md) use the same bottle. [Les Éléments](docs/products/photography/LES_ELEMENTS.md) has 35 reviewed images and 105 WebP derivatives. [Les Passions](docs/products/photography/LES_PASSIONS.md) adds 35 individually generated compositions and 105 responsive WebPs. Phase 2.8 awaits authorization. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
+Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. The 35 [La Lumière images](docs/products/photography/LA_LUMIERE.md) use the same bottle. [Les Éléments](docs/products/photography/LES_ELEMENTS.md) has 35 reviewed images and 105 WebP derivatives. [Les Passions](docs/products/photography/LES_PASSIONS.md) adds 35 individually generated compositions and 105 responsive WebPs. Phase 2.8 has a [private cinematic study](docs/cinematic/CREATIVE_DIRECTION.md). Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
 
 - Phase 2.1 — Fragrance Collection Architecture · Complete
 - Phase 2.2 — Product Information and Structured Catalog · Complete
@@ -9,7 +9,7 @@ Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept
 - Phase 2.5 — La Lumière Product Photography · Complete
 - Phase 2.6 — Les Éléments Product Photography · Complete
 - Phase 2.7 — Les Passions Product Photography · Complete
-- Phase 2.8 — Cinematic Campaigns and Homepage Assets · Pending
+- Phase 2.8 — Cinematic Campaigns and Homepage Assets · Complete
 - Phase 2.9 — Asset Optimization and Final Verification · Pending
 
 ## Phase 2.6 verification
