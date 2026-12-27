@@ -1,3 +1,4 @@
+import { allPhotography } from "@/features/products/data/all-photography";
 import { lightPhotography } from "@/features/products/data/light-photography";
 import { readFileSync } from "node:fs";
 import Image from "next/image";
@@ -13,6 +14,7 @@ import {
 import { validateCatalog } from "@/features/products/validate";
 import { Gallery, Comparison } from "./gallery";
 import { photography } from "@/features/products/data/photography";
+import { elementsPhotography } from "@/features/products/data/elements-photography";
 import "./lab.css";
 
 function Study({ name }: { name: string }) {
@@ -57,7 +59,10 @@ export function ProductLab() {
             ...collections.map((c) => [c.slug, c.name]),
             ["campaign", "Dark campaign"],
             ["light-campaign", "Light campaign"],
-            ["lineup", "Six fronts"],
+            ["elements-campaign", "Nature campaign"],
+            ["lineup", "Nine fronts"],
+            ["collection-heroes", "Compare campaigns"],
+            ["elements-comparison", "Nature studies"],
             ["light-comparison", "Light studies"],
             ["comparison", "Compare"],
             ["library", "Notes"],
@@ -73,7 +78,7 @@ export function ProductLab() {
       </header>
       <section className="spread">
         <div>
-          <small>PRIVATE EDITION / 02.5</small>
+          <small>PRIVATE EDITION / 02.6</small>
           <h1 className="type-display-lg">
             Twelve
             <br />
@@ -98,154 +103,168 @@ export function ProductLab() {
           title="Les Ombres"
         />
       </section>
-      {collections.map((c, i) => (
-        <section
-          id={c.slug}
-          key={c.id}
-          data-theme={c.id === "col-02" ? "light" : undefined}
-        >
-          <div className="spread">
-            <div>
-              <small>
-                0{i + 1} / {c.meaning}
-              </small>
-              <h2 className="type-h2">{c.name}</h2>
-              <p className="type-quote">{c.slogan}</p>
-            </div>
-            <div>
-              <p>{c.description}</p>
-              <Palette colors={c.palette} />
-            </div>
-          </div>
-          {c.id === "col-02" && (
-            <div id="light-campaign">
-              <nav aria-label="La Lumière studies">
-                {getProductsByCollection(c.id).map((p) => (
-                  <a key={p.id} href={"#" + p.slug}>
-                    {p.name}
-                  </a>
-                ))}
-                <a href="#light-comparison">Compare photographs</a>
-                <a href="#campaign">Les Ombres</a>
-              </nav>
-              <Gallery
-                photos={lightPhotography.filter(
-                  (p) => p.group === "collection",
-                )}
-                title="La Lumière"
-              />
-            </div>
-          )}
-          {getProductsByCollection(c.id).map((p) => (
-            <article key={p.id} id={p.slug} className="spread">
+      {collections.map((c, i) => {
+        const frames = allPhotography.filter((a) => a.collectionId === c.id);
+        const campaigns = frames.filter((p) => p.group === "collection");
+        const light = c.id === "col-02";
+        return (
+          <section
+            id={c.slug}
+            key={c.id}
+            data-theme={c.id === "col-02" ? "light" : undefined}
+          >
+            <div className="spread">
               <div>
-                {c.id === "col-01" || c.id === "col-02" ? (
-                  <>
-                    <Gallery
-                      title={p.name}
-                      photos={(c.id === "col-01"
-                        ? photography
-                        : lightPhotography
-                      ).filter((a) => a.group === p.slug)}
-                    />
-                    <p>
-                      {p.bottle.glass} glass · {p.bottle.capMaterial} cap ·{" "}
-                      {p.bottle.collar} collar
-                      <br />
-                      {p.packaging.texture} · {p.packaging.structure}
-                    </p>
-                  </>
-                ) : (
-                  <div
-                    className="tone"
-                    style={{
-                      background:
-                        "linear-gradient(118deg," +
-                        p.palette.primary +
-                        " 15%," +
-                        p.palette.accent +
-                        " 75%," +
-                        p.palette.lettering +
-                        ")",
-                    }}
+                <small>
+                  0{i + 1} / {c.meaning}
+                </small>
+                <h2 className="type-h2">{c.name}</h2>
+                <p className="type-quote">{c.slogan}</p>
+              </div>
+              <div>
+                <p>{c.description}</p>
+                <Palette colors={c.palette} />
+              </div>
+            </div>
+            {(light || c.id === "col-03") && (
+              <div id={light ? "light-campaign" : "elements-campaign"}>
+                <nav aria-label={c.name + " studies"}>
+                  {getProductsByCollection(c.id).map((p) => (
+                    <a key={p.id} href={"#" + p.slug}>
+                      {p.name}
+                    </a>
+                  ))}
+                  <a
+                    href={light ? "#light-comparison" : "#elements-comparison"}
                   >
-                    <BrandMonogram decorative size="28%" tone="ivory" />
-                  </div>
-                )}
-                <small>
-                  {c.id === "col-01" || c.id === "col-02"
-                    ? "10 photographs / Reviewed"
-                    : "Colour study / Photography planned"}
-                </small>
-                <Palette colors={Object.values(p.palette)} />
-                <p>
-                  {p.visual} {p.lighting}
-                </p>
-              </div>
-              <div>
-                <small>
-                  {p.family} / {p.concentration}
-                </small>
-                <h3 className="type-h2">{p.name}</h3>
-                <p className="type-h4">{p.tagline}</p>
-                <p>{p.short}</p>
-                <dl>
-                  {Object.entries(p.pyramid).map(([layer, ids]) => (
-                    <div key={layer}>
-                      <dt>{layer}</dt>
-                      <dd>{ids.map((id) => getNote(id)?.name).join(" · ")}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <details>
-                  <summary>Composition &amp; story</summary>
-                  <p>{p.description}</p>
-                  <p>{p.story}</p>
-                </details>
-                <details>
-                  <summary>Character &amp; setting</summary>
+                    Compare photographs
+                  </a>
+                  <a href="#campaign">Les Ombres</a>
+                  <a href="#lineup">Nine fronts</a>
+                </nav>
+                {campaigns.length ? (
+                  <Gallery
+                    photos={campaigns}
+                    title={light ? "La Lumière" : "Les Éléments"}
+                  />
+                ) : (
                   <p>
-                    {p.personality.join(", ")}. {p.seasons.join(" and ")} ·{" "}
-                    {p.occasions.join(", ")}
+                    Collection campaign in progress · Browse the individual
+                    studies below.
                   </p>
-                  {Object.entries(p.characteristics).map(([key, n]) => (
-                    <div className="rating" key={key}>
-                      {key}
-                      <span>{n} / 5</span>
-                    </div>
-                  ))}
-                </details>
-                <table>
-                  <caption>Sizes and prices in USD</caption>
-                  <thead>
-                    <tr>
-                      <th>Size</th>
-                      <th>SKU</th>
-                      <th>Price</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {getVariants(p.id).map((v) => (
-                      <tr key={v.sku}>
-                        <td>{v.sizeMl} ml</td>
-                        <td>{v.sku}</td>
-                        <td>{formatPrice(v.price)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                )}
               </div>
-            </article>
-          ))}
-          <a href="#folio">Return to contents ↑</a>
-        </section>
-      ))}
+            )}
+            {getProductsByCollection(c.id).map((p) => {
+              const shots = frames.filter((a) => a.group === p.slug);
+              return (
+                <article key={p.id} id={p.slug} className="spread">
+                  <div>
+                    {shots.length > 0 ? (
+                      <>
+                        <Gallery title={p.name} photos={shots} />
+                        <p>
+                          {p.bottle.glass} glass · {p.bottle.capMaterial} cap ·{" "}
+                          {p.bottle.collar} collar · {p.bottle.geometry} ·{" "}
+                          {p.bottle.liquid}
+                          <br />
+                          {p.packaging.texture} · {p.packaging.structure}
+                        </p>
+                      </>
+                    ) : (
+                      <div
+                        className="tone"
+                        style={{
+                          background:
+                            "linear-gradient(118deg," +
+                            p.palette.primary +
+                            " 15%," +
+                            p.palette.accent +
+                            " 75%," +
+                            p.palette.lettering +
+                            ")",
+                        }}
+                      >
+                        <BrandMonogram decorative size="28%" tone="ivory" />
+                      </div>
+                    )}
+                    <small>
+                      {shots.length > 0
+                        ? `${shots.length} / 10 reviewed`
+                        : "Colour study / Photography planned"}
+                    </small>
+                    <Palette colors={Object.values(p.palette)} />
+                    <p>
+                      {p.visual} {p.lighting}
+                    </p>
+                  </div>
+                  <div>
+                    <small>
+                      {p.family} / {p.concentration}
+                    </small>
+                    <h3 className="type-h2">{p.name}</h3>
+                    <p className="type-h4">{p.tagline}</p>
+                    <p>{p.short}</p>
+                    <dl>
+                      {Object.entries(p.pyramid).map(([layer, ids]) => (
+                        <div key={layer}>
+                          <dt>{layer}</dt>
+                          <dd>
+                            {ids.map((id) => getNote(id)?.name).join(" · ")}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <details>
+                      <summary>Composition &amp; story</summary>
+                      <p>{p.description}</p>
+                      <p>{p.story}</p>
+                    </details>
+                    <details>
+                      <summary>Character &amp; setting</summary>
+                      <p>
+                        {p.personality.join(", ")}. {p.seasons.join(" and ")} ·{" "}
+                        {p.occasions.join(", ")}
+                      </p>
+                      {Object.entries(p.characteristics).map(([key, n]) => (
+                        <div className="rating" key={key}>
+                          {key}
+                          <span>{n} / 5</span>
+                        </div>
+                      ))}
+                    </details>
+                    <table>
+                      <caption>Sizes and prices in USD</caption>
+                      <thead>
+                        <tr>
+                          <th>Size</th>
+                          <th>SKU</th>
+                          <th>Price</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {getVariants(p.id).map((v) => (
+                          <tr key={v.sku}>
+                            <td>{v.sizeMl} ml</td>
+                            <td>{v.sku}</td>
+                            <td>{formatPrice(v.price)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              );
+            })}
+            <a href="#folio">Return to contents ↑</a>
+          </section>
+        );
+      })}
       <Comparison photos={photography} />
       <Comparison photos={lightPhotography} mode="light" />
-      <Comparison
-        photos={[...photography, ...lightPhotography]}
-        mode="lineup"
-      />
+      <Comparison photos={elementsPhotography} mode="elements" />
+      <Comparison photos={allPhotography} mode="lineup" />
+      <Comparison photos={allPhotography} mode="heroes" />
       <section id="library">
         <small>Olfactory index / Fictional accords</small>
         <h2 className="type-h1">Notes</h2>
@@ -294,7 +313,10 @@ export function ProductLab() {
       </section>
       <section id="index">
         <h2 className="type-h1">Asset register</h2>
-        <p>16 studies · 70 photographs reviewed · 6 campaigns planned</p>
+        <p>
+          16 studies · {allPhotography.length} photographs reviewed · 3 future
+          fragrances
+        </p>
         {assets.map((a) => (
           <div className="rating" key={a.id}>
             <span>{a.id}</span>

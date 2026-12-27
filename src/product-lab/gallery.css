@@ -23,7 +23,7 @@
 .lab .heroPrint img {
   height: clamp(20rem, 54vw, 42rem);
 }
-.lab :is(#campaign, #light-campaign) .heroPrint img {
+.lab :is(#campaign, #light-campaign, #elements-campaign) .heroPrint img {
   height: auto;
   max-height: 76svh;
 }
@@ -118,7 +118,7 @@ body:has(.exhibit dialog[open]) {
 .lab [data-theme="light"] .heroPrint {
   background: var(--surface);
 }
-.lab #light-campaign {
+.lab :is(#light-campaign, #elements-campaign) {
   margin-bottom: var(--space-7);
 }
 .lab .heroPrint span[role="status"] {
@@ -128,6 +128,15 @@ body:has(.exhibit dialog[open]) {
 }
 @media (min-width: 75rem) {
   .lab #lineup .proofs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(9, minmax(0, 1fr));
   }
+}
+@media (max-width: 48rem) {
+  .lab #collection-heroes .proofs {
+    grid-template-columns: 1fr;
+  }
+}
+.lab #elements-campaign {
+  background: linear-gradient(140deg, #132039, #0e332b);
+  padding: var(--space-4);
 }

@@ -2,11 +2,23 @@
 import { useRef, useState } from "react";
 import type { Photo } from "@/features/products/types";
 import "./gallery.css";
-function Print({ photo, thumb = false }: { photo: Photo; thumb?: boolean }) {
+function Print({
+  photo,
+  preview = false,
+  thumb = false,
+}: {
+  photo: Photo;
+  thumb?: boolean;
+  preview?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   const url = (file: string) => "/product-lab/media/" + file;
   if (failed) return <span role="status">Image unavailable · {photo.alt}</span>;
-  const src = thumb ? photo.renditions[0].file : photo.file;
+  const src = thumb
+    ? photo.renditions[0].file
+    : preview
+      ? photo.renditions[1].file
+      : photo.file;
   // The development route serves pre-encoded sizes, including a separate thumbnail.
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -16,13 +28,13 @@ function Print({ photo, thumb = false }: { photo: Photo; thumb?: boolean }) {
       }}
       src={url(src)}
       srcSet={
-        thumb
+        thumb || preview
           ? undefined
           : photo.renditions
               .map((r) => url(r.file) + " " + r.width + "w")
               .join(", ")
       }
-      sizes={thumb ? undefined : "(max-width: 800px) 100vw, 88vw"}
+      sizes={thumb || preview ? undefined : "(max-width: 800px) 100vw, 88vw"}
       width={photo.width}
       height={photo.height}
       loading="lazy"
@@ -50,19 +62,22 @@ export function Gallery({
     select(n);
     toggle(false);
   }
-  const controls = (
-    <div className="transport">
-      <button type="button" onClick={() => move(-1)}>
-        ← Previous
-      </button>
-      <span aria-live="polite">
-        {at + 1} / {photos.length} · {current.category}
-      </span>
-      <button type="button" onClick={() => move(1)}>
-        Next →
-      </button>
-    </div>
-  );
+  const controls =
+    photos.length === 1 ? (
+      <p>Front reference · Further views in progress</p>
+    ) : (
+      <div className="transport">
+        <button type="button" onClick={() => move(-1)}>
+          ← Previous
+        </button>
+        <span aria-live="polite">
+          {at + 1} / {photos.length} · {current.category}
+        </span>
+        <button type="button" onClick={() => move(1)}>
+          Next →
+        </button>
+      </div>
+    );
   return (
     <div
       className="exhibit"
@@ -139,49 +154,49 @@ export function Comparison({
   mode = "dark",
 }: {
   photos: readonly Photo[];
-  mode?: "dark" | "light" | "lineup";
+  mode?: "dark" | "light" | "lineup" | "elements" | "heroes";
 }) {
-  const light = mode === "light",
-    lineup = mode === "lineup";
-  const orders = lineup
-    ? [1]
-    : light
-      ? [1, 2, 3, 4, 6, 7, 8, 9]
-      : [1, 3, 4, 6, 9];
+  const views = {
+    dark: { id: "comparison", label: "Les Ombres", orders: [1, 3, 4, 6, 9] },
+    light: {
+      id: "light-comparison",
+      label: "La Lumière",
+      orders: [1, 2, 3, 4, 6, 7, 8, 9],
+    },
+    elements: {
+      id: "elements-comparison",
+      label: "Les Éléments",
+      orders: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    },
+    lineup: { id: "lineup", label: "Nine fragrances", orders: [1] },
+    heroes: { id: "collection-heroes", label: "Campaigns", orders: [1] },
+  };
+  const { id, label, orders } = views[mode];
   return (
-    <section
-      id={lineup ? "lineup" : light ? "light-comparison" : "comparison"}
-      data-theme={light ? "light" : undefined}
-    >
-      <small>
-        {lineup
-          ? "Les Ombres × La Lumière"
-          : light
-            ? "La Lumière"
-            : "Les Ombres"}{" "}
-        / Alignment
-      </small>
+    <section id={id} data-theme={mode === "light" ? "light" : undefined}>
+      <small>{label} / Alignment</small>
       <h2 className="type-h2">
-        {lineup ? "One silhouette, six finishes" : "Across the collection"}
+        {mode === "lineup"
+          ? "One silhouette, nine finishes"
+          : mode === "heroes"
+            ? "Collection campaigns"
+            : "Across the collection"}
       </h2>
       {orders.map((no) => {
         const set = photos.filter(
-          (p) => p.group !== "collection" && p.order === no,
+          (p) =>
+            (p.group === "collection") === (mode === "heroes") &&
+            p.order === no,
         );
+        if (!set.length) return null;
         return (
           <div key={no}>
             <h3 className="type-h4">{set[0].category}</h3>
             <div className="proofs">
               {set.map((p) => (
                 <figure key={p.id}>
-                  <Print photo={p} />
-                  <figcaption>
-                    {p.group === "eclat"
-                      ? "ÉCLAT"
-                      : p.group === "lumiere"
-                        ? "LUMIÈRE"
-                        : p.group}
-                  </figcaption>
+                  <Print photo={p} preview />
+                  <figcaption>{p.alt.split(" — ")[0]}</figcaption>
                 </figure>
               ))}
             </div>

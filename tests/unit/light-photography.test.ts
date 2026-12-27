@@ -46,7 +46,10 @@ it("checks every rendition header, size, aspect and unique file digest", () => {
   expect(new Set(all.map((p) => p.id)).size).toBe(70);
   expect(
     catalog.assets.filter(
-      (a) => a.role === "campaign" && a.status === "Optimized",
+      (a) =>
+        a.role === "campaign" &&
+        a.status === "Optimized" &&
+        ["col-01", "col-02"].includes(a.collectionId),
     ),
   ).toHaveLength(70);
   for (const p of all) {

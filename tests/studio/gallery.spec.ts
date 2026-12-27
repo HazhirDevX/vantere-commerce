@@ -8,7 +8,7 @@ test("galleries support keyboard, zoom, touch targets and modal focus", async ({
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto("/product-lab");
   const group = page.locator("#noctis .exhibit");
-  await expect(page.locator(".exhibit .film button")).toHaveCount(70);
+  await expect(page.locator(".exhibit .film button")).toHaveCount(91);
   await expect(page.locator("#comparison figure")).toHaveCount(15);
   await expect(group.locator(".heroPrint img")).toBeVisible();
   await page.locator("#imperium [data-ready]").waitFor();

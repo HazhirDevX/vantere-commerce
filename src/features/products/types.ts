@@ -162,6 +162,9 @@ export type Photo = ProductAsset &
       | "eclat"
       | "lumiere"
       | "neige"
+      | "azure"
+      | "verde"
+      | "santal-vii"
       | "collection";
     productIds: readonly string[];
     role: "campaign";
@@ -187,3 +190,18 @@ export type Photo = ProductAsset &
     format: "webp";
     renditions: readonly [Rendition, Rendition, Rendition];
   };
+export type ElementPhoto = Photo & {
+  collectionId: "col-03";
+  rawWidth: number;
+  rawHeight: number;
+  material: string;
+  environment: string;
+  review: string;
+  limitations: string;
+  framing?: {
+    focalPoint: readonly [number, number];
+    bounds: readonly [number, number, number, number];
+    desktopSafe: readonly [number, number, number, number];
+    mobileSafe: readonly [number, number, number, number];
+  };
+};

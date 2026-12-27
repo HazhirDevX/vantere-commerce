@@ -1,13 +1,13 @@
 # VANTÈRE progress
 
-Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. The 35 [La Lumière images](docs/products/photography/LA_LUMIERE.md) use the same bottle. Phase 2.6 awaits authorization. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
+Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. The 35 [La Lumière images](docs/products/photography/LA_LUMIERE.md) use the same bottle. [Les Éléments](docs/products/photography/LES_ELEMENTS.md) has 21 of 35 compositions and 63 new WebP files. Resume at santal-vii-02-angle after the generation limit resets. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
 
 - Phase 2.1 — Fragrance Collection Architecture · Complete
 - Phase 2.2 — Product Information and Structured Catalog · Complete
 - Phase 2.3 — Master Bottle Design and Packaging Architecture · Complete
 - Phase 2.4 — Les Ombres Product Photography · Complete
 - Phase 2.5 — La Lumière Product Photography · Complete
-- Phase 2.6 — Les Éléments Product Photography · Pending
+- Phase 2.6 — Les Éléments Product Photography · In progress
 - Phase 2.7 — Les Passions Product Photography · Pending
 - Phase 2.8 — Cinematic Campaigns and Homepage Assets · Pending
 - Phase 2.9 — Asset Optimization and Final Verification · Pending

@@ -1,8 +1,7 @@
-import { lightPhotography } from "@/features/products/data/light-photography";
+import { allPhotography } from "@/features/products/data/all-photography";
 import { readFile } from "node:fs/promises";
-import { photography } from "@/features/products/data/photography";
 const paths = new Map(
-  [...photography, ...lightPhotography].flatMap((p) =>
+  allPhotography.flatMap((p) =>
     p.renditions.map(
       (r) => [r.file, p.path.slice(0, -p.file.length) + r.file] as const,
     ),
