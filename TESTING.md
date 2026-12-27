@@ -19,3 +19,11 @@ The first release baseline is e1e9c46. [CI evidence](https://github.com/HazhirDe
 - Width × height matrix in CSS pixels covers 320×568, 360×800, 375×812, 390×844, 393×852, 430×932, 768×1024, 820×1180, 1024×1366, 1280×720, 1366×768, 1440×900, 1536×864, 1920×1080, 2560×1440, 844×390 and 568×320.
 - Review screenshot balance and cropping manually. Check focus visibility, screen reader output, high zoom and physical devices before broader releases. Automated scans cannot certify accessibility. Firefox and Safari remain outside the automated matrix.
 - Run Lighthouse against the public origin in a clean mobile profile. The initial Lighthouse 13.9.1 lab run measured performance 98, accessibility 100, best practices 100, SEO 100, LCP 1.6 s and CLS 0. Target at least 95 in each category. Collect field LCP, CLS and INP separately when sufficient traffic and privacy controls exist.
+
+## Phase 1 regression matrix
+
+Install with pnpm exec playwright install chromium firefox webkit --only-shell. On Linux include --with-deps. Run pnpm check for the public gates and pnpm test:studio for the separate loopback development build on port 3142. Run these commands sequentially. CAPTURE_DIR stores optional screenshots. The public suite groups images by engine.
+
+The original eight unit cases and 21 public scenarios remain. Thirteen new unit cases cover branding, controls, accessible fields, announcements, pricing, bounds and token configuration. Two more public scenarios check the direct showcase 404, sitemap, axe, local SVG safety and stable reduced-motion identity. Each of the three engines runs 23 public scenarios. The showcase suite checks all chapters, keyboard selection, focus, dialogs, drawers, quantity bounds, tooltip dismissal and static replay. These engines emulate viewport sizes. WebKit is not a physical iPhone or desktop Safari.
+
+A fresh pre-change mobile production Lighthouse baseline recorded 100 in all four categories, 1.6 s LCP, zero CLS and 153,089 transferred script bytes. Compare repeated lab observations separately from field data.

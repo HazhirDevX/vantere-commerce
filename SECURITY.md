@@ -16,3 +16,7 @@ Static Next.js bootstrap and styles currently use inline exceptions. This limits
 - Review dependency alerts, commit lockfile changes and rerun regression checks. Treat test traces as sensitive when account flows arrive.
 
 Report suspected vulnerabilities privately to the maintainer through an available private channel. Avoid public exploit details or secrets. On exposure, revoke affected credentials immediately, inspect access, patch the cause and verify recovery.
+
+## Design previews
+
+Keep the dev server on loopback. The development-only extension and an independent environment guard protect /design-system. Verify the route is absent from .next/server/app-paths-manifest.json and requests return 404. No sample form persists or transmits values. Use local, path-only master vectors. Reject SVG scripts, external references, event handlers and embedded HTML. Never store confidential information in demonstration data.

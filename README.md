@@ -33,7 +33,7 @@ Open http://localhost:3000. No credentials are required. Copy .env.example to .e
 | test:e2e                          | Exercise an existing production build or SMOKE_URL |
 | check                             | Run every local release gate                       |
 
-Install Chromium with `pnpm exec playwright install chromium --only-shell`, then run `pnpm check`. Push verified changes to main for automatic Vercel production deployment. Check the deployed SHA and run the public tests in [Deployment](DEPLOYMENT.md).
+Install Chromium with `pnpm exec playwright install chromium firefox webkit --only-shell`, then run `pnpm check`. Push verified changes to main for automatic Vercel production deployment. Check the deployed SHA and run the public tests in [Deployment](DEPLOYMENT.md).
 
 ## Repository map
 
@@ -47,3 +47,7 @@ This Next.js 16 modular monolith uses React 19, TypeScript 6 and Tailwind 4. The
 ## Engineering guides
 
 [Agent workflow](AGENTS.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN_SYSTEM.md) · [Database](DATABASE.md) · [API](API.md) · [Security](SECURITY.md) · [Testing](TESTING.md) · [Change history](CHANGELOG.md)
+
+## Phase 1 · Brand and interface library
+
+The [design system](DESIGN_SYSTEM.md) is the reference for all future UI work. See [component APIs](docs/design/COMPONENT_LIBRARY.md) and [brand masters](public/brand/logos). Run pnpm dev and visit /design-system locally for the twelve interactive chapters. Run pnpm test:studio for the isolated development browser suite. The public site remains a Coming Soon experience.

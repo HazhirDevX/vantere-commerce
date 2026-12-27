@@ -1,0 +1,296 @@
+:root {
+  --ink: #0a0a0a;
+  --charcoal: #191919;
+  --gold: #c6a76d;
+  --bronze: #8c7045;
+  --ivory: #f5f1eb;
+  --porcelain: #faf9f6;
+  --mist: #a7a7a7;
+  --wine: #4a1525;
+  --navy: #132039;
+  --amber: #8f471d;
+  --sand: #dcc8aa;
+  --emerald: #0e463c;
+  --velvet: #672039;
+  --plum: #442b51;
+  --copper: #ab633d;
+  --silver: #cfd6dd;
+  --rosewood: #783d43;
+  --champagne: #e8d2af;
+  --forest: #243f32;
+  --graphite: #353638;
+  --instant: 100ms;
+  --micro: 180ms;
+  --standard: 300ms;
+  --entrance: 420ms;
+  --overlay-in: 320ms;
+  --overlay-out: 200ms;
+  --reveal: 720ms;
+  --cinema: 1200ms;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 9rem;
+  --gutter: clamp(1rem, 5vw, 6rem);
+  --columns: 4;
+  --measure: 44rem;
+  --form: 32rem;
+  --wide: 96rem;
+  --dashboard: 112rem;
+  --radius: 3px;
+  --line: 1px;
+  --shadow: 0 1rem 3rem #0003;
+  --ease: cubic-bezier(0.2, 0.75, 0.22, 1);
+  --exit: ease-in;
+  --z-menu: 10;
+  --z-dialog: 20;
+  --dim: 0.65;
+  --ring: 2px solid var(--focus);
+}
+@media (min-width: 48rem) {
+  :root {
+    --columns: 8;
+  }
+}
+@media (min-width: 70rem) {
+  :root {
+    --columns: 12;
+  }
+}
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--ink);
+  --surface: var(--charcoal);
+  --raised: var(--graphite);
+  --inverse: var(--ivory);
+  --text: var(--ivory);
+  --secondary: #d6cec1;
+  --muted: var(--mist);
+  --accent: var(--gold);
+  --hover: var(--champagne);
+  --active: var(--sand);
+  --border: #89827a;
+  --subtle: #443f39;
+  --strong: var(--ivory);
+  --focus: #ffe0a0;
+  --success: #a7dfb9;
+  --warning: #f2c284;
+  --error: #ffafa9;
+  --info: #abd7ff;
+  --disabled: var(--mist);
+  --overlay: #000000a8;
+  --modal: var(--charcoal);
+  --product: var(--charcoal);
+  --editorial: var(--ink);
+  --admin: var(--charcoal);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--porcelain);
+  --surface: var(--ivory);
+  --raised: #ffffff;
+  --inverse: var(--ink);
+  --text: var(--ink);
+  --secondary: var(--graphite);
+  --muted: #57544f;
+  --accent: #704d1a;
+  --hover: #4f3512;
+  --active: var(--wine);
+  --border: #77716b;
+  --subtle: #d7d0c6;
+  --strong: var(--charcoal);
+  --focus: #793409;
+  --success: var(--forest);
+  --warning: #784300;
+  --error: #851d2b;
+  --info: #143d63;
+  --disabled: #57544f;
+  --overlay: #000000a8;
+  --modal: var(--porcelain);
+  --product: var(--ivory);
+  --editorial: var(--porcelain);
+  --admin: var(--ivory);
+}
+[data-theme] {
+  color: var(--text);
+  background-color: var(--bg);
+}
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-copy: var(--text);
+  --color-accent: var(--accent);
+  --font-editorial: var(--display);
+  --font-sans: var(--body);
+}
+.type-display-xl {
+  font:
+    400 clamp(4rem, 2.6399999999999997rem + 6.8vw, 8.25rem)/1.06 var(--display),
+    serif;
+  letter-spacing: -0.035em;
+}
+.type-display-lg {
+  font:
+    400 clamp(3.25rem, 2.29rem + 4.8vw, 6.25rem)/1.08 var(--display),
+    serif;
+  letter-spacing: -0.03em;
+}
+.type-display-md {
+  font:
+    400 clamp(2.75rem, 2.0300000000000002rem + 3.6vw, 5rem)/1.1 var(--display),
+    serif;
+  letter-spacing: -0.02em;
+}
+.type-h1 {
+  font:
+    400 clamp(2.5rem, 1.8599999999999999rem + 3.2vw, 4.5rem)/1.13 var(--display),
+    serif;
+  letter-spacing: -0.02em;
+}
+.type-h2 {
+  font:
+    400 clamp(2.125rem, 1.685rem + 2.2vw, 3.5rem)/1.17 var(--display),
+    serif;
+  letter-spacing: -0.015em;
+}
+.type-h3 {
+  font:
+    400 clamp(1.75rem, 1.43rem + 1.6vw, 2.75rem)/1.2 var(--display),
+    serif;
+  letter-spacing: 0em;
+}
+.type-h4 {
+  font:
+    400 clamp(1.5rem, 1.26rem + 1.2vw, 2.25rem)/1.25 var(--display),
+    serif;
+  letter-spacing: 0em;
+}
+.type-h5 {
+  font:
+    400 clamp(1.375rem, 1.215rem + 0.8vw, 1.875rem)/1.3 var(--display),
+    serif;
+  letter-spacing: 0em;
+}
+.type-h6 {
+  font:
+    400 clamp(1.25rem, 1.17rem + 0.4vw, 1.5rem)/1.35 var(--display),
+    serif;
+  letter-spacing: 0em;
+}
+.type-quote {
+  font:
+    400 clamp(1.75rem, 1.23rem + 2.6vw, 3.375rem)/1.32 var(--display),
+    serif;
+  letter-spacing: 0em;
+}
+.type-intro {
+  font:
+    400 clamp(1.375rem, 1.175rem + 1vw, 2rem)/1.45 var(--display),
+    serif;
+  letter-spacing: 0em;
+}
+.type-body-lg {
+  font:
+    400 clamp(1.125rem, 1.045rem + 0.4vw, 1.375rem)/1.6 var(--body),
+    sans-serif;
+  letter-spacing: 0em;
+}
+.type-body {
+  font:
+    400 clamp(1rem, 0.96rem + 0.2vw, 1.125rem)/1.6 var(--body),
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+.type-body-sm {
+  font:
+    400 clamp(0.875rem, 0.835rem + 0.2vw, 1rem)/1.55 var(--body),
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+.type-product-title {
+  font:
+    400 clamp(1.5rem, 1.22rem + 1.4vw, 2.375rem)/1.25 var(--display),
+    serif;
+  letter-spacing: 0em;
+}
+.type-price {
+  font:
+    400 clamp(1.125rem, 1.045rem + 0.4vw, 1.375rem)/1.4 var(--body),
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+.type-nav {
+  font:
+    400 clamp(0.875rem, 0.835rem + 0.2vw, 1rem)/1.4 var(--body),
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.type-button {
+  font:
+    400 clamp(0.875rem, 0.835rem + 0.2vw, 1rem)/1.4 var(--body),
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+.type-eyebrow {
+  font:
+    400 clamp(0.75rem, 0.71rem + 0.2vw, 0.875rem)/1.55 var(--body),
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.type-caption {
+  font:
+    400 clamp(0.8125rem, 0.7725rem + 0.2vw, 0.9375rem)/1.5 var(--body),
+    sans-serif;
+  letter-spacing: 0.025em;
+}
+.type-label {
+  font:
+    400 clamp(0.9375rem, 0.9175rem + 0.1vw, 1rem)/1.5 var(--body),
+    sans-serif;
+  letter-spacing: 0.015em;
+}
+.type-helper {
+  font:
+    400 clamp(0.875rem, 0.855rem + 0.1vw, 0.9375rem)/1.5 var(--body),
+    sans-serif;
+  letter-spacing: 0em;
+}
+.type-error {
+  font:
+    400 clamp(0.875rem, 0.835rem + 0.2vw, 1rem)/1.5 var(--body),
+    sans-serif;
+  letter-spacing: 0em;
+}
+.type-metric {
+  font:
+    400 clamp(2rem, 1.68rem + 1.6vw, 3rem)/1.2 var(--body),
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.type-table-heading {
+  font:
+    400 clamp(0.875rem, 0.835rem + 0.2vw, 1rem)/1.45 var(--body),
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+.type-table-cell {
+  font:
+    400 clamp(0.875rem, 0.835rem + 0.2vw, 1rem)/1.5 var(--body),
+    sans-serif;
+  letter-spacing: 0em;
+}
+:where(:lang(ar), :lang(ckb)) {
+  font-family: Tahoma, system-ui, sans-serif;
+  letter-spacing: normal;
+}
+:focus-visible {
+  outline: var(--ring);
+  outline-offset: 4px;
+}

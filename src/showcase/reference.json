@@ -1,0 +1,271 @@
+{
+  "colors": {
+    "ink": "0A0A0A",
+    "charcoal": "191919",
+    "gold": "C6A76D",
+    "bronze": "8C7045",
+    "ivory": "F5F1EB",
+    "porcelain": "FAF9F6",
+    "mist": "A7A7A7",
+    "wine": "4A1525",
+    "navy": "132039",
+    "amber": "8F471D",
+    "sand": "DCC8AA",
+    "emerald": "0E463C",
+    "velvet": "672039",
+    "plum": "442B51",
+    "copper": "AB633D",
+    "silver": "CFD6DD",
+    "rosewood": "783D43",
+    "champagne": "E8D2AF",
+    "forest": "243F32",
+    "graphite": "353638"
+  },
+  "pair": {
+    "bg": ["ink", "porcelain"],
+    "surface": ["charcoal", "ivory"],
+    "raised": ["graphite", "FFFFFF"],
+    "inverse": ["ivory", "ink"],
+    "text": ["ivory", "ink"],
+    "secondary": ["D6CEC1", "graphite"],
+    "muted": ["mist", "57544F"],
+    "accent": ["gold", "704D1A"],
+    "hover": ["champagne", "4F3512"],
+    "active": ["sand", "wine"],
+    "border": ["89827A", "77716B"],
+    "subtle": ["443F39", "D7D0C6"],
+    "strong": ["ivory", "charcoal"],
+    "focus": ["FFE0A0", "793409"],
+    "success": ["A7DFB9", "forest"],
+    "warning": ["F2C284", "784300"],
+    "error": ["FFAFA9", "851D2B"],
+    "info": ["ABD7FF", "143D63"],
+    "disabled": ["mist", "57544F"],
+    "overlay": ["000000A8", "000000A8"],
+    "modal": ["charcoal", "porcelain"],
+    "product": ["charcoal", "ivory"],
+    "editorial": ["ink", "porcelain"],
+    "admin": ["charcoal", "ivory"]
+  },
+  "types": [
+    {
+      "name": "display-xl",
+      "min": "64",
+      "max": "132",
+      "line": "1.06",
+      "track": "-.035",
+      "font": "display"
+    },
+    {
+      "name": "display-lg",
+      "min": "52",
+      "max": "100",
+      "line": "1.08",
+      "track": "-.03",
+      "font": "display"
+    },
+    {
+      "name": "display-md",
+      "min": "44",
+      "max": "80",
+      "line": "1.1",
+      "track": "-.02",
+      "font": "display"
+    },
+    {
+      "name": "h1",
+      "min": "40",
+      "max": "72",
+      "line": "1.13",
+      "track": "-.02",
+      "font": "display"
+    },
+    {
+      "name": "h2",
+      "min": "34",
+      "max": "56",
+      "line": "1.17",
+      "track": "-.015",
+      "font": "display"
+    },
+    {
+      "name": "h3",
+      "min": "28",
+      "max": "44",
+      "line": "1.2",
+      "track": "0",
+      "font": "display"
+    },
+    {
+      "name": "h4",
+      "min": "24",
+      "max": "36",
+      "line": "1.25",
+      "track": "0",
+      "font": "display"
+    },
+    {
+      "name": "h5",
+      "min": "22",
+      "max": "30",
+      "line": "1.3",
+      "track": "0",
+      "font": "display"
+    },
+    {
+      "name": "h6",
+      "min": "20",
+      "max": "24",
+      "line": "1.35",
+      "track": "0",
+      "font": "display"
+    },
+    {
+      "name": "quote",
+      "min": "28",
+      "max": "54",
+      "line": "1.32",
+      "track": "0",
+      "font": "display"
+    },
+    {
+      "name": "intro",
+      "min": "22",
+      "max": "32",
+      "line": "1.45",
+      "track": "0",
+      "font": "display"
+    },
+    {
+      "name": "body-lg",
+      "min": "18",
+      "max": "22",
+      "line": "1.6",
+      "track": "0",
+      "font": "body"
+    },
+    {
+      "name": "body",
+      "min": "16",
+      "max": "18",
+      "line": "1.6",
+      "track": ".01",
+      "font": "body"
+    },
+    {
+      "name": "body-sm",
+      "min": "14",
+      "max": "16",
+      "line": "1.55",
+      "track": ".01",
+      "font": "body"
+    },
+    {
+      "name": "product-title",
+      "min": "24",
+      "max": "38",
+      "line": "1.25",
+      "track": "0",
+      "font": "display"
+    },
+    {
+      "name": "price",
+      "min": "18",
+      "max": "22",
+      "line": "1.4",
+      "track": ".02",
+      "font": "body"
+    },
+    {
+      "name": "nav",
+      "min": "14",
+      "max": "16",
+      "line": "1.4",
+      "track": ".04",
+      "font": "body"
+    },
+    {
+      "name": "button",
+      "min": "14",
+      "max": "16",
+      "line": "1.4",
+      "track": ".05",
+      "font": "body"
+    },
+    {
+      "name": "eyebrow",
+      "min": "12",
+      "max": "14",
+      "line": "1.55",
+      "track": ".18",
+      "font": "body"
+    },
+    {
+      "name": "caption",
+      "min": "13",
+      "max": "15",
+      "line": "1.5",
+      "track": ".025",
+      "font": "body"
+    },
+    {
+      "name": "label",
+      "min": "15",
+      "max": "16",
+      "line": "1.5",
+      "track": ".015",
+      "font": "body"
+    },
+    {
+      "name": "helper",
+      "min": "14",
+      "max": "15",
+      "line": "1.5",
+      "track": "0",
+      "font": "body"
+    },
+    {
+      "name": "error",
+      "min": "14",
+      "max": "16",
+      "line": "1.5",
+      "track": "0",
+      "font": "body"
+    },
+    {
+      "name": "metric",
+      "min": "32",
+      "max": "48",
+      "line": "1.2",
+      "track": "-.02",
+      "font": "body"
+    },
+    {
+      "name": "table-heading",
+      "min": "14",
+      "max": "16",
+      "line": "1.45",
+      "track": ".03",
+      "font": "body"
+    },
+    {
+      "name": "table-cell",
+      "min": "14",
+      "max": "16",
+      "line": "1.5",
+      "track": "0",
+      "font": "body"
+    }
+  ],
+  "timing": {
+    "instant": 100,
+    "micro": 180,
+    "standard": 300,
+    "entrance": 420,
+    "overlay-in": 320,
+    "overlay-out": 200,
+    "reveal": 720,
+    "cinema": 1200
+  },
+  "space": [4, 8, 12, 16, 24, 32, 48, 64, 96, 144]
+}

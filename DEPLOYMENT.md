@@ -23,3 +23,7 @@ Identify the last healthy production SHA. Use Vercel rollback to that deployment
 For install failures compare packageManager and pnpm-lock.yaml with CI. For stale content compare the alias and deployment SHA before clearing caches. For missing media check case-sensitive paths and CSP. For local browser startup check port 3141, the build directory and the installed Chromium revision.
 
 Phase 5 should use separate Neon branches, pooled runtime DATABASE_URL and migration-only DIRECT_URL. Test migrations and restore on nonproduction data before a controlled production migration. Keep old application versions compatible until the rollback window closes.
+
+## Phase 1 release checks
+
+Install the three browser engines as listed in TESTING.md. Verify pnpm test:studio locally before release. Run pnpm check, then confirm production does not register the reference route or bundle the Glass study fixture. Smoke tests must use SMOKE_URL only for the production suite. Check the icon, social.jpg, both vector masks and public 404. Leave production environment variables unchanged.

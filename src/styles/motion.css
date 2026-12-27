@@ -1,0 +1,106 @@
+@media (prefers-reduced-motion: no-preference) {
+  .control,
+  .editorial-link,
+  .lift,
+  .arrow {
+    transition:
+      color var(--micro),
+      background-color var(--micro),
+      transform var(--standard) var(--ease),
+      text-underline-offset var(--micro);
+  }
+  .editorial-link:hover {
+    text-underline-offset: 0.55em;
+  }
+  .lift:hover {
+    transform: scale(1.025);
+  }
+  :hover > .arrow {
+    transform: translateX(0.2em);
+  }
+  :dir(rtl):hover > .arrow {
+    transform: translateX(-0.2em);
+  }
+  .fade,
+  .reveal,
+  .stagger > *,
+  .image-reveal,
+  .masked,
+  .panel[open] {
+    animation: appear var(--entrance) var(--ease) backwards;
+  }
+  .fade-out {
+    animation: appear var(--overlay-out) var(--exit) reverse forwards;
+  }
+  .reveal,
+  .stagger > * {
+    animation-name: rise;
+  }
+  .stagger > :nth-child(2) {
+    animation-delay: var(--instant);
+  }
+  .stagger > :nth-child(3) {
+    animation-delay: var(--micro);
+  }
+  .image-reveal {
+    animation: develop var(--cinema) var(--ease);
+  }
+  .masked {
+    animation: unveil var(--reveal) var(--ease);
+  }
+  .panel[open] {
+    animation-duration: var(--overlay-in);
+  }
+  .drawer[open] {
+    animation-name: slide;
+  }
+  .drawer:dir(rtl) {
+    --shift: -100%;
+  }
+  .spinner {
+    animation: rotate 1s linear infinite;
+  }
+  [data-paused] *,
+  [data-static] * {
+    animation-play-state: paused !important;
+  }
+  [data-static] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(var(--shift, 100%));
+  }
+}
+@keyframes rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}

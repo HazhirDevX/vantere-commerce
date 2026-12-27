@@ -1,22 +1,45 @@
-# Preliminary visual system
+# VANTÈRE interface standard
 
-Phase 1 will refine the temporary V mark, wordmark, typography and reusable components. The accent in VANTÈRE is part of the name.
+Start with the [art direction](docs/design/ART_DIRECTION.md) and [logo rules](docs/design/LOGO_GUIDELINES.md). Use the identity masters in public/brand/logos, small-device assets in public/brand/icons and the existing signature.webp artwork. Alternative marks in docs/design/concepts are studies only.
 
-| Token     | Color   | Role                                        |
-| --------- | ------- | ------------------------------------------- |
-| ink       | #0A0A0A | Dark canvas                                 |
-| charcoal  | #191919 | Future surfaces                             |
-| gold      | #C6A76D | Launch text and focus                       |
-| bronze    | #8C7045 | Decorative rules                            |
-| ivory     | #F5F1EB | Primary type                                |
-| porcelain | #FAF9F6 | Future light editorial canvas with ink text |
-| mist      | #A7A7A7 | Secondary text on dark                      |
-| wine      | #4A1525 | Future accents on porcelain                 |
+## Inspect locally
 
-Use Bodoni Moda regular for headings and slogans and Manrope regular for supporting copy. Both Latin subsets are bundled from Fontsource with their OFL notices. Keep uppercase tracking for short labels and preserve live text for the logo.
+Run `pnpm dev --hostname 127.0.0.1` and open http://127.0.0.1:3000/design-system. Use the chapter index to inspect the artwork, tokens, type, layout, controls, forms, statuses, navigation, overlays, product fixtures, motion and language samples. Try Tab, Escape, arrow keys and mobile widths. The development page is excluded from production routing. Do not publish its fixtures.
 
-Use 5vw side gutters with device insets. Stack identity, image and copy in portrait. At 48rem and a 6:5 or wider ratio, pair a centered text block with the bottle. Scale gaps with viewport height, allow vertical scroll and keep controls reachable at 200% zoom.
+## Token reference
 
-Keep gold highlights narrow, glass edges sharp and shadows deep. The original AI-generated bottle is a concept image. Preserve its aspect ratio and avoid placing copy on highlights. Phase 4 should match this lighting with physically based glass, capped pixel density and a static image alternative.
+The [CSS master](src/styles/tokens.css) defines primitives first and semantic mappings second. [Colour tables](docs/design/COLOR_SYSTEM.md) list the 20 primitive colours and all region roles with contrast. [Type specimens](docs/design/TYPOGRAPHY.md) list all 26 classes, sizes, tracking, weight and leading. [Motion](docs/design/MOTION_GUIDELINES.md) and [layout](docs/design/RESPONSIVE_GUIDELINES.md) define all durations, grid, spacing and width choices. Keep src/showcase/reference.json synchronized with the CSS and update the visual proofs on change.
 
-Motion uses short staggered entrances and a slow opacity change. Hidden tabs pause. Reduced motion shows the final frame immediately. Future controls need semantic elements, visible focus, clear disabled and error states and keyboard parity. Target 4.5:1 contrast for normal text, 3:1 for large text and control boundaries. Test each color pairing on its actual background.
+| Tokens                                 | Value and responsibility                                       |
+| -------------------------------------- | -------------------------------------------------------------- |
+| --space-1 through --space-10           | 4, 8, 12, 16, 24, 32, 48, 64, 96, 144 px equivalents in rem    |
+| --columns, --gutter                    | 4 / 8 / 12 columns and 1rem–6rem inset at 5vw                  |
+| --measure, --form, --wide, --dashboard | 44 / 32 / 96 / 112 rem                                         |
+| --line, --radius, --ring               | 1px border, 3px corner, 2px solid focus with 4px offset        |
+| --shadow, --dim                        | 0 1rem 3rem #0003, opacity 0.65                                |
+| --z-menu, --z-dialog                   | 10, 20 for positioned layers. Native dialogs use the top layer |
+| --ease, --exit                         | cubic-bezier(.2,.75,.22,1), ease-in                            |
+| --display, --body                      | next/font local family variables                               |
+| Tailwind aliases                       | bg-canvas, text-copy, text-accent, font-editorial, font-sans   |
+
+## Compose
+
+Import @/styles/components.css once in a route layout using controls. Keep the teaser independent. Server components own markup. Isolate callbacks, quantity and disclosures in client components. The [component catalogue](docs/design/COMPONENT_LIBRARY.md) defines props, variants, states and evidence for every module.
+
+```tsx
+import { BrandLogo } from "@/components/brand";
+import { Section, Container, SectionHeading } from "@/components/layout";
+
+export function EditorialIntro() {
+  return (
+    <Section data-theme="light">
+      <Container width="measure">
+        <BrandLogo size={180} tone="text" />
+        <SectionHeading>Leave an Invisible Signature.</SectionHeading>
+      </Container>
+    </Section>
+  );
+}
+```
+
+Use a real link for a destination and a button for an action. Avoid clickable divs, unlabeled icon buttons, hidden validation and gold text on ivory. Keep heading order independent of class. Use lang, dir, logical properties and localized currency. Allow French text to wrap. Mirror directional UI without reversing the brand. Use static defaults, opt into animation only for no-preference and mount Visibility. Follow the [accessibility checklist](docs/design/ACCESSIBILITY.md) before shipping.

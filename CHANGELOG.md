@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 1 — Brand identity and design system
+
+- Replaced the temporary emblem and lettering with original SVG masters, application icons and a social image while retaining the launch artwork.
+- Added semantic surfaces, a fluid type scale, responsive layout and motion styles, reusable controls and isolated development specimens.
+- Expanded Playwright to Chromium, Firefox and WebKit with production exclusion checks and interactive accessibility tests.
+
 ## 0.1.0 — Phase 0
 
 - Published the original VANTÈRE Coming Soon page with local fonts, responsive imagery, reduced motion, custom recovery states, metadata and security headers.

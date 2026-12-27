@@ -13,6 +13,13 @@ const policy = [
 ].join("; ");
 const config: NextConfig = {
   poweredByHeader: false,
+  pageExtensions: [
+    ...(production ? [] : ["dev.tsx"]),
+    "tsx",
+    "ts",
+    "jsx",
+    "js",
+  ],
   devIndicators: false,
   async headers() {
     return [

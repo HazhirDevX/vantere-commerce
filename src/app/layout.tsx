@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brand/signature.webp",
-        width: 1254,
-        height: 1254,
+        url: "/brand/social.jpg",
+        width: 1200,
+        height: 630,
         alt: "VANTÈRE eau de parfum in amber light",
       },
     ],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/brand/signature.webp"],
+    images: ["/brand/social.jpg"],
   },
 };
 export const viewport: Viewport = {

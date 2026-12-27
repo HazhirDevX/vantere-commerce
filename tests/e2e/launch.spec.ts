@@ -27,7 +27,7 @@ const captures: Record<number, string> = {
   1920: "desktop",
 };
 for (const [width, height] of sizes) {
-  test(`presentation ${width} × ${height}`, async ({ page }) => {
+  test(`presentation ${width} × ${height}`, async ({ page, browserName }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => {
@@ -74,7 +74,13 @@ for (const [width, height] of sizes) {
       );
       if (process.env.CAPTURE_DIR)
         await page.screenshot({
-          path: process.env.CAPTURE_DIR + "/" + captures[width] + ".png",
+          path:
+            process.env.CAPTURE_DIR +
+            "/" +
+            browserName +
+            "/" +
+            captures[width] +
+            ".png",
           fullPage: true,
         });
     }

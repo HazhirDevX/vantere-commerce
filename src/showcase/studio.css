@@ -1,0 +1,108 @@
+@import "../styles/components.css";
+.studio {
+  overflow-wrap: anywhere;
+}
+.studio #index {
+  padding: var(--space-8) var(--gutter);
+  background: var(--charcoal);
+  display: grid;
+  gap: var(--space-6);
+}
+.studio h1 {
+  padding: 0;
+}
+.studio .type-eyebrow {
+  color: var(--accent);
+}
+.studio .row > .editorial-link:last-child {
+  margin-inline-start: auto;
+}
+.studio #index a {
+  padding-block: var(--space-3);
+}
+.trio,
+.duo,
+.chips {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.chips {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  width: 100%;
+  gap: var(--space-2);
+}
+.chip,
+.proof,
+.spec,
+.track {
+  padding: var(--space-4);
+  border: 1px solid var(--subtle);
+}
+.chip {
+  font-size: 0.875rem;
+}
+.proof {
+  display: grid;
+  gap: var(--space-5);
+  place-items: center;
+  color: var(--accent);
+  padding-block: var(--space-7);
+}
+.proof[data-theme="light"] {
+  color: var(--text);
+}
+.guide {
+  padding: 24px;
+  border: 1px dashed var(--accent);
+}
+.spec {
+  display: grid;
+  gap: var(--space-2);
+}
+.spec code {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.track {
+  text-align: center;
+  padding-inline: 0;
+  background: var(--surface);
+}
+.nav-demo {
+  container: header / inline-size;
+}
+.texture {
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 15%, transparent)
+    ),
+    url("/brand/logos/vantere-pattern.svg") right center / 20% auto no-repeat;
+}
+.texture .mast {
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
+}
+.studio .field {
+  align-content: start;
+}
+.studio .field :disabled {
+  opacity: 1;
+}
+.studio [dir="rtl"] {
+  font:
+    1.6rem/1.8 Tahoma,
+    Arial,
+    sans-serif;
+}
+.proof,
+.v-stack,
+.studio .spec {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.proof > * {
+  min-width: 0;
+  max-width: 100%;
+}

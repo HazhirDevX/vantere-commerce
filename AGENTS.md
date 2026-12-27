@@ -23,3 +23,25 @@ Hazhir Aso's fictional fragrance commerce portfolio demonstrates design, enginee
 3. Review the staged diff and secret exclusions. Verify authenticated HazhirDevX identity and author association. Use meaningful commits, preserve history and push to HazhirDevX/vantere-commerce. Keep main stable. Never force push.
 4. Confirm GitHub Actions outcome and remote SHA. Verify automatic Vercel production deployment of main, logs, public HTTP status, assets, headers, canonical origin, error handling and production smoke tests. Fix regressions and repeat.
 5. Report exact revision, test outcomes, measurements, screenshots, limitations and next authorized boundary. Mark only verified work complete.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+## Established identity
+
+Read DESIGN_SYSTEM.md and docs/design before UI changes. Reuse the cut V, outlined wordmark, semantic tokens, local type and typed controls. Maintain the development-only page extension. Run pnpm test:studio alongside pnpm check and verify the public showcase path returns 404. Preserve the three-engine checks.

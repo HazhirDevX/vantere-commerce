@@ -1,15 +1,19 @@
 # VANTÈRE progress
 
-| Area              | State                                                                     |
-| ----------------- | ------------------------------------------------------------------------- |
-| Current milestone | Foundation and visual identity                                            |
-| Completed         | Phase 0 initialization, documentation, CI, launch and deployment          |
-| In progress       | None                                                                      |
-| Blocked           | None for Phase 0                                                          |
-| Remaining         | Phases 1–19 planned in [ROADMAP.md](ROADMAP.md)                           |
-| Next              | Phase 1 — Brand Identity and Design System, awaiting separate instruction |
+| Area              | State                                                            |
+| ----------------- | ---------------------------------------------------------------- |
+| Current milestone | Foundation and visual identity                                   |
+| Completed         | Phase 0 initialization, documentation, CI, launch and deployment |
+| In progress       | Phase 1 release verification                                     |
+| Blocked           | None for Phase 0                                                 |
+| Remaining         | Phases 2–19 planned in [ROADMAP.md](ROADMAP.md)                  |
+| Next              | Phase 2 — Product Identity and Asset Creation, pending approval  |
 
-## Verified baseline
+## Phase 1 work
+
+The suspended-cut identity, twelve-chapter local showcase, reusable components, brand kit sources and three-engine QA matrix are implemented. Large PDF, ZIP and capture deliverables remain outside the app.
+
+## Phase 0 baseline
 
 Application commit e1e9c46 passed [GitHub Actions](https://github.com/HazhirDevX/vantere-commerce/actions/runs/52041794459) and automatically reached Vercel production deployment dpl_HManKW42cHSbkx7fusijGES4Emfb. The public site returned 200 and passed all 21 browser checks. See [Testing](TESTING.md) for scope and lab results. For later revisions consult the live checks and deployment history.
 

@@ -1,23 +1,9 @@
 @import "tailwindcss";
-:root {
-  --ink: #0a0a0a;
-  --charcoal: #191919;
-  --gold: #c6a76d;
-  --bronze: #8c7045;
-  --ivory: #f5f1eb;
-  --porcelain: #faf9f6;
-  --mist: #a7a7a7;
-  --wine: #4a1525;
-  color-scheme: dark;
-}
+@import "../styles/tokens.css";
 body {
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--body), sans-serif;
-}
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 6px;
 }
 .scene {
   position: relative;
@@ -42,20 +28,14 @@ body {
 .identity {
   grid-row: 1;
 }
-.identity svg {
+.seal {
   width: clamp(2rem, 5svh, 4rem);
   margin-bottom: 1svh;
 }
-h1,
+.identity h1,
 .slogan,
 .state {
   font-family: var(--display), serif;
-}
-h1 {
-  font-size: clamp(2.25rem, min(12vw, 7.5svh), 7rem);
-  letter-spacing: 0.14em;
-  padding-left: 0.14em;
-  line-height: 1.25;
 }
 .portrait {
   width: min(100vw, 52svh);
@@ -77,16 +57,16 @@ h1 {
 }
 .description {
   font-size: clamp(0.75rem, 1.55svh, 1.125rem);
-  color: #c7c1b8;
+  color: var(--secondary);
   letter-spacing: 0.035em;
   margin-top: 1.3svh;
 }
 .announcement {
-  font-size: clamp(0.6875rem, 1.35svh, 0.94rem);
+  font-size: clamp(0.75rem, 1.35svh, 0.94rem);
   letter-spacing: 0.36em;
   text-transform: uppercase;
   gap: 1.5em;
-  color: var(--gold);
+  color: var(--accent);
   margin-top: 5svh;
 }
 .announcement:before,
@@ -99,15 +79,15 @@ h1 {
 .announcement:after {
   transform: scaleX(-1);
 }
-footer {
+.scene footer {
   border-top: 1px solid #c6a76d38;
-  font-size: clamp(0.6875rem, 1.4svh, 1rem);
+  font-size: clamp(0.75rem, 1.4svh, 1rem);
   letter-spacing: 0.06em;
   padding-block: clamp(1rem, 3svh, 3rem);
-  color: #bcb6ac;
+  color: var(--secondary);
   gap: 0.5rem;
 }
-footer span:first-child {
+.scene footer span:first-child {
   letter-spacing: 0.16em;
 }
 @media (min-aspect-ratio: 6/5) and (min-width: 48rem) {
@@ -119,12 +99,9 @@ footer span:first-child {
     display: block;
     width: 49%;
   }
-  .identity svg {
+  .seal {
     width: clamp(3rem, 5vw, 6.5rem);
     margin-bottom: 4svh;
-  }
-  h1 {
-    font-size: min(6.55vw, 12svh);
   }
   .portrait {
     margin: 0;
@@ -155,23 +132,23 @@ footer span:first-child {
 }
 @media (prefers-reduced-motion: no-preference) {
   .portrait {
-    animation: light 1s ease-out;
+    animation: light var(--cinema) var(--ease);
   }
   .portrait img {
-    animation: glimmer 7s ease-in-out infinite alternate;
+    animation: glimmer var(--cinema) ease-in-out 2 alternate;
   }
   .identity,
   .slogan,
   .description,
   .announcement {
-    animation: enter 0.8s ease-out backwards;
+    animation: enter var(--reveal) var(--ease) backwards;
   }
   .slogan,
   .description {
-    animation-delay: 0.16s;
+    animation-delay: var(--micro);
   }
   .announcement {
-    animation-delay: 0.32s;
+    animation-delay: var(--overlay-in);
   }
   [data-paused] .scene * {
     animation-play-state: paused;
@@ -203,14 +180,48 @@ footer span:first-child {
   font-size: 1.6rem;
 }
 .state h1 {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .state a,
 .state button {
   font:
     1rem var(--body),
     sans-serif;
-  color: var(--gold);
+  color: var(--accent);
   cursor: pointer;
   text-decoration: underline;
+}
+
+.seal {
+  margin-inline: auto;
+}
+.identity {
+  width: min(76vw, 48svh);
+}
+.identity h1 {
+  margin: 0;
+  padding: 0;
+}
+.scene footer > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.state {
+  justify-items: center;
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 48rem) {
+  .identity {
+    width: 92%;
+    margin-inline: auto;
+  }
+  .seal {
+    margin-bottom: 2svh;
+  }
+  .slogan {
+    margin-top: 5svh;
+  }
 }

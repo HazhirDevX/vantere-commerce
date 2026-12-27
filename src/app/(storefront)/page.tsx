@@ -1,3 +1,4 @@
+import { BrandMonogram, BrandWordmark } from "@/components/brand";
 import Image from "next/image";
 import { site } from "@/config/site";
 import { Visibility } from "@/components/animations/visibility";
@@ -20,17 +21,13 @@ export default function Home() {
         </div>
         <div className="copy text-center">
           <div className="identity">
-            <svg aria-hidden="true" viewBox="0 0 100 100" className="mx-auto">
-              <path
-                fill="#c6a76d"
-                d="M11 20h32v2h-9l22 50 20-50H65v-2h24v2h-9L53 85h-3L21 22H11z"
-              />
-              <path
-                fill="#f5f1eb"
-                d="M50 13q1 13 8 16-7 3-8 16-1-13-8-16 7-3 8-16"
-              />
-            </svg>
-            <h1>{site.name}</h1>
+            <div className="seal">
+              <BrandMonogram decorative />
+            </div>
+            <h1>
+              <span className="sr-only">{site.name}</span>
+              <BrandWordmark decorative />
+            </h1>
           </div>
           <p className="slogan">{site.slogan}</p>
           <p className="description">
@@ -43,7 +40,9 @@ export default function Home() {
       </main>
       <footer className="flex flex-wrap justify-between items-center">
         <span>
-          © {new Date().getUTCFullYear()} {site.name}
+          © {new Date().getUTCFullYear()}{" "}
+          <span className="sr-only">{site.name}</span>
+          <BrandWordmark decorative size={82} />
         </span>
         <span>Concept by Hazhir Aso</span>
       </footer>
