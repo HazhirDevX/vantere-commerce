@@ -1,0 +1,10 @@
+.next
+node_modules
+.vercel
+next-env.d.ts
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+public
+src/fonts

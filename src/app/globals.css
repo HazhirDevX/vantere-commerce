@@ -1,0 +1,216 @@
+@import "tailwindcss";
+:root {
+  --ink: #0a0a0a;
+  --charcoal: #191919;
+  --gold: #c6a76d;
+  --bronze: #8c7045;
+  --ivory: #f5f1eb;
+  --porcelain: #faf9f6;
+  --mist: #a7a7a7;
+  --wine: #4a1525;
+  color-scheme: dark;
+}
+body {
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--body), sans-serif;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) max(5vw, env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(5vw, env(safe-area-inset-left));
+}
+.scene main {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding-block: 1rem;
+}
+.copy {
+  display: contents;
+}
+.identity {
+  grid-row: 1;
+}
+.identity svg {
+  width: clamp(2rem, 5svh, 4rem);
+  margin-bottom: 1svh;
+}
+h1,
+.slogan,
+.state {
+  font-family: var(--display), serif;
+}
+h1 {
+  font-size: clamp(2.25rem, min(12vw, 7.5svh), 7rem);
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  line-height: 1.25;
+}
+.portrait {
+  width: min(100vw, 52svh);
+  aspect-ratio: 1;
+  position: relative;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 16% 83%, transparent);
+  margin-inline: -5vw;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 22% 78%, transparent);
+}
+.slogan {
+  font-size: clamp(1.12rem, min(5.7vw, 3.1svh), 3.5rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.description {
+  font-size: clamp(0.75rem, 1.55svh, 1.125rem);
+  color: #c7c1b8;
+  letter-spacing: 0.035em;
+  margin-top: 1.3svh;
+}
+.announcement {
+  font-size: clamp(0.6875rem, 1.35svh, 0.94rem);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  gap: 1.5em;
+  color: var(--gold);
+  margin-top: 5svh;
+}
+.announcement:before,
+.announcement:after {
+  content: "";
+  height: 1px;
+  width: clamp(2rem, 5vw, 6rem);
+  background: linear-gradient(90deg, transparent, var(--bronze));
+}
+.announcement:after {
+  transform: scaleX(-1);
+}
+footer {
+  border-top: 1px solid #c6a76d38;
+  font-size: clamp(0.6875rem, 1.4svh, 1rem);
+  letter-spacing: 0.06em;
+  padding-block: clamp(1rem, 3svh, 3rem);
+  color: #bcb6ac;
+  gap: 0.5rem;
+}
+footer span:first-child {
+  letter-spacing: 0.16em;
+}
+@media (min-aspect-ratio: 6/5) and (min-width: 48rem) {
+  .scene main {
+    justify-items: start;
+    padding-top: 8svh;
+  }
+  .copy {
+    display: block;
+    width: 49%;
+  }
+  .identity svg {
+    width: clamp(3rem, 5vw, 6.5rem);
+    margin-bottom: 4svh;
+  }
+  h1 {
+    font-size: min(6.55vw, 12svh);
+  }
+  .portrait {
+    margin: 0;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(58vw, 104svh);
+    height: 100%;
+    aspect-ratio: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
+  }
+  .portrait img {
+    object-fit: contain;
+    object-position: center 45%;
+    mask-image: linear-gradient(#000 76%, transparent 96%);
+  }
+  .slogan {
+    margin-top: 3svh;
+    font-size: clamp(1.3rem, 2.55vw, 4.25rem);
+  }
+  .description {
+    margin-top: 1.8svh;
+    font-size: clamp(0.8rem, 1.1vw, 1.4rem);
+  }
+  .announcement {
+    margin-top: 8svh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    animation: light 1s ease-out;
+  }
+  .portrait img {
+    animation: glimmer 7s ease-in-out infinite alternate;
+  }
+  .identity,
+  .slogan,
+  .description,
+  .announcement {
+    animation: enter 0.8s ease-out backwards;
+  }
+  .slogan,
+  .description {
+    animation-delay: 0.16s;
+  }
+  .announcement {
+    animation-delay: 0.32s;
+  }
+  [data-paused] .scene * {
+    animation-play-state: paused;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+@keyframes light {
+  from {
+    opacity: 0.55;
+  }
+}
+@keyframes glimmer {
+  to {
+    opacity: 0.88;
+  }
+}
+.state {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 1.5rem;
+  font-size: 1.6rem;
+}
+.state h1 {
+  font-size: 2rem;
+}
+.state a,
+.state button {
+  font:
+    1rem var(--body),
+    sans-serif;
+  color: var(--gold);
+  cursor: pointer;
+  text-decoration: underline;
+}
