@@ -15,7 +15,7 @@ it("orders 35 nature studies under the correct references", () => {
         .filter((p) => p.group !== "collection")
         .map((p) => p.group),
     ).size,
-  ).toBe(9);
+  ).toBe(12);
   for (const group of [...members.map((p) => p.slug), "collection"]) {
     const rows = elementsPhotography.filter((p) => p.group === group);
     const all = group === "collection";
@@ -60,20 +60,22 @@ it("orders 35 nature studies under the correct references", () => {
 it("checks every rendition header, size, aspect and unique file digest", () => {
   const hashes = new Set<string>();
   const all = allPhotography;
-  expect(new Set(all.map((p) => p.id)).size).toBe(105);
+  expect(new Set(all.map((p) => p.id)).size).toBe(140);
   expect(
     catalog.assets.filter(
       (a) => a.role === "campaign" && a.status === "Optimized",
     ),
-  ).toHaveLength(105);
+  ).toHaveLength(140);
   for (const p of all) {
     const base =
       "docs/products/photography/" +
-      (p.collectionId === "col-03"
-        ? "les-elements/"
-        : p.collectionId === "col-02"
-          ? "la-lumiere/"
-          : "");
+      (p.collectionId === "col-04"
+        ? "les-passions/"
+        : p.collectionId === "col-03"
+          ? "les-elements/"
+          : p.collectionId === "col-02"
+            ? "la-lumiere/"
+            : "");
     const [x, y] = p.ratio.split(":").map(Number);
     expect(Math.abs(p.nativeWidth / p.nativeHeight - x / y)).toBeLessThan(
       0.002,
@@ -94,5 +96,5 @@ it("checks every rendition header, size, aspect and unique file digest", () => {
       hashes.add(createHash("sha256").update(file).digest("hex"));
     }
   }
-  expect(hashes.size).toBe(315);
+  expect(hashes.size).toBe(420);
 });

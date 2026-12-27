@@ -1,0 +1,9 @@
+# Warm materials · 100 ml
+
+The front and profile guides follow the [Architectural Monolith](../BOTTLE_DESIGN.md). At 3.125 units per mm in a 400 × 500 proof, register crown, step, collar, shoulder, meniscus, heel and base. Target a face of 80 × 116 mm, 42 mm depth, 47 × 29 × 27 mm cap, 24 × 5 mm collar, 14 mm heel and 42 × 30 mm transfer. These are design targets. Rendered transmission, fill and capacity have no physical certification.
+
+- AURELLE uses 57% smoked amber, honey liquid, a rounded bevel and amber rim. A polished champagne brass cap reflects a bright strip above gold brass. Set champagne ceramic #F5D794 against the dark face. Show sunlight grazing #8F471D linen.
+- VELVET ROUGE uses 39% burgundy, garnet liquid and a scalloped shoulder. Preserve the horizontal rosewood grain around the petal fold, rose brass and velvet band. Use rose foil #E8D2AF and side light on #4A1525 pile.
+- AMBRE N°9 uses 55% copper amber, cognac liquid and a deep bevel. Count nine copper ribs on the front and macro. The smooth side uses texture from the oblique return. The group cap faces use the registered reference to prevent rib drift. The engraved collar numeral is a vector relief effect. Use #FFE0A0 over dark glass and a #823F22 silk-grain case.
+
+Each image began as a separate generation. Exact submitted prompts, UTC dates, inputs, original filenames, revisions and finishing details accompany the native PNGs in the owner archive. The model identifier and seeds were unavailable. Two shallow AURELLE attempts were rejected before the perspective guide was added. The approved wordmark and outlined Bodoni Moda and Manrope lettering follow the projected face. Monograms mark the cases. The crown top is generally hidden. Review that mark again when modelling the closure. The group case tops were extended for foil clearance. Props illustrate accords only.

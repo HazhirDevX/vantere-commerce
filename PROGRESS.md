@@ -1,6 +1,6 @@
 # VANTÈRE progress
 
-Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. The 35 [La Lumière images](docs/products/photography/LA_LUMIERE.md) use the same bottle. [Les Éléments](docs/products/photography/LES_ELEMENTS.md) has 35 reviewed images and 105 WebP derivatives. Phase 2.7 awaits authorization. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
+Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept A](docs/products/BOTTLE_DESIGN.md). All 35 [Les Ombres frames](docs/products/photography/LES_OMBRES.md) are reviewed. The 35 [La Lumière images](docs/products/photography/LA_LUMIERE.md) use the same bottle. [Les Éléments](docs/products/photography/LES_ELEMENTS.md) has 35 reviewed images and 105 WebP derivatives. [Les Passions](docs/products/photography/LES_PASSIONS.md) adds 35 individually generated compositions and 105 responsive WebPs. Phase 2.8 awaits authorization. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
 
 - Phase 2.1 — Fragrance Collection Architecture · Complete
 - Phase 2.2 — Product Information and Structured Catalog · Complete
@@ -8,7 +8,7 @@ Phases 0 and 1 are complete. Phase 2 is in progress. The owner approved [Concept
 - Phase 2.4 — Les Ombres Product Photography · Complete
 - Phase 2.5 — La Lumière Product Photography · Complete
 - Phase 2.6 — Les Éléments Product Photography · Complete
-- Phase 2.7 — Les Passions Product Photography · Pending
+- Phase 2.7 — Les Passions Product Photography · Complete
 - Phase 2.8 — Cinematic Campaigns and Homepage Assets · Pending
 - Phase 2.9 — Asset Optimization and Final Verification · Pending
 
@@ -33,3 +33,9 @@ Application commit e1e9c46 passed [GitHub Actions](https://github.com/HazhirDevX
 The bottle is a static concept visual. The site offers no transactions or sign-up. Chromium automation and lab scores leave physical-device behavior, formal accessibility conformance and field metrics unverified.
 
 GitHub and Vercel are connected. Future work introduces Neon and Prisma in Phase 5, Auth.js and Resend in Phase 8, Stripe sandbox in Phase 9 and Cloudinary in Phase 11. Optional Redis, AI and monitoring require separate justification. No future credentials are needed now.
+
+## Phase 2.7 verification
+
+All 34 local unit, 84 production browser and 48 studio checks passed. All 420 WebPs decoded and 315 prior files matched their baseline Git objects.
+
+The c6497ee baseline passed 32 unit, 81 public and 39 studio checks. The extended suite checks the 140-frame archive, 420 derivatives, exact labels, all four collections, gesture navigation and production exclusion. See [the preliminary review](docs/products/photography/FOUR_COLLECTIONS_REVIEW.md) for remaining visual checks. Phase 2 remains open.

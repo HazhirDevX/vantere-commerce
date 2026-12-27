@@ -53,3 +53,7 @@ Run pnpm test:studio for 33 cases in Chromium, Firefox and WebKit. LIGHT_DIR opt
 Run pnpm check for formatting, lint, type checks, 32 Vitest cases, production build and 81 public browser cases. The photography tests require 105 distinct IDs, 315 unique digests, exact relationships and dimensions including the AZURE mobile source exception. Check the build manifest and static chunks for lab markers.
 
 Run pnpm test:studio for 39 cases. Set ELEMENTS_DIR to capture the collection, products, comparisons and touch viewer in Chromium. Check the first load, ten comparison rows, three campaign images, nine fronts, missing-image recovery, modal keyboard controls and contrast. Repeat pnpm test:e2e with SMOKE_URL and CAPTURE_DIR against the live alias. Compare all 15 captures to the Phase 2.5 set.
+
+## Phase 2.7
+
+Run pnpm check for formatting, lint, strict TypeScript, 34 unit cases, the build and 84 production browser cases. Run pnpm test:studio for 48 studio cases. Set PASSIONS_DIR to capture Chromium views. The tests cover all twelve galleries and twenty group frames, 420 unique file digests, dimensions, archive filtering and recovery, keyboard and touch events. On the public host check gallery isolation, console, first-party requests and fifteen screenshots against the preceding release. Mobile Lighthouse is a lab measurement.

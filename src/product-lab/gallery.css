@@ -23,7 +23,10 @@
 .lab .heroPrint img {
   height: clamp(20rem, 54vw, 42rem);
 }
-.lab :is(#campaign, #light-campaign, #elements-campaign) .heroPrint img {
+.lab
+  :is(#campaign, #light-campaign, #elements-campaign, #passions-campaign)
+  .heroPrint
+  img {
   height: auto;
   max-height: 76svh;
 }
@@ -118,7 +121,7 @@ body:has(.exhibit dialog[open]) {
 .lab [data-theme="light"] .heroPrint {
   background: var(--surface);
 }
-.lab :is(#light-campaign, #elements-campaign) {
+.lab :is(#light-campaign, #elements-campaign, #passions-campaign) {
   margin-bottom: var(--space-7);
 }
 .lab .heroPrint span[role="status"] {
@@ -128,7 +131,7 @@ body:has(.exhibit dialog[open]) {
 }
 @media (min-width: 75rem) {
   .lab #lineup .proofs {
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 @media (max-width: 48rem) {
@@ -139,4 +142,37 @@ body:has(.exhibit dialog[open]) {
 .lab #elements-campaign {
   background: linear-gradient(140deg, #132039, #0e332b);
   padding: var(--space-4);
+}
+.lab #passions-campaign {
+  background: linear-gradient(135deg, #4a1525, #23120f);
+  padding: var(--space-4);
+}
+.lab .filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+.lab .filters :is(select, button) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+.lab .heroPrint,
+.lab .loupe:not(.enlarged) {
+  touch-action: pan-y pinch-zoom;
+}
+.lab .archive {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 55rem) {
+  .lab .archive,
+  .lab #collection-heroes .proofs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

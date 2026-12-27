@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 2.7 — Les Passions
+
+Added 35 original photographs and 105 responsive files for AURELLE, VELVET ROUGE, AMBRE N°9 and the group. The private lab compares twelve fronts and four collections with filters and horizontal swipe navigation. The owner archive contains separate sources, transfers and exact prompts. Public routes and pricing are unchanged.
+
 ## Phase 2.6 — Les Éléments
 
 Added 35 digital compositions, 105 WebPs and four responsive framing guides. The development lab now compares nine fronts, three collection heroes and ten categories. Medium comparison previews and lazy loading limit initial transfers. Preserved both previous collections and public routes.

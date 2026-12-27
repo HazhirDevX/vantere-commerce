@@ -35,7 +35,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 - Phase 2.4 — Les Ombres Product Photography · Complete
 - Phase 2.5 — La Lumière Product Photography · Complete
 - Phase 2.6 — Les Éléments Product Photography · Complete
-- Phase 2.7 — Les Passions Product Photography · Pending
+- Phase 2.7 — Les Passions Product Photography · Complete
 - Phase 2.8 — Cinematic Campaigns and Homepage Assets · Pending
 - Phase 2.9 — Asset Optimization and Final Verification · Pending
 - **Scope and features** Twelve original fragrances, product descriptions, fragrance notes, bottle concepts, original packaging, product photography and visual assets.

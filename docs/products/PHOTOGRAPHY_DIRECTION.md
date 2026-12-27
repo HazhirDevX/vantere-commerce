@@ -18,3 +18,5 @@ Concept A is approved. [Les Ombres](photography/LES_OMBRES.md) has 30 single-pro
 | AMBRE N°9    | #823F22 / #FFE0A0 / #AB633D | Copper workshop   | Warm copper reflections with controlled contrast.             | Warm metal bounce on charcoal    |
 
 Future public assets can use public/products/{slug}/ with view, size and width in the filename once reviewed. No gallery loads on the Coming Soon route.
+
+[Les Passions](photography/LES_PASSIONS.md) moves through three moments of light inside a room. See [warm materials](photography/WARM_MATERIALS.md), [motion references](photography/LES_PASSIONS_MOTION_REFERENCES.md) and the [four-collection review](photography/FOUR_COLLECTIONS_REVIEW.md).

@@ -54,6 +54,26 @@ export function Gallery({
   const [zoom, toggle] = useState(false);
   const ref = useRef<HTMLDialogElement>(null);
   const current = photos[at];
+  const start = useRef<[number, number] | null>(null);
+  const swipe = {
+    onTouchStart(e: React.TouchEvent) {
+      const t = e.touches[0];
+      start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
+    },
+    onTouchCancel() {
+      start.current = null;
+    },
+    onTouchEnd(e: React.TouchEvent) {
+      const point = start.current;
+      start.current = null;
+      if (!point || zoom || e.touches.length) return;
+      const t = e.changedTouches[0],
+        dx = t.clientX - point[0],
+        dy = t.clientY - point[1];
+      if (Math.abs(dx) > 48 && Math.abs(dx) > 1.6 * Math.abs(dy))
+        move(dx < 0 ? 1 : -1);
+    },
+  };
   const move = (by: number) => {
     toggle(false);
     select((v) => (v + by + photos.length) % photos.length);
@@ -96,6 +116,7 @@ export function Gallery({
       <button
         type="button"
         className="heroPrint"
+        {...swipe}
         aria-label={"Full screen ↗ " + title}
         onClick={(event) => {
           event.currentTarget.focus({ preventScroll: true });
@@ -141,7 +162,11 @@ export function Gallery({
           <span>{title}</span>
           <button onClick={() => ref.current?.close()}>Close ×</button>
         </div>
-        <div className={zoom ? "loupe enlarged" : "loupe"} key={current.id}>
+        <div
+          {...swipe}
+          className={zoom ? "loupe enlarged" : "loupe"}
+          key={current.id}
+        >
           <Print photo={current} />
         </div>
         {controls}
@@ -154,7 +179,7 @@ export function Comparison({
   mode = "dark",
 }: {
   photos: readonly Photo[];
-  mode?: "dark" | "light" | "lineup" | "elements" | "heroes";
+  mode?: "dark" | "light" | "lineup" | "elements" | "heroes" | "passions";
 }) {
   const views = {
     dark: { id: "comparison", label: "Les Ombres", orders: [1, 3, 4, 6, 9] },
@@ -168,7 +193,12 @@ export function Comparison({
       label: "Les Éléments",
       orders: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     },
-    lineup: { id: "lineup", label: "Nine fragrances", orders: [1] },
+    passions: {
+      id: "passions-comparison",
+      label: "Les Passions",
+      orders: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    },
+    lineup: { id: "lineup", label: "Twelve fragrances", orders: [1] },
     heroes: { id: "collection-heroes", label: "Campaigns", orders: [1] },
   };
   const { id, label, orders } = views[mode];
@@ -177,7 +207,7 @@ export function Comparison({
       <small>{label} / Alignment</small>
       <h2 className="type-h2">
         {mode === "lineup"
-          ? "One silhouette, nine finishes"
+          ? "One silhouette, twelve finishes"
           : mode === "heroes"
             ? "Collection campaigns"
             : "Across the collection"}
@@ -204,6 +234,149 @@ export function Comparison({
         );
       })}
       <a href="#folio">Return to contents ↑</a>
+    </section>
+  );
+}
+type Choice = { id: string; name: string };
+const comparisons: Record<string, (p: Photo) => boolean> = {
+  Fronts: (p) => p.group !== "collection" && p.order === 1,
+  Packaging: (p) => p.group !== "collection" && p.order === 4,
+  "Open cases": (p) => p.group !== "collection" && p.order === 5,
+  Details: (p) => p.group !== "collection" && p.order === 6,
+  Cinematic: (p) => p.group !== "collection" && p.order === 9,
+  "Desktop and mobile": (p) =>
+    p.group === "collection" ? p.order <= 2 : p.order >= 9,
+  "Collection heroes": (p) => p.group === "collection" && p.order === 1,
+  "Collection campaigns": (p) => p.group === "collection",
+  "All photographs": () => true,
+};
+const orientation = (p: Photo) =>
+  p.width === p.height
+    ? "Square"
+    : p.width > p.height
+      ? "Landscape"
+      : "Portrait";
+export function Library({
+  photos,
+  collections,
+  products,
+}: {
+  photos: readonly Photo[];
+  collections: readonly Choice[];
+  products: readonly Choice[];
+}) {
+  const [mode, setMode] = useState("Fronts");
+  const [collection, setCollection] = useState("");
+  const [product, setProduct] = useState("");
+  const [category, setCategory] = useState("");
+  const [shape, setShape] = useState("");
+  const [status, setStatus] = useState("");
+  const options = (values: string[]) =>
+    [...new Set(values)].map((name) => ({ id: name, name }));
+  const field = (
+    label: string,
+    value: string,
+    set: (v: string) => void,
+    items: readonly Choice[],
+    any = true,
+  ) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => set(e.target.value)}>
+        {any && <option value="">All</option>}
+        {items.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const matches = photos.filter(
+    (p) =>
+      comparisons[mode](p) &&
+      (!collection || p.collectionId === collection) &&
+      (!product || p.productIds.includes(product)) &&
+      (!shape || shape === orientation(p)) &&
+      (!status || p.completion === status) &&
+      (!category || p.category === category),
+  );
+  return (
+    <section id="compare-library">
+      <small>Archive / Four collections</small>
+      <h2 className="type-h2">Compare photographs</h2>
+      <div className="filters">
+        {field(
+          "Comparison",
+          mode,
+          setMode,
+          options(Object.keys(comparisons)),
+          false,
+        )}
+        {field("Collection", collection, setCollection, collections)}
+        {field("Fragrance", product, setProduct, products)}
+        {field(
+          "Category",
+          category,
+          setCategory,
+          options(photos.map((p) => p.category)),
+        )}
+        {field(
+          "Orientation",
+          shape,
+          setShape,
+          options(photos.map(orientation)),
+        )}
+        {field(
+          "Completion",
+          status,
+          setStatus,
+          options(photos.map((p) => p.completion)),
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            setMode("All photographs");
+            setCollection("");
+            setProduct("");
+            setShape("");
+            setCategory("");
+            setStatus("");
+          }}
+        >
+          Clear filters
+        </button>
+      </div>
+      <p role="status">
+        {matches.length} photographs
+        {matches.length === 0
+          ? " · Clear filters or choose another comparison."
+          : ""}
+      </p>
+      <div className="proofs archive">
+        {matches.map((p) => (
+          <figure key={p.id}>
+            <a
+              href={
+                "#" +
+                (p.group === "collection"
+                  ? [
+                      "campaign",
+                      "light-campaign",
+                      "elements-campaign",
+                      "passions-campaign",
+                    ][Number(p.collectionId?.slice(-1)) - 1]
+                  : p.group)
+              }
+            >
+              <Print photo={p} preview />
+            </a>
+            <figcaption>
+              {p.alt.split(" — ")[0]} · {p.category}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }

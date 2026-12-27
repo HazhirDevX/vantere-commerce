@@ -16,7 +16,7 @@ test("switch collections, compare eight angles and review a mobile campaign", as
     "light",
   );
   await expect(page.locator("#light-comparison figure")).toHaveCount(24);
-  await expect(page.locator("#lineup figure")).toHaveCount(9);
+  await expect(page.locator("#lineup figure")).toHaveCount(12);
   await expect(page.locator("#light-campaign .film button")).toHaveCount(5);
   for (const name of ["ÉCLAT", "LUMIÈRE", "NEIGE"]) {
     const group = page.getByRole("group", {

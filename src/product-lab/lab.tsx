@@ -12,7 +12,7 @@ import {
   weightedScore,
 } from "@/features/products/catalog";
 import { validateCatalog } from "@/features/products/validate";
-import { Gallery, Comparison } from "./gallery";
+import { Gallery, Comparison, Library } from "./gallery";
 import { photography } from "@/features/products/data/photography";
 import { elementsPhotography } from "@/features/products/data/elements-photography";
 import "./lab.css";
@@ -60,7 +60,10 @@ export function ProductLab() {
             ["campaign", "Dark campaign"],
             ["light-campaign", "Light campaign"],
             ["elements-campaign", "Nature campaign"],
-            ["lineup", "Nine fronts"],
+            ["passions-campaign", "Warm campaign"],
+            ["passions-comparison", "Warm studies"],
+            ["compare-library", "Filter library"],
+            ["lineup", "Twelve fronts"],
             ["collection-heroes", "Compare campaigns"],
             ["elements-comparison", "Nature studies"],
             ["light-comparison", "Light studies"],
@@ -78,7 +81,7 @@ export function ProductLab() {
       </header>
       <section className="spread">
         <div>
-          <small>PRIVATE EDITION / 02.6</small>
+          <small>PRIVATE EDITION / 02.7</small>
           <h1 className="type-display-lg">
             Twelve
             <br />
@@ -107,6 +110,11 @@ export function ProductLab() {
         const frames = allPhotography.filter((a) => a.collectionId === c.id);
         const campaigns = frames.filter((p) => p.group === "collection");
         const light = c.id === "col-02";
+        const section = light
+          ? "light"
+          : c.id === "col-03"
+            ? "elements"
+            : "passions";
         return (
           <section
             id={c.slug}
@@ -126,27 +134,22 @@ export function ProductLab() {
                 <Palette colors={c.palette} />
               </div>
             </div>
-            {(light || c.id === "col-03") && (
-              <div id={light ? "light-campaign" : "elements-campaign"}>
+            {c.id !== "col-01" && (
+              <div id={section + "-campaign"}>
                 <nav aria-label={c.name + " studies"}>
                   {getProductsByCollection(c.id).map((p) => (
                     <a key={p.id} href={"#" + p.slug}>
                       {p.name}
                     </a>
                   ))}
-                  <a
-                    href={light ? "#light-comparison" : "#elements-comparison"}
-                  >
+                  <a href={"#" + section + "-comparison"}>
                     Compare photographs
                   </a>
                   <a href="#campaign">Les Ombres</a>
-                  <a href="#lineup">Nine fronts</a>
+                  <a href="#lineup">Twelve fronts</a>
                 </nav>
                 {campaigns.length ? (
-                  <Gallery
-                    photos={campaigns}
-                    title={light ? "La Lumière" : "Les Éléments"}
-                  />
+                  <Gallery photos={campaigns} title={c.name} />
                 ) : (
                   <p>
                     Collection campaign in progress · Browse the individual
@@ -263,6 +266,15 @@ export function ProductLab() {
       <Comparison photos={photography} />
       <Comparison photos={lightPhotography} mode="light" />
       <Comparison photos={elementsPhotography} mode="elements" />
+      <Comparison
+        photos={allPhotography.filter((p) => p.collectionId === "col-04")}
+        mode="passions"
+      />
+      <Library
+        photos={allPhotography}
+        collections={collections}
+        products={catalog.fragrances}
+      />
       <Comparison photos={allPhotography} mode="lineup" />
       <Comparison photos={allPhotography} mode="heroes" />
       <section id="library">

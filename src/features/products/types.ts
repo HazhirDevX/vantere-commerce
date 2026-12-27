@@ -165,6 +165,9 @@ export type Photo = ProductAsset &
       | "azure"
       | "verde"
       | "santal-vii"
+      | "aurelle"
+      | "velvet-rouge"
+      | "ambre-no-9"
       | "collection";
     productIds: readonly string[];
     role: "campaign";
@@ -204,4 +207,10 @@ export type ElementPhoto = Photo & {
     desktopSafe: readonly [number, number, number, number];
     mobileSafe: readonly [number, number, number, number];
   };
+};
+export type PassionPhoto = Omit<ElementPhoto, "collectionId" | "framing"> & {
+  collectionId: "col-04";
+  generationRecord: string;
+  framing: Pick<NonNullable<ElementPhoto["framing"]>, "bounds" | "focalPoint"> &
+    Partial<NonNullable<ElementPhoto["framing"]>>;
 };

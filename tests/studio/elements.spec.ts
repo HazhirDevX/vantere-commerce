@@ -14,7 +14,7 @@ test("switch collections, compare ten nature studies and review a mobile campaig
   await page.goto("/product-lab");
   await page.locator("#santal-vii [data-ready]").waitFor();
   expect(initial.size).toBeLessThan(10);
-  await expect(page.locator("#collection-heroes figure")).toHaveCount(3);
+  await expect(page.locator("#collection-heroes figure")).toHaveCount(4);
   await expect(
     page.locator('#elements-comparison img[src$="-medium.webp"]'),
   ).toHaveCount(30);
@@ -22,7 +22,7 @@ test("switch collections, compare ten nature studies and review a mobile campaig
   await expect(page).toHaveURL(/#les-elements$/);
   await expect(page.locator("#les-elements")).toBeInViewport();
   await expect(page.locator("#elements-comparison figure")).toHaveCount(30);
-  await expect(page.locator("#lineup figure")).toHaveCount(9);
+  await expect(page.locator("#lineup figure")).toHaveCount(12);
   await expect(page.locator("#elements-campaign .film button")).toHaveCount(5);
   for (const name of ["AZURE", "VÉRDE", "SANTAL VII"]) {
     const group = page.getByRole("group", {
