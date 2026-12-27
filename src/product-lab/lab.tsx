@@ -10,6 +10,8 @@ import {
   weightedScore,
 } from "@/features/products/catalog";
 import { validateCatalog } from "@/features/products/validate";
+import { Gallery, Comparison } from "./gallery";
+import { photography } from "@/features/products/data/photography";
 import "./lab.css";
 
 function Study({ name }: { name: string }) {
@@ -52,6 +54,8 @@ export function ProductLab() {
         <nav aria-label="Studies">
           {[
             ...collections.map((c) => [c.slug, c.name]),
+            ["campaign", "Campaign"],
+            ["comparison", "Compare"],
             ["library", "Notes"],
             ["studies", "Bottle"],
             ["pack", "Packaging"],
@@ -65,7 +69,7 @@ export function ProductLab() {
       </header>
       <section className="spread">
         <div>
-          <small>PRIVATE EDITION / 02 A</small>
+          <small>PRIVATE EDITION / 02.4</small>
           <h1 className="type-display-lg">
             Twelve
             <br />
@@ -78,8 +82,17 @@ export function ProductLab() {
         </div>
         <figure>
           <Study name="a-angle" />
-          <figcaption>NOCTIS / Study A · Provisional</figcaption>
+          <figcaption>NOCTIS / Study A · Approved</figcaption>
         </figure>
+      </section>
+      <section id="campaign">
+        <small>01 / The Shadows</small>
+        <h2 className="type-h1">Les Ombres</h2>
+        <p className="type-intro">After dark, the edges sharpen.</p>
+        <Gallery
+          photos={photography.filter((p) => p.group === "collection")}
+          title="Les Ombres"
+        />
       </section>
       {collections.map((c, i) => (
         <section id={c.slug} key={c.id}>
@@ -99,8 +112,16 @@ export function ProductLab() {
           {getProductsByCollection(c.id).map((p) => (
             <article key={p.id} id={p.slug} className="spread">
               <div>
-                {p.slug === "noctis" ? (
-                  <Study name="a-front" />
+                {c.id === "col-01" ? (
+                  <>
+                    <Gallery
+                      title={p.name}
+                      photos={photography.filter((a) => a.group === p.slug)}
+                    />
+                    <p>
+                      {p.packaging.texture} · {p.packaging.structure}
+                    </p>
+                  </>
                 ) : (
                   <div
                     className="tone"
@@ -119,8 +140,9 @@ export function ProductLab() {
                   </div>
                 )}
                 <small>
-                  {p.slug === "noctis" ? "Concept A" : "Colour study"} /
-                  Photography planned
+                  {c.id === "col-01"
+                    ? "10 photographs / Reviewed"
+                    : "Colour study / Photography planned"}
                 </small>
                 <Palette colors={Object.values(p.palette)} />
                 <p>
@@ -185,6 +207,7 @@ export function ProductLab() {
           <a href="#folio">Return to contents ↑</a>
         </section>
       ))}
+      <Comparison photos={photography} />
       <section id="library">
         <small>Olfactory index / Fictional accords</small>
         <h2 className="type-h1">Notes</h2>
@@ -202,7 +225,7 @@ export function ProductLab() {
         <small>NOCTIS / 100 ml</small>
         <h2 className="type-h1">The bottle studies</h2>
         <p>
-          Provisional master A preserves a broad face for lettering and a clear
+          Approved master A preserves a broad face for lettering and a clear
           glass heel. All images are digital concepts.
         </p>
         <div className="plates">
@@ -233,7 +256,7 @@ export function ProductLab() {
       </section>
       <section id="index">
         <h2 className="type-h1">Asset register</h2>
-        <p>16 studies reviewed · 12 campaigns planned</p>
+        <p>16 studies · 35 photographs reviewed · 9 campaigns planned</p>
         {assets.map((a) => (
           <div className="rating" key={a.id}>
             <span>{a.id}</span>

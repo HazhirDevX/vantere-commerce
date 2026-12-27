@@ -54,4 +54,4 @@ The [design system](DESIGN_SYSTEM.md) is the reference for all future UI work. S
 
 ## Phase 2 · Fragrance studies
 
-Run pnpm dev and open /product-lab for the [four collections](docs/products/COLLECTIONS.md), 60 sizes and [NOCTIS review](docs/products/BOTTLE_DESIGN.md). The catalog and both review routes are excluded from production. 2.4 awaits owner review. The public site remains Coming Soon.
+Run pnpm dev and open /product-lab for the [four collections](docs/products/COLLECTIONS.md), 60 sizes and [NOCTIS review](docs/products/BOTTLE_DESIGN.md). The catalog and both review routes are excluded from production. Open [Les Ombres](docs/products/photography/LES_OMBRES.md) for the 35 digital photographs. In development, select a thumbnail, use the arrow keys and open Full screen. Escape restores focus. The public site remains Coming Soon.

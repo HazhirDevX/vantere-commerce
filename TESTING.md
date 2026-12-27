@@ -37,3 +37,7 @@ The post-change mobile Lighthouse run returned 100 for performance, accessibilit
 ## Phase 2A coverage
 
 The unchanged baseline passed 21 unit, 69 public and 18 development cases. Five new catalog cases exercise all records, invalid inputs, cents and image headers. Run pnpm check for formatting, lint, types, 26 unit cases, build and 72 production browser cases. Run pnpm test:studio for 24 development cases, including the lab at 17 widths from 320 through 2560, keyboard expansion, axe and image decoding. Check the production route manifest and client chunks for accidental inclusion. Repeat public tests against SMOKE_URL after deployment. Record CI, Lighthouse and deployment evidence with the owner deliverables.
+
+## Phase 2.4 photography checks
+
+The pre-change baseline passed 26 unit, 72 public and 24 studio cases. Check 28 unit, 75 production and 30 development cases with the same two commands. OMBRES_DIR optionally saves six Chromium inspection captures. Verify all 105 WebP files by headers and unique digests. The browser suite exercises thumbnail choice, arrows, focus return, touch controls, zoom, keyboard dismissal, axe, unavailable files and production 404s. Force off-screen lazy images to load only in the decode and capture tests. See docs/products/photography/OPTIMIZATION_REPORT.md for aspect tolerances. Repeat against production with SMOKE_URL.

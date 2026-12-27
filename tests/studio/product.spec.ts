@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test.beforeEach(async ({ page }) => {
   await page.goto("/product-lab");
+  await page.locator("#imperium [data-ready]").waitFor();
   await page.locator("#index").waitFor();
   await page.evaluate(() => document.fonts.ready);
 });
@@ -30,7 +31,12 @@ test("catalog structure, keyboard and accessible reading", async ({ page }) => {
 });
 test("all images resolve and the catalog reflows", async ({ page }) => {
   await page.evaluate(() =>
-    Promise.all(Array.from(document.images, (i) => i.decode())),
+    Promise.all(
+      Array.from(document.images, (i) => {
+        i.loading = "eager";
+        return i.decode();
+      }),
+    ),
   );
   for (const width of [
     320, 360, 375, 390, 412, 430, 568, 768, 800, 844, 960, 1024, 1280, 1366,
