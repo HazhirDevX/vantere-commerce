@@ -1,13 +1,16 @@
 # VANTÈRE progress
 
-| Area              | State                                                           |
-| ----------------- | --------------------------------------------------------------- |
-| Current milestone | Foundation and visual identity                                  |
-| Completed         | Phases 0 and 1 · foundation, identity and design system         |
-| In progress       | None                                                            |
-| Blocked           | None                                                            |
-| Remaining         | Phases 2–19 planned in [ROADMAP.md](ROADMAP.md)                 |
-| Next              | Phase 2 — Product Identity and Asset Creation, pending approval |
+Phases 0 and 1 are complete. Phase 2 is in progress. Review [NOCTIS A](docs/products/BOTTLE_DESIGN.md) before authorizing 2.4. Phases 3–19 remain pending in [the roadmap](ROADMAP.md).
+
+- Phase 2.1 — Fragrance Collection Architecture · Complete
+- Phase 2.2 — Product Information and Structured Catalog · Complete
+- Phase 2.3 — Master Bottle Design and Packaging Architecture · Complete
+- Phase 2.4 — Les Ombres Product Photography · Pending
+- Phase 2.5 — La Lumière Product Photography · Pending
+- Phase 2.6 — Les Éléments Product Photography · Pending
+- Phase 2.7 — Les Passions Product Photography · Pending
+- Phase 2.8 — Cinematic Campaigns and Homepage Assets · Pending
+- Phase 2.9 — Asset Optimization and Final Verification · Pending
 
 ## Phase 1 release
 

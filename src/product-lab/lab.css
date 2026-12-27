@@ -1,0 +1,124 @@
+.lab {
+  max-width: var(--wide);
+  margin: auto;
+  padding: var(--space-6) var(--gutter);
+  overflow-wrap: anywhere;
+}
+.lab header,
+.lab nav,
+.lab .rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.lab nav,
+.lab small,
+.lab figcaption {
+  font:
+    500 0.8rem/1.6 var(--body),
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lab a,
+.lab summary {
+  display: inline-block;
+  cursor: pointer;
+  padding: 0.8rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.lab summary {
+  display: list-item;
+}
+.lab a:hover,
+.lab summary:hover,
+.lab dt {
+  color: var(--accent);
+}
+.lab section,
+.lab article {
+  padding-block: clamp(2rem, 5vw, 5rem);
+  border-top: 1px solid var(--subtle);
+}
+.lab header {
+  padding-bottom: 2rem;
+}
+.lab .spread,
+.lab .plates,
+.lab .pigments {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+.lab .plates {
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.lab .pigments {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+.lab i {
+  display: block;
+  height: 2rem;
+  border: 1px solid var(--subtle);
+  margin-bottom: 0.4rem;
+}
+.lab .tone {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.lab img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lab :is(h1, h2, h3, p, .pigments, dl, table, img, .tone) {
+  margin-block: 1.2rem;
+}
+.lab p {
+  color: var(--secondary);
+  max-width: 62ch;
+}
+.lab :is(dl > div, .rating, details, tr) {
+  border-bottom: 1px solid var(--subtle);
+  padding-block: 0.45rem;
+}
+.lab dt,
+.lab .rating {
+  text-transform: capitalize;
+}
+.lab table {
+  width: 100%;
+  font-size: 0.91rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.lab caption {
+  text-align: left;
+  color: var(--accent);
+}
+.lab :is(th, td) {
+  padding: 0.4rem 0;
+}
+.lab :is(th, td):last-child {
+  text-align: right;
+}
+@media (min-width: 50rem) {
+  .lab .spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+  }
+  .lab dl > div {
+    display: grid;
+    grid-template-columns: 5rem auto;
+  }
+  .lab .plates {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

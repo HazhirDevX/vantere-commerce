@@ -43,3 +43,7 @@ erDiagram
 - Store integer minor units and currency with immutable order lines, discount allocations and delivery snapshots. Keep ledger changes append-only. Lock availability when creating expiring reservations and reconcile payment and inventory in one transaction.
 - Use separate authentication sessions, revocable grants and hashed recovery tokens. Avoid storing card details. Minimize analytics identifiers, limit retention and restrict audit access.
 - Run reviewed migrations on isolated branches first. Seed fictional products only. Test constraints, concurrency, restores and backward compatibility before production rollout.
+
+## Phase 2A migration map
+
+Preserve text IDs as keys. Collection has many Fragrances. Enforce unique ASCII slugs and keep accented names as Unicode. Variant references Fragrance with unique SKU and unique (productId, sizeMl), integer price cents and USD currency. FragranceNote joins through ProductNote keyed by (productId, layer, rank) with noteId foreign key and optional primary rank. Keep each editorial axis in 1–5. Join bottle and packaging one-to-one. ProductAsset has nullable media fields until generated. Resolve collection through product and reject conflicting imports. Load inside one transaction after validation, compare counts and SKU prices on readback. No database connection, migration, inventory or credentials are introduced.

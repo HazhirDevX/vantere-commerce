@@ -38,3 +38,7 @@ flowchart TD
 ## Phase 1 boundaries
 
 The server-rendered launch imports only brand masks, global tokens and the visibility client. Components in brand, forms, layout, ui, feedback, navigation and storefront expose typed presentation APIs. Dropdown, dialog, quantity and demonstration handlers use client boundaries. Native dialog, details and popover avoid extra runtime libraries. The interactive reference and sample data live in src/showcase. Only development recognizes the page.dev.tsx extension. Production omits the route and the showcase import graph.
+
+## Fragrance boundary
+
+src/features/products/catalog.ts exposes typed selectors independent of React. The development-only product-lab page loads a server component after a development guard. It validates the snapshot, reads internal images from docs/products and embeds them for review. Never import the lab graph into the public layout. See [catalog contract](docs/products/PRODUCT_DATA.md).

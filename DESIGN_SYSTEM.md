@@ -43,3 +43,7 @@ export function EditorialIntro() {
 ```
 
 Use a real link for a destination and a button for an action. Avoid clickable divs, unlabeled icon buttons, hidden validation and gold text on ivory. Keep heading order independent of class. Use lang, dir, logical properties and localized currency. Allow French text to wrap. Mirror directional UI without reversing the brand. Use static defaults, opt into animation only for no-preference and mount Visibility. Follow the [accessibility checklist](docs/design/ACCESSIBILITY.md) before shipping.
+
+## Fragrance studies
+
+/product-lab reuses local type, semantic tokens, outlined mark, keyboard focus and the existing editorial scale. Palette gradients are explicitly labeled studies. Only reviewed concept imagery appears. Use [the matrix](docs/products/PRODUCT_DIFFERENTIATION.md) and the provisional A geometry after owner review.

@@ -12,3 +12,7 @@
 - Established strict TypeScript, Tailwind, pnpm and automated quality checks with Vitest, Playwright and axe.
 - Connected GitHub main to Vercel production and verified the public release.
 - Documented the architecture, design direction, delivery process and 20-phase roadmap.
+
+## Phase 2 Part A
+
+Added four collections, twelve fictional identities, 41 notes, 60 priced variants, the private product lab, regression tests and NOCTIS studies. Selected A provisionally. Public artwork and shopping availability are unchanged.

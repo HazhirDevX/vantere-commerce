@@ -51,3 +51,7 @@ This Next.js 16 modular monolith uses React 19, TypeScript 6 and Tailwind 4. The
 ## Phase 1 · Brand and interface library
 
 The [design system](DESIGN_SYSTEM.md) is the reference for all future UI work. See [component APIs](docs/design/COMPONENT_LIBRARY.md) and [brand masters](public/brand/logos). Run pnpm dev and visit /design-system locally for the twelve interactive chapters. Run pnpm test:studio for the isolated development browser suite. The public site remains a Coming Soon experience.
+
+## Phase 2 · Fragrance studies
+
+Run pnpm dev and open /product-lab for the [four collections](docs/products/COLLECTIONS.md), 60 sizes and [NOCTIS review](docs/products/BOTTLE_DESIGN.md). The catalog and both review routes are excluded from production. 2.4 awaits owner review. The public site remains Coming Soon.

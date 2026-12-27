@@ -45,3 +45,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Established identity
 
 Read DESIGN_SYSTEM.md and docs/design before UI changes. Reuse the cut V, outlined wordmark, semantic tokens, local type and typed controls. Maintain the development-only page extension. Run pnpm test:studio alongside pnpm check and verify the public showcase path returns 404. Preserve the three-engine checks.
+
+## Product boundary
+
+Consult docs/products before modifying the catalog. Preserve approved 100 ml prices and Unicode. Keep both labs development-only, media outside public and original masters outside Git. Require a separate instruction for 2.4 and owner review of A before campaign work.
