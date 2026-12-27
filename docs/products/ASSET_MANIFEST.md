@@ -1,0 +1,36 @@
+# Artwork ledger
+
+The authoritative [manifest](../../src/features/products/data/assets.ts) includes IDs, paths, media information, alt text, methods, usage, approval and availability. Planned campaigns have null media fields. Concept denotes drawings, Generated an unoptimized image and Optimized a derivative. Reviewed means inspected internally. Only explicit digital approval can move a usable asset to Ready. No campaign has that approval.
+
+| Asset                 | Product | Role      | Location                            | Bytes  | State     | Review   |
+| --------------------- | ------- | --------- | ----------------------------------- | ------ | --------- | -------- |
+| study-a-angle         | vnt-01  | bottle    | docs/products/concepts/a-angle.webp | 43178  | Optimized | Reviewed |
+| study-a-front         | vnt-01  | bottle    | docs/products/concepts/a-front.webp | 40752  | Optimized | Reviewed |
+| study-a-pair          | vnt-01  | packaging | docs/products/concepts/a-pair.webp  | 63262  | Optimized | Reviewed |
+| study-b-angle         | vnt-01  | bottle    | docs/products/concepts/b-angle.webp | 50484  | Optimized | Reviewed |
+| study-b-front         | vnt-01  | bottle    | docs/products/concepts/b-front.webp | 47752  | Optimized | Reviewed |
+| study-b-pair          | vnt-01  | packaging | docs/products/concepts/b-pair.webp  | 65224  | Optimized | Reviewed |
+| study-bag             | vnt-01  | packaging | docs/products/concepts/bag.webp     | 72136  | Optimized | Reviewed |
+| study-c-angle         | vnt-01  | bottle    | docs/products/concepts/c-angle.webp | 45766  | Optimized | Reviewed |
+| study-c-front         | vnt-01  | bottle    | docs/products/concepts/c-front.webp | 43866  | Optimized | Reviewed |
+| study-c-pair          | vnt-01  | packaging | docs/products/concepts/c-pair.webp  | 53142  | Optimized | Reviewed |
+| study-closed          | vnt-01  | packaging | docs/products/concepts/closed.webp  | 80190  | Optimized | Reviewed |
+| study-foil            | vnt-01  | packaging | docs/products/concepts/foil.webp    | 119700 | Optimized | Reviewed |
+| study-open            | vnt-01  | packaging | docs/products/concepts/open.webp    | 51140  | Optimized | Reviewed |
+| study-detail          | vnt-01  | drawing   | docs/products/references/detail.svg | 2943   | Concept   | Reviewed |
+| study-sizes           | vnt-01  | drawing   | docs/products/references/sizes.svg  | 9627   | Concept   | Reviewed |
+| study-views           | vnt-01  | drawing   | docs/products/references/views.svg  | 7799   | Concept   | Reviewed |
+| campaign-noctis       | vnt-01  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-obscura      | vnt-02  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-imperium     | vnt-03  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-eclat        | vnt-04  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-lumiere      | vnt-05  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-neige        | vnt-06  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-azure        | vnt-07  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-verde        | vnt-08  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-santal-vii   | vnt-09  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-aurelle      | vnt-10  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-velvet-rouge | vnt-11  | campaign  | Pending                             | —      | Planned   | Pending  |
+| campaign-ambre-no-9   | vnt-12  | campaign  | Pending                             | —      | Planned   | Pending  |
+
+Original generated panels and editable imprints travel in the separate owner archive. Keep masters out of public and Git. Recalculate bytes and dimensions on every replacement.
