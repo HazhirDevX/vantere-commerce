@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 2.6 — Les Éléments
+
+Added 35 digital compositions, 105 WebPs and four responsive framing guides. The development lab now compares nine fronts, three collection heroes and ten categories. Medium comparison previews and lazy loading limit initial transfers. Preserved both previous collections and public routes.
+
 ## Phase 2.5 — La Lumière
 
 Added 35 digital images, 105 WebP renditions, material guides, light galleries, eight comparisons and a six-fragrance lineup. Extended the existing catalog and development media allowlist. Kept the public launch experience unchanged.

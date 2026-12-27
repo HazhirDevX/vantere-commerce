@@ -4,9 +4,9 @@ import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
 import { catalog } from "@/features/products/catalog";
 import { allPhotography } from "@/features/products/data/all-photography";
-it("orders the available nature studies under the correct references", () => {
-  expect(elementsPhotography).toHaveLength(21);
-  expect(new Set(elementsPhotography.map((p) => p.id)).size).toBe(21);
+it("orders 35 nature studies under the correct references", () => {
+  expect(elementsPhotography).toHaveLength(35);
+  expect(new Set(elementsPhotography.map((p) => p.id)).size).toBe(35);
   const members = catalog.fragrances.filter((p) => p.collectionId === "col-03");
   expect(members.map((p) => p.name)).toEqual(["AZURE", "VÉRDE", "SANTAL VII"]);
   expect(
@@ -20,10 +20,7 @@ it("orders the available nature studies under the correct references", () => {
     const rows = elementsPhotography.filter((p) => p.group === group);
     const all = group === "collection";
     expect(rows.map((p) => p.order)).toEqual(
-      Array.from(
-        { length: all ? 0 : group === "santal-vii" ? 1 : 10 },
-        (_, i) => i + 1,
-      ),
+      Array.from({ length: all ? 5 : 10 }, (_, i) => i + 1),
     );
     const expected = members.filter((p) => all || p.slug === group);
     for (const p of rows) {
@@ -63,12 +60,12 @@ it("orders the available nature studies under the correct references", () => {
 it("checks every rendition header, size, aspect and unique file digest", () => {
   const hashes = new Set<string>();
   const all = allPhotography;
-  expect(new Set(all.map((p) => p.id)).size).toBe(91);
+  expect(new Set(all.map((p) => p.id)).size).toBe(105);
   expect(
     catalog.assets.filter(
       (a) => a.role === "campaign" && a.status === "Optimized",
     ),
-  ).toHaveLength(91);
+  ).toHaveLength(105);
   for (const p of all) {
     const base =
       "docs/products/photography/" +
@@ -97,5 +94,5 @@ it("checks every rendition header, size, aspect and unique file digest", () => {
       hashes.add(createHash("sha256").update(file).digest("hex"));
     }
   }
-  expect(hashes.size).toBe(273);
+  expect(hashes.size).toBe(315);
 });

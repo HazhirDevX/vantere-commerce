@@ -14,24 +14,22 @@ test("switch collections, compare ten nature studies and review a mobile campaig
   await page.goto("/product-lab");
   await page.locator("#santal-vii [data-ready]").waitFor();
   expect(initial.size).toBeLessThan(10);
-  await expect(page.locator("#collection-heroes figure")).toHaveCount(2);
+  await expect(page.locator("#collection-heroes figure")).toHaveCount(3);
   await expect(
     page.locator('#elements-comparison img[src$="-medium.webp"]'),
-  ).toHaveCount(21);
+  ).toHaveCount(30);
   await page.locator('header a[href="#les-elements"]').tap();
   await expect(page).toHaveURL(/#les-elements$/);
   await expect(page.locator("#les-elements")).toBeInViewport();
-  await expect(page.locator("#elements-comparison figure")).toHaveCount(21);
+  await expect(page.locator("#elements-comparison figure")).toHaveCount(30);
   await expect(page.locator("#lineup figure")).toHaveCount(9);
-  await expect(page.locator("#elements-campaign .film button")).toHaveCount(0);
+  await expect(page.locator("#elements-campaign .film button")).toHaveCount(5);
   for (const name of ["AZURE", "VÉRDE", "SANTAL VII"]) {
     const group = page.getByRole("group", {
       name: name + " gallery",
       exact: true,
     });
-    await expect(group.locator(".film button")).toHaveCount(
-      name === "SANTAL VII" ? 1 : 10,
-    );
+    await expect(group.locator(".film button")).toHaveCount(10);
     await expect(group.locator(".heroPrint img")).toHaveAttribute(
       "alt",
       new RegExp(name),
@@ -71,7 +69,7 @@ test("switch collections, compare ten nature studies and review a mobile campaig
     .analyze();
   expect(axe.violations).toEqual([]);
   await page.setViewportSize({ width: 375, height: 812 });
-  const group = page.locator("#verde .exhibit");
+  const group = page.locator("#santal-vii .exhibit");
   await group.getByRole("button", { name: "Show Mobile portrait" }).tap();
   await group
     .locator(".heroPrint img")
@@ -87,4 +85,19 @@ test("switch collections, compare ten nature studies and review a mobile campaig
   await expect(group.locator(".heroPrint")).toBeFocused();
   await page.locator('#elements-campaign a[href="#campaign"]').tap();
   await expect(page).toHaveURL(/#campaign$/);
+});
+test("recover when the AZURE primary image cannot load", async ({ page }) => {
+  await page.route("**/media/azure-01-front-*.webp", (route) => route.abort());
+  await page.goto("/product-lab");
+  const group = page.locator("#azure [data-ready]");
+  await group.scrollIntoViewIfNeeded();
+  await expect(group.locator(".heroPrint")).toContainText("Image unavailable");
+  await group.getByRole("button", { name: "Show Three-quarter" }).click();
+  await group
+    .locator(".heroPrint img")
+    .evaluate((i: HTMLImageElement) => i.decode());
+  await expect(group.locator(".heroPrint img")).toHaveAttribute(
+    "alt",
+    /^AZURE/,
+  );
 });

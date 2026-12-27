@@ -47,3 +47,9 @@ The pre-change baseline passed 26 unit, 72 public and 24 studio cases. Check 28 
 Run pnpm check for formatting, ESLint, type checking, 30 unit and component checks, the production build and 78 public browser cases. The new cases test both manifests, per-format dimensions, 210 distinct WebP digests and development route isolation. A missing file fails the read. Duplicate encodings fail the digest count. Visual review separately checks composition.
 
 Run pnpm test:studio for 33 cases in Chromium, Firefox and WebKit. LIGHT_DIR optionally captures the campaign, three articles, comparisons and mobile controls. Test 17 widths and use the touch, keyboard, axe and image decode checks. Use SMOKE_URL to repeat the public suite on the production alias. Verify release SHA and status separately from public behavior.
+
+## Phase 2.6
+
+Run pnpm check for formatting, lint, type checks, 32 Vitest cases, production build and 81 public browser cases. The photography tests require 105 distinct IDs, 315 unique digests, exact relationships and dimensions including the AZURE mobile source exception. Check the build manifest and static chunks for lab markers.
+
+Run pnpm test:studio for 39 cases. Set ELEMENTS_DIR to capture the collection, products, comparisons and touch viewer in Chromium. Check the first load, ten comparison rows, three campaign images, nine fronts, missing-image recovery, modal keyboard controls and contrast. Repeat pnpm test:e2e with SMOKE_URL and CAPTURE_DIR against the live alias. Compare all 15 captures to the Phase 2.5 set.
