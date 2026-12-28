@@ -1,3 +1,4 @@
+import { Discovery } from "@/features/storefront/discovery/section";
 import { AnatomySection } from "@/features/storefront/anatomy/section";
 import { CinematicHero } from "@/components/storefront/cinematic-hero";
 import { StorefrontShell } from "@/components/storefront/shell";
@@ -42,6 +43,7 @@ export function Study({ review }: { review: boolean }) {
       />
       <AnatomySection base={base} />
       <Collections base={base} />
+      <Discovery base={base} review={review} />
       <StorefrontSection id="discover" surface="light">
         <Container>
           <p className="sf-label">Discover</p>

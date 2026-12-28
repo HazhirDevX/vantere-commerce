@@ -12,10 +12,12 @@ export function DeferredCampaign({
   children,
   style,
   alt,
+  margin = "320px 0px",
 }: {
   children: ReactNode;
   style: CSSProperties;
   alt: string;
+  margin?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -31,11 +33,11 @@ export function DeferredCampaign({
           observer.disconnect();
         }
       },
-      { rootMargin: "320px 0px" },
+      { rootMargin: margin },
     );
     observer.observe(box.current!);
     return () => observer.disconnect();
-  }, []);
+  }, [margin]);
   return (
     <div className="sf-deferred" ref={box} style={style}>
       {near ? (

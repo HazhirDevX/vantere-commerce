@@ -69,9 +69,9 @@ export function Collections({ base }: { base: string }) {
               </Selection>
               <a
                 className="continue sf-action"
-                href={next ? "#" + next.collection.slug : "#discover"}
+                href={next ? "#" + next.collection.slug : "#fragrances"}
               >
-                {next?.scene.title ?? "Notes from the Maison"}
+                {next?.scene.title ?? "The Twelve Signatures"}
                 <span aria-hidden="true">↓</span>
               </a>
             </div>

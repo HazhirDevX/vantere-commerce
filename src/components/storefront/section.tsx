@@ -39,6 +39,7 @@ type Campaign = {
   scene: Scene;
   base: string;
   priority?: boolean;
+  margin?: string;
   decorative?: boolean;
   sizes?: string;
 };
@@ -46,6 +47,7 @@ export function CampaignImage({
   scene,
   base,
   priority = false,
+  margin,
   decorative = false,
   sizes = "100vw",
 }: Campaign) {
@@ -81,7 +83,11 @@ export function CampaignImage({
   return priority ? (
     picture
   ) : (
-    <DeferredCampaign alt={decorative ? "" : wide.alt} style={style}>
+    <DeferredCampaign
+      margin={margin}
+      alt={decorative ? "" : wide.alt}
+      style={style}
+    >
       {picture}
     </DeferredCampaign>
   );

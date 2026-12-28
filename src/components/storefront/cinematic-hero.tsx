@@ -20,7 +20,7 @@ export function CinematicHero({
   const [first, second, ...rest] = hero.heading.split(" ");
   return (
     <CinematicFrame
-      id="fragrances"
+      id="noctis"
       className="cut"
       surface="dark"
       header="transparent"
