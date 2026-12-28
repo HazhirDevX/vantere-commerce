@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.3 — Beneath the cap
+
+Added the NOCTIS photographic anatomy, synchronized markers and names, on-demand inspection, static reading order and review guides. Discover NOCTIS now leads to the assembly. Entry 07 carries the existing catalog note.
+
 ## Phase 3.2 — Cinematic opening
 
 Introduced the Suspended Cut reveal, responsive NOCTIS hero, pointer light, scroll shading and review controls. Stabilized native fragment offsets during hydration. Public Coming Soon content remains unchanged.

@@ -3,6 +3,7 @@ import { useEffect, useRef, useId, useState, type ReactNode } from "react";
 import { Button, IconButton } from "./index";
 type OverlayProps = {
   trigger: string;
+  onOpen?: () => void;
   title: string;
   children: ReactNode;
   drawer?: boolean;
@@ -11,6 +12,7 @@ type OverlayProps = {
 };
 export function Dialog({
   trigger,
+  onOpen,
   title,
   children,
   drawer,
@@ -31,6 +33,7 @@ export function Dialog({
         onClick={(e) => {
           e.currentTarget.focus();
           ref.current?.showModal();
+          onOpen?.();
         }}
       >
         {icon ?? trigger}

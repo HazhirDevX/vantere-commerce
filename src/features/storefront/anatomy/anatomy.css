@@ -1,0 +1,385 @@
+#anatomy {
+  --accent: var(--champagne);
+  background: var(--ink);
+}
+.assembly {
+  display: grid;
+  grid-template-areas: "intro" "figure" "detail" "key";
+  grid-template-columns: 100%;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(
+    ellipse at center,
+    var(--ground),
+    transparent 74%
+  );
+  padding: 2rem 0 4rem;
+  font-size: clamp(1rem, 1.08vw, 1.35rem);
+  line-height: 1.62;
+}
+#noctis {
+  grid-area: intro;
+  text-align: center;
+  padding-inline: var(--pad);
+}
+#anatomy h2 {
+  font-size: clamp(2.55rem, 8vw, 4rem);
+  margin: 1rem auto;
+}
+.assembly figure {
+  position: relative;
+  grid-area: figure;
+  width: min(100%, 26.25rem);
+  margin: auto;
+}
+.assembly picture,
+.assembly img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.assembly .sf-deferred {
+  mask-image:
+    linear-gradient(to right, transparent, #000 24% 76%, transparent),
+    linear-gradient(transparent, #000 8% 92%, transparent);
+  mask-composite: intersect;
+}
+.assembly [data-photo="failed"] .sf-deferred {
+  visibility: hidden;
+}
+.assembly figcaption {
+  position: absolute;
+  inset: 22%;
+  align-content: center;
+  text-align: center;
+}
+.assembly svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.assembly line {
+  stroke: var(--ivory);
+  stroke-width: 1;
+  opacity: 0.48;
+}
+.assembly line[data-active="true"] {
+  opacity: 1;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trace var(--entrance) ease-out;
+}
+#anatomy figure button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 50%;
+}
+.assembly figure span {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  aspect-ratio: 1;
+  border: 1px solid #ede2cdab;
+  border-radius: 50%;
+  background: #191510;
+  color: var(--ivory);
+  font-size: 0.77rem;
+  transition:
+    background var(--micro),
+    box-shadow var(--micro);
+}
+.assembly figure button:hover span {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px #dfbc8526;
+}
+.assembly figure button[aria-pressed="true"] span {
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 0 5px #dfbc8526;
+}
+.assembly[data-guides] figure:after {
+  content: attr(aria-label);
+  font-size: 0.7rem;
+  position: absolute;
+  inset: 8% 29% 9%;
+  border: 1px dashed cyan;
+  pointer-events: none;
+}
+.component-key,
+.material-study {
+  margin-inline: var(--pad);
+}
+.component-key {
+  grid-area: key;
+}
+.component-key ol {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 1rem;
+}
+.component-key li {
+  border-top: 1px solid var(--hair);
+  display: flex;
+}
+#anatomy .component-key button {
+  width: 100%;
+  font-size: clamp(0.84rem, 1.25vw, 1.45rem);
+  text-align: left;
+  gap: 0.65em;
+  line-height: 1.45;
+  padding-block: 0.45em;
+  transition: color var(--micro);
+  text-decoration: none;
+}
+.component-key button span {
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.component-key button:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent);
+}
+.component-key button[aria-pressed="true"]:after {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  background: currentColor;
+  transform: rotate(45deg);
+  margin-left: auto;
+  flex: none;
+}
+.material-study {
+  grid-area: detail;
+  margin-top: 1.5rem;
+}
+#material {
+  min-height: 10em;
+}
+#material h3 {
+  font: 400 clamp(1.5rem, 2.1vw, 2.65rem)/1.2 var(--display);
+}
+#material .sf-label {
+  margin: 0.75rem 0 0.5rem;
+}
+.inspection {
+  margin-top: 1rem;
+}
+#anatomy .inspection > button {
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 0.9rem;
+  border: 0;
+  color: var(--ivory);
+}
+.inspection button picture {
+  width: 46%;
+  flex: none;
+}
+.inspection button img {
+  width: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+}
+.inspection button span span {
+  margin-left: 0.4em;
+  color: var(--accent);
+}
+html:has(#anatomy dialog[open]) {
+  overflow: hidden;
+}
+#anatomy dialog {
+  margin: auto;
+  background: var(--ink);
+  color: var(--ivory);
+  padding: 1rem;
+  border: none;
+  max-width: 96vw;
+  max-height: 95dvh;
+}
+#anatomy dialog::backdrop {
+  background: #090705ed;
+}
+#anatomy dialog .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#anatomy dialog button {
+  justify-content: center;
+  width: 46px;
+  font-size: 1.7rem;
+}
+#anatomy dialog h2 {
+  font-size: 1.65rem;
+  margin: 0.5rem 0;
+}
+#anatomy dialog img {
+  width: auto;
+  max-width: min(88vw, 56svh);
+  max-height: 70svh;
+  margin: auto;
+}
+#anatomy dialog img[hidden] {
+  display: none;
+}
+#anatomy dialog p {
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  max-width: min(88vw, 56svh);
+}
+@media (scripting: none) {
+  #anatomy .component-key > ol:first-of-type,
+  .component-key > .sf-label,
+  #anatomy .material-study {
+    display: none;
+  }
+  #anatomy .component-key ol {
+    grid-template-columns: 1fr;
+  }
+  .component-key li {
+    display: block;
+    padding: 1rem 0;
+  }
+}
+@media (min-width: 46rem) {
+  .assembly {
+    grid-template-areas: "intro intro" "figure key" "detail detail";
+    grid-template-columns: 54% 46%;
+    padding-inline: var(--pad);
+  }
+  .assembly figure {
+    width: 100%;
+  }
+  .component-key,
+  .material-study {
+    margin-inline: 0;
+  }
+  .component-key ol {
+    grid-template-columns: 1fr;
+  }
+  #anatomy .component-key button {
+    min-height: clamp(46px, 5.6svh, 5rem);
+    font-size: clamp(1rem, 1.24vw, 1.5rem);
+    gap: 1.35em;
+  }
+  .material-study {
+    display: grid;
+    grid-template-columns: 55% 40%;
+    gap: 5%;
+  }
+  #material {
+    min-height: 10em;
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1), (min-width: 78rem) {
+  .assembly {
+    grid-template-areas: "intro figure key" "detail figure key";
+    grid-template-columns: minmax(0, 28rem) min(44vw, max(24rem, 69svh)) minmax(
+        0,
+        26rem
+      );
+    min-height: calc(100svh - 4rem);
+    padding-block: 2rem;
+  }
+  #noctis {
+    align-self: end;
+    text-align: left;
+    padding: 0;
+  }
+  #anatomy #noctis h2 {
+    font-size: clamp(3rem, 4.8vw, 6.5rem);
+    margin: 1.3rem 0;
+  }
+  .material-study {
+    display: block;
+    align-self: start;
+    border-top: 1px solid var(--hair);
+    padding-top: 1.7rem;
+  }
+  #material {
+    min-height: 10em;
+  }
+}
+@keyframes trace {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes anatomy-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(0.5rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #anatomy:not(:target) [data-visible="true"] :is(#noctis, .component-key),
+  .assembly [data-photo="ready"] .sf-deferred,
+  #material > div,
+  .inspection button img {
+    animation: anatomy-in var(--entrance) ease-out;
+  }
+}
+#anatomy:focus-visible {
+  outline: none;
+}
+#anatomy:focus-visible #noctis .sf-label {
+  text-decoration: underline;
+  text-underline-offset: 0.5em;
+}
+@media (max-width: 45.99rem) {
+  .material-study {
+    margin-top: 0;
+    margin-bottom: 2rem;
+  }
+  #material {
+    min-height: 9rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .assembly {
+    padding-block: 1.15rem;
+  }
+  #anatomy #noctis h2 {
+    font-size: 3.6rem;
+    margin-block: 1rem;
+  }
+  .material-study {
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+}
+@media (max-width: 23rem) {
+  #anatomy .component-key button {
+    font-size: 0.8rem;
+  }
+  .component-key button[aria-pressed="true"]:after {
+    display: none;
+  }
+  .component-key button[aria-pressed="true"] span {
+    text-decoration: underline;
+  }
+}
+@media (scripting: none) {
+  #anatomy .assembly {
+    grid-template-columns: minmax(0, 55rem);
+    grid-template-areas: "intro" "figure" "key";
+    padding-inline: var(--pad);
+  }
+  #anatomy figure {
+    max-width: 32rem;
+  }
+  #anatomy #noctis {
+    text-align: center;
+  }
+}

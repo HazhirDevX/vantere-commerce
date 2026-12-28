@@ -30,11 +30,11 @@ test("signature is optional and both calls to action work immediately", async ({
   await expect(page).toHaveURL(/#collections$/);
   await page.goBack();
   await page.getByRole("link", { name: "Discover NOCTIS" }).click();
-  await expect(page.locator("#noctis")).toBeFocused();
-  await expect(page.locator("#noctis h3")).toHaveText("NOCTIS");
+  await expect(page.locator("#anatomy")).toBeFocused();
+  await expect(page.locator("#noctis h2")).toHaveText("Beneath the cap.");
   await page.goBack();
   await page.goForward();
-  await expect(page).toHaveURL(/#noctis$/);
+  await expect(page).toHaveURL(/#anatomy$/);
 });
 test("native art direction on portrait tablets, narrow windows and landscape", async ({
   browser,
@@ -55,7 +55,7 @@ test("native art direction on portrait tablets, narrow windows and landscape", a
     try {
       const posters: string[] = [];
       p.on("request", (r) => {
-        if (r.resourceType() === "image" && r.url().includes("campaign-"))
+        if (r.resourceType() === "image" && /campaign-0[12]-/.test(r.url()))
           posters.push(r.url());
       });
       await p.goto(lab);

@@ -58,3 +58,7 @@ The [shell and frame architecture](docs/storefront/STOREFRONT_ARCHITECTURE.md) k
 ## Cinematic opening
 
 [CinematicHero](docs/storefront/CINEMATIC_HERO.md) composes the existing server frame. HeroLight enhances a decorative layer on the client. The visitor can use all actions before hydration.
+
+## NOCTIS anatomy
+
+Study inserts the server-rendered [anatomy section](docs/storefront/PRODUCT_ANATOMY.md) between the hero and collections. Only the explorer manages selection and image state. Its eight IDs can later address a viewer. The existing gated image route serves the plates.

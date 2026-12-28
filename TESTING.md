@@ -73,3 +73,7 @@ Run `pnpm check` and `pnpm test:studio` sequentially with the dev server stopped
 ## Cinematic opening
 
 The hero studio suite checks campaign identity, native source selection without scripts, interruption, blocked storage, deep links, image failure and both anchors in three engines. See [performance notes](docs/storefront/HERO_PERFORMANCE.md) for the separate optimized study.
+
+## Anatomy
+
+Run `pnpm check` and `pnpm test:studio`. The anatomy unit test joins scene, object keys and image references. The browser suite checks selection, geometry, motion, scripted and native fallbacks, focus and image errors. Repeat the [review steps](docs/storefront/PHASE_3_3_REVIEW.md) for actual zoom and photographic alignment.

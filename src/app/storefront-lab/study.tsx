@@ -1,3 +1,4 @@
+import { AnatomySection } from "@/features/storefront/anatomy/section";
 import { CinematicHero } from "@/components/storefront/cinematic-hero";
 import { StorefrontShell } from "@/components/storefront/shell";
 import {
@@ -49,8 +50,9 @@ export function Study({ review }: { review: boolean }) {
       <CinematicHero
         base={base}
         collection={destinations.collections.href}
-        discovery="#noctis"
+        discovery="#anatomy"
       />
+      <AnatomySection base={base} />
       <div id="collections" tabIndex={-1}>
         {groups.map(({ collection, scene, products }, i) => (
           <CinematicFrame
@@ -78,12 +80,12 @@ export function Study({ review }: { review: boolean }) {
           <p className="sf-label">Discover</p>
           <h2>Notes from the Maison</h2>
           <Grid products>
-            {groups.map(({ products }) => {
+            {groups.slice(1).map(({ products }) => {
               const p = products[0];
               return (
                 <article
                   key={p.name}
-                  id={p.id === hero.productId ? "noctis" : undefined}
+
                   tabIndex={-1}
                 >
                   <h3>{p.name}</h3>

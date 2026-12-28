@@ -93,6 +93,23 @@ export function Inspector({
         Framing guides
       </button>
       <button onClick={media}>Inspect media</button>
+      <a href="#anatomy">Anatomy</a>
+      <button
+        onClick={() => {
+          const panel = document.querySelector<HTMLElement>(".assembly")!;
+          panel.toggleAttribute("data-guides");
+          inspect(
+            [
+              panel.dataset.active,
+              ...Array.from(panel.querySelectorAll("img"), (img) =>
+                img.currentSrc.split("/").pop(),
+              ),
+            ].join(" · "),
+          );
+        }}
+      >
+        Anatomy guides
+      </button>
       <output>{info}</output>
       <p>Tab for focus · Resize for Menu</p>
       <a tabIndex={0} href="?review=0">

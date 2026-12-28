@@ -63,3 +63,7 @@ Follow [responsive conventions](docs/storefront/RESPONSIVE_LAYOUT.md). Preserve 
 ## Cinematic opening
 
 The [opening](docs/storefront/OPENING_MOTION.md) uses the permanent monogram geometry and existing fonts. Preserve live text, stable bottle proportions and a static reduced-motion presentation.
+
+## Photographic markers
+
+Keep a 46 px button around the small numbered circle. A filled champagne disk, heavier line and matching index diamond identify selection. Preserve the image aspect ratio and the [component key](docs/storefront/ANATOMY_INTERACTIONS.md) at every size.

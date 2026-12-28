@@ -22,7 +22,7 @@ test("semantic shell, keyboard entry and collection disclosure", async ({
   for (const role of ["banner", "main", "contentinfo"] as const)
     await expect(page.getByRole(role)).toHaveCount(1);
   await expect(page.locator("h1")).toHaveText("Leave an Invisible Signature.");
-  await expect(page.locator("h2")).toHaveCount(6);
+  await expect(page.locator("h2:not(dialog h2)")).toHaveCount(7);
   await expect(page.getByRole("link", { name: "VANTÈRE home" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByText("Skip to content")).toBeFocused();
@@ -59,7 +59,7 @@ test("mobile modal locks, restores, resizes and follows anchors", async ({
 }) => {
   await visit(page, 390, 844, lab + "#les-ombres");
   const menu = page.locator(".sf-mobile button"),
-    dialog = page.locator("dialog"),
+    dialog = page.locator("#store-menu"),
     close = dialog.getByRole("button", { name: "Close" });
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200);
   const y = await page.evaluate(() => scrollY);
@@ -186,23 +186,27 @@ for (const tall of [true, false])
           image.evaluate((img) => (img as HTMLImageElement).naturalWidth),
         )
         .toBeGreaterThan(0);
-      expect(files.filter((f) => f.includes("campaign-0"))).toHaveLength(1);
+      expect(files.filter((f) => /campaign-0[12]-/.test(f))).toHaveLength(1);
       expect(files.join()).toContain(tall ? "campaign-02" : "campaign-01");
       expect(files.some((f) => f.includes("les-passions"))).toBe(false);
+      expect(files.every((f) => /campaign-0[128]-/.test(f))).toBe(true);
       for (const id of [
+        "anatomy",
         "les-ombres",
         "la-lumiere",
         "les-elements",
         "les-passions",
       ]) {
         await page.locator("#" + id).evaluate((e) => e.scrollIntoView());
-        await expect(page.locator("#" + id + " img")).toHaveAttribute(
+        await expect(page.locator("#" + id + " figure img")).toHaveAttribute(
           "loading",
           "lazy",
         );
       }
-      await expect(page.locator("main img")).toHaveCount(5);
-      await expect(page.locator("main img[loading=lazy]")).toHaveCount(4);
+      await expect(page.locator("main .sf-frame img")).toHaveCount(5);
+      await expect(
+        page.locator("main .sf-frame img[loading=lazy]"),
+      ).toHaveCount(4);
       expect(
         await page
           .locator("main img")
@@ -219,7 +223,11 @@ for (const tall of [true, false])
       await page
         .locator(tall ? ".sf-mobile button" : ".sf-group button")
         .click();
-      expect(files.length).toBeLessThanOrEqual(6);
+      const anatomy = files.filter((f) =>
+        /campaign-08-|noctis-06-macro/.test(f),
+      );
+      expect(anatomy.length).toBeLessThanOrEqual(2);
+      expect(files.length - anatomy.length).toBeLessThanOrEqual(6);
     },
   );
 test("real links survive without JavaScript", async ({ browser, baseURL }) => {

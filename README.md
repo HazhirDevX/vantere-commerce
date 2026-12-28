@@ -70,4 +70,6 @@ Run `pnpm dev` and open [the storefront study](http://127.0.0.1:3000/storefront-
 
 ## Cinematic opening
 
+Open the [Phase 3.3 anatomy review](docs/storefront/PHASE_3_3_REVIEW.md) for the eight NOCTIS components, material photographs and keyboard walkthrough.
+
 Open the [Phase 3.2 review](docs/storefront/PHASE_3_2_REVIEW.md) to see the NOCTIS opening, replay it and inspect the responsive poster.
