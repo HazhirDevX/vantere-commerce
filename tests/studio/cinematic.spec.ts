@@ -104,3 +104,17 @@ test("cinematic media stays allowlisted", async ({ request }) => {
   expect(r.headers()["content-type"]).toBe("image/webp");
   expect(r.headers()["cache-control"]).toContain("private");
 });
+test("a failed image keeps the description and navigation available", async ({
+  page,
+}) => {
+  await page.route("**/cinematic-lab/media/campaign-18-*.webp", (route) =>
+    route.abort(),
+  );
+  await page.goto("/cinematic-lab");
+  await expect(page.getByText(/Image unavailable .*doorway/)).toBeVisible();
+  await page.getByRole("button", { name: "Next →" }).click();
+  await expect(page.locator(".cine-photo img")).toHaveAttribute(
+    "alt",
+    /NOCTIS/,
+  );
+});

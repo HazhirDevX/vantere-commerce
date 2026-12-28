@@ -51,3 +51,7 @@ Use a real link for a destination and a button for an action. Avoid clickable di
 ## Phase 2.8 · Cinematic campaigns
 
 Keep campaign headings live in Bodoni Moda and controls in Manrope. Follow the [protected rectangles](docs/cinematic/RESPONSIVE_FRAMING.md) and keep focus visible in both palettes.
+
+## Phase 2.9
+
+Follow the [responsive image strategy](docs/assets/RESPONSIVE_IMAGE_STRATEGY.md). Separate accessible copy from photography and preserve accented names at every size.

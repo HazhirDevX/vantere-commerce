@@ -61,3 +61,7 @@ Run pnpm check for formatting, lint, strict TypeScript, 34 unit cases, the build
 ## Phase 2.8 · Cinematic campaigns
 
 Run `pnpm check` and `pnpm test:studio` separately. The cinematic tests cover metadata, image integrity, keyboard use, framing, reduced motion, axe and production exclusion. Inspect private review boards independently.
+
+## Phase 2.9
+
+Run `pnpm assets:check` for full decoding and `pnpm assets:audit` to export the ledger. See [validation](docs/assets/ASSET_VALIDATION.md). Studio tests cover image failures before React hydration.

@@ -276,7 +276,7 @@ export const elementsPhotography: readonly ElementPhoto[] = [
     file: "azure-05-unboxing-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 516420,
+    bytes: 441260,
     path: "docs/products/photography/les-elements/azure/azure-05-unboxing-large.webp",
     format: "webp",
     renditions: [
@@ -296,7 +296,7 @@ export const elementsPhotography: readonly ElementPhoto[] = [
         file: "azure-05-unboxing-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 516420,
+        bytes: 441260,
       },
     ],
     description:
@@ -1023,7 +1023,7 @@ export const elementsPhotography: readonly ElementPhoto[] = [
     file: "verde-07-ingredients-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 473578,
+    bytes: 440960,
     path: "docs/products/photography/les-elements/verde/verde-07-ingredients-large.webp",
     format: "webp",
     renditions: [
@@ -1043,7 +1043,7 @@ export const elementsPhotography: readonly ElementPhoto[] = [
         file: "verde-07-ingredients-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 473578,
+        bytes: 440960,
       },
     ],
     description:
@@ -1520,7 +1520,7 @@ export const elementsPhotography: readonly ElementPhoto[] = [
     file: "santal-vii-05-unboxing-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 527098,
+    bytes: 443150,
     path: "docs/products/photography/les-elements/santal-vii/santal-vii-05-unboxing-large.webp",
     format: "webp",
     renditions: [
@@ -1540,7 +1540,7 @@ export const elementsPhotography: readonly ElementPhoto[] = [
         file: "santal-vii-05-unboxing-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 527098,
+        bytes: 443150,
       },
     ],
     description: "A fitted insert and ivory card fill the open woodgrain case.",

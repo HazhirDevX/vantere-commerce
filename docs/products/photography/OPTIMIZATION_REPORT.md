@@ -1,5 +1,7 @@
 # Web delivery
 
+> Historical delivery snapshot. For current bytes and changed settings see the [Phase 2.9 ledger](../../assets/IMAGE_OPTIMIZATION.md) and typed manifest.
+
 35 source PNGs total 67,607,955 bytes. Finished native-canvas masters total 88,093,267 bytes. Large WebPs total 7,823,320 bytes, a 91.12% reduction from finished PNG. The 105 derivatives together occupy 10,214,754 bytes. Widths are 240, 680 and up to 1600 pixels, limited by source width. Quality settings are 84, 89 and 94. The aspect ratio tolerance is 0.002 for native width divided by height. Allow 1.5 pixels for rounded output height. The master archive preserves both original and lettered files.
 
 | Asset                   | Source px   | Raw bytes | Master bytes | WebP px     | WebP bytes | Saved | Placement         |

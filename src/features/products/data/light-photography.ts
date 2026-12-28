@@ -259,7 +259,7 @@ export const lightPhotography: readonly Photo[] = [
     file: "eclat-05-unboxing-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 513242,
+    bytes: 409140,
     path: "docs/products/photography/la-lumiere/eclat/eclat-05-unboxing-large.webp",
     format: "webp",
     renditions: [
@@ -279,7 +279,7 @@ export const lightPhotography: readonly Photo[] = [
         file: "eclat-05-unboxing-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 513242,
+        bytes: 409140,
       },
     ],
     description: "A paper card faces the fitted bottle across a book hinge.",

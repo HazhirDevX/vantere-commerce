@@ -744,7 +744,7 @@ export const photography: readonly Photo[] = [
     file: "obscura-05-unboxing-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 473980,
+    bytes: 423066,
     path: "docs/products/photography/obscura/obscura-05-unboxing-large.webp",
     format: "webp",
     renditions: [
@@ -764,7 +764,7 @@ export const photography: readonly Photo[] = [
         file: "obscura-05-unboxing-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 473980,
+        bytes: 423066,
       },
     ],
     description:
@@ -1262,7 +1262,7 @@ export const photography: readonly Photo[] = [
     file: "imperium-05-unboxing-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 500808,
+    bytes: 447172,
     path: "docs/products/photography/imperium/imperium-05-unboxing-large.webp",
     format: "webp",
     renditions: [
@@ -1282,7 +1282,7 @@ export const photography: readonly Photo[] = [
         file: "imperium-05-unboxing-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 500808,
+        bytes: 447172,
       },
     ],
     description:

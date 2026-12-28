@@ -5,6 +5,7 @@ import { scenes } from "@/features/cinematic/scenes";
 import { transitions } from "@/features/cinematic/transitions";
 import { selection } from "@/features/cinematic/selection";
 import type { Plate, Rect, Frame, Scene } from "@/features/cinematic/types";
+import { heroIds, responsiveSource } from "@/features/cinematic/delivery";
 import "./lab.css";
 
 const modes = [
@@ -38,18 +39,18 @@ function ImagePlate({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      alt={plate.alt}
-      src={base + plate.sizes[1].file}
-      width={plate.sizes[2].width}
-      height={plate.sizes[2].height}
-      srcSet={plate.sizes
-        .map((r) => base + r.file + " " + r.width + "w")
-        .join(", ")}
-      sizes={
+      {...responsiveSource(
+        plate,
+        base,
         small
           ? "(max-width: 720px) 90vw, 30vw"
-          : "(max-width: 720px) 100vw, 82vw"
-      }
+          : "(max-width: 720px) 100vw, 82vw",
+        !small && heroIds.includes(plate.id),
+      )}
+      ref={(image) => {
+        // A server-rendered image can finish failing before hydration.
+        if (image?.complete && image.naturalWidth === 0) fail(true);
+      }}
       onError={() => fail(true)}
     />
   );

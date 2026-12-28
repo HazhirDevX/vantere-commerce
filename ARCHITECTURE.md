@@ -46,3 +46,7 @@ src/features/products/catalog.ts exposes typed selectors independent of React. T
 ## Phase 2.8 · Cinematic campaigns
 
 The [scene contract](docs/cinematic/SCENE_MANIFEST.md) connects src/features/cinematic and src/cinematic-lab via development-only page and media entry points. Keep review data out of shared navigation.
+
+## Phase 2.9
+
+The cinematic delivery module defines selection, ceilings and image props. A Vitest audit reads the same registry and decodes the files through Next’s installed Sharp codec. Keep filesystem work out of client modules.

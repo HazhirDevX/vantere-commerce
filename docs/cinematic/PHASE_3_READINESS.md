@@ -1,0 +1,5 @@
+# Ready for Phase 3 planning and implementation on authorization
+
+The twelve ordered [scenes](HOMEPAGE_STORYBOARD.md) retain a resolved still, tablet behavior, phone choice, copy, motion alternative, priority and future dependency. The fifteen [cuts](TRANSITIONS.md) have three real frame IDs each. Match optics with direct cuts or brief occlusion in Phase 3. T02 and T03 need true clearance for spatial disassembly. T06–T10 need separate bottles, and T14 needs a hinged case in Phase 4. Keep two surfaces at most. Reverse local progress on scroll, interrupt on navigation and cut directly on mobile or reduced motion.
+
+Begin with [3.1](HOMEPAGE_IMPLEMENTATION_PLAN.md) only after instruction. [Selection](../assets/PHASE_3_ASSET_SELECTION.md), [asset checks](../assets/ASSET_VALIDATION.md), [rights](../assets/ASSET_RIGHTS.md) and [remaining visual limits](../assets/FINAL_VISUAL_REVIEW.md) define the handoff. No identified blocker for the portfolio shell. Owner hero sign-off, device testing, final copy and commercial clearance remain separate reviews.

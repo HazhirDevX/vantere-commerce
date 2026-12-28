@@ -1,5 +1,7 @@
 # La Lumière · WebP delivery
 
+> Historical delivery snapshot. For current bytes and changed settings see the [Phase 2.9 ledger](../../assets/IMAGE_OPTIMIZATION.md) and typed manifest.
+
 35 individual source PNGs occupy 68,745,560 bytes. Branded PNGs occupy 96,609,088 bytes. Large WebPs occupy 7,512,144 bytes, saving 92.22% against the branded files. All 105 WebPs occupy 9,619,876 bytes. Sharp encoded widths 240, 680 and up to 1600 with enlargement disabled, smart subsampling and qualities 84, 89 and 94. Every output was decoded. Sources are untagged RGB treated as sRGB. Fully white means all three channels equal 255. The maximum area was 0.2294% of a finished master. This measure cannot identify individual clipped channels.
 
 The typed ledger stores rawWidth and rawHeight for original sources, nativeWidth and nativeHeight for finished artwork. Each mobile portrait was composed independently. Single portraits lose 40 px on each side. The mobile trio fits the full plate into 892 × 1426, extending reflected and blurred sky 160 px above. The original remains in the master archive. The 0.002 aspect tolerance applies after framing. Use large for close inspection. Thumbnails soften microtype.

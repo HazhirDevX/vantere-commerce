@@ -3,7 +3,7 @@ export const campaigns: readonly Campaign[] = [
   {
     id: "campaign-01",
     source: "New",
-    alt: "A stepped black cap and whisky heel catch one gold slit on a basalt shelf.",
+    alt: "NOCTIS catches a gold reflection on its stepped black cap and whisky heel on a basalt shelf.",
     usage: "Primary NOCTIS hero",
     native: [1672, 941],
     sizes: [
@@ -304,7 +304,7 @@ export const campaigns: readonly Campaign[] = [
         file: "campaign-11-large.webp",
         width: 1254,
         height: 1254,
-        bytes: 455330,
+        bytes: 449766,
       },
     ],
     record: "records/11.json",
@@ -372,7 +372,7 @@ export const campaigns: readonly Campaign[] = [
   {
     id: "campaign-14",
     source: "New",
-    alt: "A ribbon crosses a closed black case beside an ivory envelope.",
+    alt: "A closed black NOCTIS case with gold lettering stands beside an ivory envelope.",
     usage: "Closed gift",
     native: [1536, 1024],
     sizes: [
@@ -416,7 +416,7 @@ export const campaigns: readonly Campaign[] = [
         file: "campaign-15-large.webp",
         width: 1536,
         height: 1024,
-        bytes: 546124,
+        bytes: 436644,
       },
     ],
     record: "records/15.json",
@@ -430,7 +430,7 @@ export const campaigns: readonly Campaign[] = [
   {
     id: "campaign-16",
     source: "New",
-    alt: "Twelve approved fragrances share a dark stone shelf lit in four colours.",
+    alt: "Twelve VANTÈRE fragrances share a dark stone shelf lit in four colours.",
     usage: "Desktop lineup",
     native: [1672, 941],
     sizes: [

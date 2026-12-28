@@ -28,7 +28,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 
 ### Phase 2 — Product Identity and Asset Creation
 
-- **Status** In progress
+- **Status** Completed
 - Phase 2.1 — Fragrance Collection Architecture · Complete
 - Phase 2.2 — Product Information and Structured Catalog · Complete
 - Phase 2.3 — Master Bottle Design and Packaging Architecture · Complete
@@ -37,7 +37,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 - Phase 2.6 — Les Éléments Product Photography · Complete
 - Phase 2.7 — Les Passions Product Photography · Complete
 - Phase 2.8 — Cinematic Campaigns and Homepage Assets · Complete
-- Phase 2.9 — Asset Optimization and Final Verification · Pending
+- Phase 2.9 — Asset Optimization and Final Verification · Complete
 - **Scope and features** Twelve original fragrances, product descriptions, fragrance notes, bottle concepts, original packaging, product photography and visual assets.
 - **Objective** Define the first collection
 - **Dependencies** 1

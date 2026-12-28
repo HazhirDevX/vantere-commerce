@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 2.9 — Final verification
+
+Optimized eleven large WebPs and reconciled 474 files without resizing. Added decode and budget checks, planned delivery selection and recovery for images that fail before hydration. Public artwork remains unchanged.
+
 ## Phase 2.8 — The Journey of a Scent
 
 Added eighteen campaign studies, a private twelve-scene gallery, fifteen transition boards and production specifications. Preserved all existing photography and the public holding page.

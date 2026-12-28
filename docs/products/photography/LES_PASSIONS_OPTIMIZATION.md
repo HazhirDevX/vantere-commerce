@@ -1,5 +1,7 @@
 # Les Passions · image delivery
 
+> Historical delivery snapshot. For current bytes and changed settings see the [Phase 2.9 ledger](../../assets/IMAGE_OPTIMIZATION.md) and typed manifest.
+
 68600603 source bytes, 95794017 branded bytes and 8647692 large WebP bytes. Savings of 90.97% compare large editions with branded PNGs. Three sizes total 11220536 bytes. Sharp encoded 240, 680 and up to 1600 px wide at quality 84, 89 and 94. Decode checks cover every rendition. The gallery reads the typed manifest through the private media route. Source canvases and overlays stay outside Git.
 
 | Study                       | Source      | Master      | PNG bytes | WebP bytes · thumb / medium / large | Prompt in master archive |

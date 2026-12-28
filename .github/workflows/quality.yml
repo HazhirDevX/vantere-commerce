@@ -25,7 +25,8 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm test
+      - name: Test application and decode the complete asset registry
+        run: pnpm test
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium firefox webkit --only-shell
       - run: pnpm test:e2e

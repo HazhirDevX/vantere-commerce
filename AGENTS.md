@@ -48,4 +48,4 @@ Read DESIGN_SYSTEM.md and docs/design before UI changes. Reuse the cut V, outlin
 
 ## Product boundary
 
-Consult docs/products before modifying the catalog. Preserve approved 100 ml prices and Unicode. Keep all labs development-only, media outside public and original masters outside Git. Concept A is approved. Preserve the 140 compositions across Les Ombres, La Lumière, Les Éléments and Les Passions. Require separate instructions for 2.9.
+Consult docs/products before modifying the catalog. Preserve approved 100 ml prices and Unicode. Keep all labs development-only, media outside public and original masters outside Git. Concept A is approved. Preserve the 140 compositions across Les Ombres, La Lumière, Les Éléments and Les Passions. Preserve the 18 cinematic studies. Run pnpm assets:check after asset changes. Require separate instructions for Phase 3.

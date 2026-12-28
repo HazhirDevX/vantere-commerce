@@ -1,5 +1,7 @@
 # Les Éléments · Raster delivery
 
+> Historical delivery snapshot. For current bytes and changed settings see the [Phase 2.9 ledger](../../assets/IMAGE_OPTIMIZATION.md) and typed manifest.
+
 35 original PNGs total 79,471,347 bytes. Branded PNGs total 114,548,496 bytes. The large WebPs total 11,591,850 bytes, saving 89.88% relative to the branded masters. The complete 105 WebPs total 15,026,726 bytes. Sources are untagged RGB treated as sRGB. The maximum share of white pixels with all three channels at 255 is 0.0745%. This does not measure individual channel clipping.
 
 For each file Sharp used 240, 680 and up to 1600 px widths, quality 84, 89 and 94, smart subsampling and no enlargement. The lab uses small thumbnails, medium comparisons, lazy responsive previews and a full-screen viewer. Large crops preserve grain, hard glass edges and the transfer. Review small type at full resolution.

@@ -20,7 +20,11 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
-    "test:studio": "playwright test -c playwright.studio.config.ts"
+    "test:studio": "playwright test -c playwright.studio.config.ts",
+    "assets:check": "vitest run tests/unit/assets.test.ts tests/unit/cinematic.test.ts",
+    "assets:audit": "vitest run tests/unit/assets.test.ts",
+    "assets:budget": "vitest run tests/unit/assets.test.ts -t \"every delivery budget\"",
+    "cinematic:check": "vitest run tests/unit/cinematic.test.ts tests/unit/assets.test.ts -t \"scene|cut|poster|coordinates|WebP\""
   },
   "pnpm": {
     "onlyBuiltDependencies": [

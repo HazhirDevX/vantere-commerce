@@ -483,3 +483,17 @@
   background: #080706;
   z-index: 3;
 }
+.cine-stage .cine-photo:has([role="status"]) {
+  min-height: 56cqw;
+}
+.cine-photo [role="status"] {
+  padding: 1rem;
+  background: #100f0e;
+  color: #f5f1eb;
+  font-size: 1rem;
+}
+.cine-photo:has(.overcopy) [role="status"] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}

@@ -27,3 +27,7 @@ Phase 5 should use separate Neon branches, pooled runtime DATABASE_URL and migra
 ## Phase 1 release checks
 
 Install the three browser engines as listed in TESTING.md. Verify pnpm test:studio locally before release. Run pnpm check, then confirm production does not register the reference route or bundle the Glass study fixture. Smoke tests must use SMOKE_URL only for the production suite. Check the icon, social.jpg, both vector masks and public 404. Leave production environment variables unchanged.
+
+## Phase 2.9
+
+Check the pushed SHA against Vercel production and its alias. Expect 404 for design-system, product-lab, cinematic-lab and both private media handlers. Compare public screenshots with the Phase 2.8 baseline.

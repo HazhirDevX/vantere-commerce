@@ -20,3 +20,7 @@ Report suspected vulnerabilities privately to the maintainer through an availabl
 ## Design previews
 
 Keep the dev server on loopback. The development-only extension and an independent environment guard protect /design-system. Verify the route is absent from .next/server/app-paths-manifest.json and requests return 404. No sample form persists or transmits values. Use local, path-only master vectors. Reject SVG scripts, external references, event handlers and embedded HTML. Never store confidential information in demonstration data.
+
+## Phase 2.9
+
+Development route isolation does not make repository files confidential. Keep owner masters, raw prompts and evidence bundles outside Git. Inspect tracked paths and metadata before each release.

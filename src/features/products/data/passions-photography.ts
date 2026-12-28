@@ -232,7 +232,7 @@ export const passionsPhotography: readonly PassionPhoto[] = [
     file: "aurelle-04-packaging-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 560206,
+    bytes: 448398,
     path: "docs/products/photography/les-passions/aurelle/aurelle-04-packaging-large.webp",
     format: "webp",
     renditions: [
@@ -252,7 +252,7 @@ export const passionsPhotography: readonly PassionPhoto[] = [
         file: "aurelle-04-packaging-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 560206,
+        bytes: 448398,
       },
     ],
     description:
@@ -298,7 +298,7 @@ export const passionsPhotography: readonly PassionPhoto[] = [
     file: "aurelle-05-unboxing-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 632416,
+    bytes: 449592,
     path: "docs/products/photography/les-passions/aurelle/aurelle-05-unboxing-large.webp",
     format: "webp",
     renditions: [
@@ -318,7 +318,7 @@ export const passionsPhotography: readonly PassionPhoto[] = [
         file: "aurelle-05-unboxing-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 632416,
+        bytes: 449592,
       },
     ],
     description:
@@ -1624,7 +1624,7 @@ export const passionsPhotography: readonly PassionPhoto[] = [
     file: "ambre-no-9-05-unboxing-large.webp",
     width: 1122,
     height: 1402,
-    bytes: 515772,
+    bytes: 417496,
     path: "docs/products/photography/les-passions/ambre-no-9/ambre-no-9-05-unboxing-large.webp",
     format: "webp",
     renditions: [
@@ -1644,7 +1644,7 @@ export const passionsPhotography: readonly PassionPhoto[] = [
         file: "ambre-no-9-05-unboxing-large.webp",
         width: 1122,
         height: 1402,
-        bytes: 515772,
+        bytes: 417496,
       },
     ],
     description: "An ivory card and deep copper tray open on a central hinge.",

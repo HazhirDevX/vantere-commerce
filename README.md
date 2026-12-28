@@ -59,3 +59,7 @@ Run pnpm dev and open /product-lab for the [four collections](docs/products/COLL
 ## Phase 2.8 · Cinematic campaigns
 
 See [The Journey of a Scent](docs/cinematic/CREATIVE_DIRECTION.md). Run `pnpm dev` and open `/cinematic-lab` for twelve scenes and fifteen cuts. Public visitors continue to see Coming Soon.
+
+## Phase 2.9
+
+[Phase 2 library](docs/assets/COMPLETE_ASSET_INVENTORY.md) · [Validation](docs/assets/ASSET_VALIDATION.md) · [Phase 3 plan](docs/cinematic/HOMEPAGE_IMPLEMENTATION_PLAN.md).
