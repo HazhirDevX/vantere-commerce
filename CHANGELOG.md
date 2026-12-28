@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.6 — The Ingredients
+
+Added the NOCTIS note pyramid, nine native disclosures, and responsive ingredient photography in the private storefront. Discover now leads to S09.
+
 ## Phase 3.5 — The Twelve Signatures
 
 Added S08, collection filters, an accessible product dialog, five photographic views and catalog pricing across all sizes. Native disclosures preserve essential data without scripts. The public launch page is unchanged.

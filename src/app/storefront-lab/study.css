@@ -7,23 +7,6 @@
   text-wrap: balance;
 }
 
-#discover article p {
-  max-width: 35em;
-  font-size: clamp(1rem, 1.18vw, 1.32rem);
-  line-height: 1.85;
-}
-#discover {
-  padding: var(--space) var(--pad);
-}
-#discover article {
-  padding-block-start: 1.5rem;
-  border-top: 1px solid var(--hair);
-}
-#discover h3 {
-  letter-spacing: 0.13em;
-  font-size: 0.85rem;
-  margin-bottom: 1rem;
-}
 @media (max-width: 59.99rem) {
   .store main h2 {
     font-size: clamp(2.35rem, 8vw, 4.5rem);

@@ -165,6 +165,7 @@ export function Inspector({
         <button onClick={() => chapter("settle")}>Still chapters</button>
         <button onClick={() => chapter("replay")}>Play chapter</button>
       </div>
+      <a href="#ingredient-review">Ingredient review</a>
       <a href="#signature-review">Signature review</a>
       <output>{info}</output>
       <p>Tab for focus · Resize for Menu</p>
