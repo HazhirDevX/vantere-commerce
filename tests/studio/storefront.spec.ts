@@ -240,3 +240,27 @@ test("real links survive without JavaScript", async ({ browser, baseURL }) => {
   await expect(page).toHaveURL(/#collections$/);
   await page.close();
 });
+test("review controls override the hero and restore automatic appearance", async ({
+  page,
+}) => {
+  await visit(page, 1440, 900, lab + "?review=1");
+  const header = page.locator("header"),
+    controls = page.locator("#inspector");
+  await controls.locator("summary").click();
+  for (const [state, color] of [
+    ["dark solid", "rgb(10, 10, 10)"],
+    ["light solid", "rgb(245, 241, 235)"],
+    ["light transparent", "rgba(0, 0, 0, 0)"],
+    ["dark transparent", "rgba(0, 0, 0, 0)"],
+  ]) {
+    await controls.locator("select").selectOption(state);
+    await expect(header).toHaveCSS("background-color", color);
+    await expect(header).toHaveCSS("background-image", "none");
+  }
+  await controls.locator("select").selectOption("compact");
+  expect((await header.boundingBox())!.height).toBeLessThan(70);
+  await controls.locator("select").selectOption("auto");
+  expect((await header.boundingBox())!.height).toBeGreaterThan(90);
+  await controls.getByRole("link", { name: "Clean view" }).click();
+  await expect(controls).toHaveCount(0);
+});

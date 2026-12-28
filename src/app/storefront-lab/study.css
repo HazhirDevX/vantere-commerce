@@ -146,21 +146,22 @@
 #inspector :is(button, a, select) {
   text-decoration: underline;
 }
-.sf-header[data-override~="dark"] {
+#top > .sf-header[data-override~="dark"] {
   --bg: var(--ink);
   --text: var(--ivory);
 }
-.sf-header[data-override~="light"] {
+#top > .sf-header[data-override~="light"] {
   --bg: var(--ivory);
   --text: var(--ink);
 }
-.sf-header[data-override~="transparent"][data-panel="false"] {
+#top > .sf-header[data-override~="transparent"][data-panel="false"] {
   background: transparent;
 }
-.sf-header[data-override~="solid"][data-panel="false"] {
+#top > .sf-header[data-override~="solid"][data-panel="false"] {
   background: var(--bg);
 }
-.sf-header[data-override="compact"] {
+#top > .sf-header[data-override="compact"] {
+  background: var(--bg);
   --bar: 3.75rem;
 }
 
