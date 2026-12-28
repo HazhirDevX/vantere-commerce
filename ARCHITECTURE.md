@@ -66,3 +66,7 @@ Study inserts the server-rendered [anatomy section](docs/storefront/PRODUCT_ANAT
 ## Collection chapters
 
 The [collection sequence](docs/storefront/COLLECTION_EXPERIENCE.md) joins scenes and catalog records on the server. Each chapter has a native selection group. A small client component replaces its image and the existing header hook maintains the active chapter.
+
+## Phase 3.5
+
+[The Twelve Signatures](docs/storefront/PHASE_3_5_REVIEW.md) projects five views per product in a server section. The gallery owns collection and dialog state. A keyed detail resets size and photo selection per product.

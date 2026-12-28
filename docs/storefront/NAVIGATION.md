@@ -5,3 +5,7 @@ Use src/config/storefront-navigation.ts to supply real links. Enable optional to
 The Collections button expands a numbered index. Hover and focus change its single preview. Escape restores focus. Pointer or focus outside dismisses it. Mobile uses showModal, sticky Close, native details and an inert background. A resize observer closes the obsolete surface on breakpoint changes. Explicit zero tab indices keep links keyboard reachable in WebKit.
 
 Assign light or dark to each surface. Transparent sections require a clear upper field. Solid is the default. The header compacts past 64 pixels and expands below 32. A passive scroll handler schedules one animation frame, checks section edges with a small tolerance and changes only affected attributes. The panel stays opaque. Header colors change together to maintain contrast.
+
+## Phase 3.5
+
+Fragrances now targets #fragrances after Les Passions. Browse fragrances targets #signatures. The flagship has its own #noctis ID. The [detail dialog](PHASE_3_5_REVIEW.md) preserves the active filter and restores its opener.

@@ -53,7 +53,8 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 - **3.2** Cinematic opening and NOCTIS hero · Completed in the development studio, owner selection pending
 - **3.3** Interactive anatomy and craftsmanship · Completed in the development studio
 - **3.4** Immersive collection environments · Completed in the development studio
-- **Pending** 3.5, 3.6, 3.7, 3.8 and 3.9
+- **3.5** The Twelve Signatures · Completed in the development studio
+- **Pending** 3.6, 3.7, 3.8 and 3.9
 - **Scope and features** Premium editorial homepage, interactive storytelling, responsive navigation, featured collections and brand presentation.
 - **Objective** Introduce the collection through storytelling
 - **Dependencies** 1–2

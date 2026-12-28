@@ -70,6 +70,8 @@ Run `pnpm dev` and open [the storefront study](http://127.0.0.1:3000/storefront-
 
 ## Cinematic opening
 
+Open [The Twelve Signatures](docs/storefront/PHASE_3_5_REVIEW.md) to compare all twelve fragrances, test size pricing and inspect supporting photographs.
+
 Open the [Phase 3.4 collection review](docs/storefront/PHASE_3_4_REVIEW.md) for the four chapters, twelve previews and technical controls.
 
 Open the [Phase 3.3 anatomy review](docs/storefront/PHASE_3_3_REVIEW.md) for the eight NOCTIS components, material photographs and keyboard walkthrough.

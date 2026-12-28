@@ -81,3 +81,7 @@ Run `pnpm check` and `pnpm test:studio`. The anatomy unit test joins scene, obje
 ## Collection chapters
 
 Run `pnpm check` and `pnpm test:studio`. The collection unit test pins the twelve names, 100 ml prices and image pairs. Browser tests check both orientations, keyboard and touch, navigation, failed and delayed images, native reading and high-density resize. Use the [review guide](docs/storefront/PHASE_3_4_REVIEW.md) for direct links and framing.
+
+## Phase 3.5
+
+Run `pnpm test:studio discovery` for the price matrix, filters, keyboard, touch, native fallback, media recovery and accessibility. Follow the [review steps](docs/storefront/PHASE_3_5_REVIEW.md) at 200% and 400% zoom.

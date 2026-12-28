@@ -71,3 +71,7 @@ Keep a 46 px button around the small numbered circle. A filled champagne disk, h
 ## Collection environments
 
 Pair the Bodoni chapter title with a Manrope slogan. Reserve the full plate for photography. Use line weight, a small diamond and the checked radio state together. The four [compositions](docs/storefront/COLLECTION_EXPERIENCE.md) share this interaction and keep the foreground legible as palettes change.
+
+## Phase 3.5
+
+[S08](docs/storefront/PHASE_3_5_REVIEW.md) places ivory on #101010. The shelf reflows from four equal columns to one at narrow widths. Underlines, focus outlines and checked controls carry state independently of color.

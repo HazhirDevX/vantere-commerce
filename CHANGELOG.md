@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.5 — The Twelve Signatures
+
+Added S08, collection filters, an accessible product dialog, five photographic views and catalog pricing across all sizes. Native disclosures preserve essential data without scripts. The public launch page is unchanged.
+
 ## Phase 3.4 — Four worlds. One signature.
 
 Replaced the representative sections with four collection chapters. Added native fragrance selectors, portrait and landscape campaign switching, an active chapter index, fallback text, review guides and three-engine tests. The public page remains Coming Soon.
