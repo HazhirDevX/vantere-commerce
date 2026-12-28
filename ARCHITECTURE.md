@@ -50,3 +50,7 @@ The [scene contract](docs/cinematic/SCENE_MANIFEST.md) connects src/features/cin
 ## Phase 2.9
 
 The cinematic delivery module defines selection, ceilings and image props. A Vitest audit reads the same registry and decodes the files through Next’s installed Sharp codec. Keep filesystem work out of client modules.
+
+## Storefront foundation
+
+The [shell and frame architecture](docs/storefront/STOREFRONT_ARCHITECTURE.md) keeps scene selection on the server. See [media delivery](docs/storefront/MEDIA_DELIVERY.md) for picture selection and deferred requests.

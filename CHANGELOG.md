@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.1 — Storefront foundation
+
+Added a server-rendered shell, adaptive navigation, a modal menu, four collection studies and a development review route. Scoped the loading screen to the public route group for script-free review. Existing media and public page content are unchanged.
+
 ## Phase 2.9 — Final verification
 
 Optimized eleven large WebPs and reconciled 474 files without resizing. Added decode and budget checks, planned delivery selection and recovery for images that fail before hydration. Public artwork remains unchanged.

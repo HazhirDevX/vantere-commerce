@@ -55,3 +55,7 @@ Keep campaign headings live in Bodoni Moda and controls in Manrope. Follow the [
 ## Phase 2.9
 
 Follow the [responsive image strategy](docs/assets/RESPONSIVE_IMAGE_STRATEGY.md). Separate accessible copy from photography and preserve accented names at every size.
+
+## Storefront foundation
+
+Follow [responsive conventions](docs/storefront/RESPONSIVE_LAYOUT.md). Preserve equal side tracks around the wordmark, a subtle reflection shade and opaque navigation over complex imagery. Use [real destinations](docs/storefront/NAVIGATION.md).

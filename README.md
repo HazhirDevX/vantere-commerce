@@ -63,3 +63,7 @@ See [The Journey of a Scent](docs/cinematic/CREATIVE_DIRECTION.md). Run `pnpm de
 ## Phase 2.9
 
 [Phase 2 library](docs/assets/COMPLETE_ASSET_INVENTORY.md) · [Validation](docs/assets/ASSET_VALIDATION.md) · [Phase 3 plan](docs/cinematic/HOMEPAGE_IMPLEMENTATION_PLAN.md).
+
+## Storefront foundation
+
+Run `pnpm dev` and open [the storefront study](http://127.0.0.1:3000/storefront-lab). See [review instructions](docs/storefront/PHASE_3_1_REVIEW.md) for the optional inspector. Production remains Coming Soon.

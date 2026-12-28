@@ -31,3 +31,7 @@ Install the three browser engines as listed in TESTING.md. Verify pnpm test:stud
 ## Phase 2.9
 
 Check the pushed SHA against Vercel production and its alias. Expect 404 for design-system, product-lab, cinematic-lab and both private media handlers. Compare public screenshots with the Phase 2.8 baseline.
+
+## Storefront foundation
+
+Require 404 for `/storefront-lab`, including `?review=1`. Check that `/` still shows Coming Soon and references no campaigns. Measure the storefront on a separate loopback build. Keep laboratory routes excluded from deployment.

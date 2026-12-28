@@ -65,3 +65,7 @@ Run `pnpm check` and `pnpm test:studio` separately. The cinematic tests cover me
 ## Phase 2.9
 
 Run `pnpm assets:check` for full decoding and `pnpm assets:audit` to export the ledger. See [validation](docs/assets/ASSET_VALIDATION.md). Studio tests cover image failures before React hydration.
+
+## Storefront foundation
+
+Run `pnpm check` and `pnpm test:studio` sequentially with the dev server stopped. Check three engines, axe rules, keyboard, touch, no scripts, source choice, fragments, orientation and overflow. Follow the [manual review](docs/storefront/PHASE_3_1_REVIEW.md) and check 200% browser zoom. Report simulations separately from hardware.

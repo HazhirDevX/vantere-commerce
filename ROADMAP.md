@@ -48,7 +48,9 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 
 ### Phase 3 — Cinematic Homepage
 
-- **Status** Planned
+- **Status** In progress
+- **3.1** Storefront foundation · Completed in the development studio
+- **Pending** 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8 and 3.9
 - **Scope and features** Premium editorial homepage, interactive storytelling, responsive navigation, featured collections and brand presentation.
 - **Objective** Introduce the collection through storytelling
 - **Dependencies** 1–2
