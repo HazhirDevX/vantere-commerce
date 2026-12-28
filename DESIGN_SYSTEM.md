@@ -59,3 +59,7 @@ Follow the [responsive image strategy](docs/assets/RESPONSIVE_IMAGE_STRATEGY.md)
 ## Storefront foundation
 
 Follow [responsive conventions](docs/storefront/RESPONSIVE_LAYOUT.md). Preserve equal side tracks around the wordmark, a subtle reflection shade and opaque navigation over complex imagery. Use [real destinations](docs/storefront/NAVIGATION.md).
+
+## Cinematic opening
+
+The [opening](docs/storefront/OPENING_MOTION.md) uses the permanent monogram geometry and existing fonts. Preserve live text, stable bottle proportions and a static reduced-motion presentation.

@@ -404,8 +404,9 @@ html:has(#store-menu[open]) {
     animation: none !important;
   }
 }
-html:has(.store):not(:has(.sf-header[data-ready])) {
-  scroll-padding-top: calc(6.7rem + env(safe-area-inset-top));
+/* Keep native fragment offsets stable before and after hydration. */
+.store:has(:target) .sf-header:not([data-ready]) {
+  --bar: 3.75rem;
 }
 .sf-header[data-theme="light"][data-finish="transparent"][data-panel="false"][data-clear="true"] {
   background: transparent;

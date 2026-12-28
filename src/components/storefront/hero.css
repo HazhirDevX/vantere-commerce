@@ -1,0 +1,397 @@
+.cut {
+  --bg: #080706;
+  --accent: var(--champagne);
+  container-type: inline-size;
+}
+.store:has(.cut) .sf-header[data-compact="false"] {
+  --bar: clamp(4rem, 6.35vw, 6.5rem);
+}
+.cut .sf-frame {
+  max-width: 154rem;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.cut figure {
+  overflow: hidden;
+}
+.cut .sf-copy {
+  justify-self: left;
+  position: relative;
+  width: 49%;
+  padding: 3cqw 0 0 6.6cqw;
+}
+.cut-sign {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  letter-spacing: 0.22em;
+}
+.cut-seal {
+  width: clamp(1.4rem, 2cqw, 2.9rem);
+  position: relative;
+}
+.cut-line {
+  height: 1px;
+  width: 2.5em;
+  background: var(--accent);
+}
+.cut h1 {
+  font:
+    400 6cqw/1.01 var(--display),
+    serif;
+  letter-spacing: -0.05em;
+  margin: 1.55cqw 0 1.6cqw;
+  max-width: 7em;
+}
+.cut h1 span:first-child {
+  display: block;
+}
+.cut-description {
+  font-size: clamp(1rem, 1.16cqw, 1.65rem);
+  color: var(--secondary);
+  line-height: 1.6;
+}
+.cut-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2.4cqw, 4rem);
+  margin-top: 2.1cqw;
+  flex-wrap: wrap;
+}
+.cut-actions a {
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1cqw, 1.28rem);
+  letter-spacing: 0.035em;
+  transition:
+    background-color var(--standard),
+    color var(--standard);
+}
+.cut-actions a:first-child {
+  min-height: clamp(3rem, 4cqw, 5rem);
+  padding-inline: 1.65em;
+  gap: 2em;
+  background: var(--ivory);
+  color: var(--ink);
+}
+.cut-actions a:first-child:focus-visible {
+  outline-color: var(--champagne);
+}
+.cut-actions a:first-child:hover {
+  background: var(--champagne);
+  text-decoration: none;
+}
+.cut-actions a span {
+  font-size: 1.4em;
+  transition: transform var(--standard) var(--ease);
+}
+.cut-actions a:hover span {
+  transform: translateY(0.15em);
+}
+.cut-actions a + a {
+  color: var(--champagne);
+  text-decoration: underline;
+  text-underline-offset: 0.44em;
+  text-decoration-thickness: 1px;
+}
+.cut-light,
+.cut-light:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cut-light {
+  overflow: hidden;
+  display: none;
+}
+.cut[data-lit]:not([data-unavailable]) .cut-light {
+  display: block;
+}
+.cut-light:after {
+  content: "";
+  background: var(--ink);
+  opacity: var(--shade, 0);
+}
+.cut-light span,
+.cut-light i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.cut-light span {
+  width: 38%;
+  height: 84%;
+  top: 4%;
+  left: 55%;
+  background: radial-gradient(ellipse, #ffd59738, transparent 68%);
+  transform: translate(var(--dx, 0), var(--dy, 0));
+  transition: transform 0.6s var(--ease);
+  opacity: 0.48;
+}
+.cut-light i {
+  inset: 0 12% 0 53%;
+  opacity: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    #ffdfa852 49%,
+    #fff8d9a6 50%,
+    transparent 53%
+  );
+  mask-image: linear-gradient(transparent 9%, black 29%, transparent 49%);
+}
+.cut[data-unavailable] figure img {
+  opacity: 0;
+}
+.cut[data-unavailable] figure:after {
+  content: "NOCTIS";
+  position: absolute;
+  right: 12%;
+  top: 46%;
+  font: 400 5cqw var(--display);
+  color: var(--champagne);
+  letter-spacing: 0.12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cut[data-lit] .cut-light span {
+    animation: atmosphere 4s ease-in-out;
+  }
+  .cut[data-opening="playing"] .cut-light i {
+    animation: glint var(--shine) 140ms var(--ease);
+  }
+  .cut[data-opening="playing"] .cut-seal {
+    animation: signature var(--trace) var(--ease);
+  }
+  .cut[data-opening="playing"] .cut-line {
+    animation: trace var(--trace) var(--ease);
+    transform-origin: left;
+  }
+  .cut[data-opening="playing"] h1 span,
+  .cut[data-opening="playing"]
+    :is(.cut-description, .cut-actions):not(:focus-within) {
+    display: block;
+    animation: rise 0.85s 0.22s var(--ease) backwards;
+  }
+  .cut[data-opening="playing"] h1 span + span {
+    animation-delay: 0.34s;
+  }
+  .cut[data-opening="playing"] .cut-description {
+    animation-delay: 0.48s;
+  }
+  .cut[data-opening="playing"] .cut-actions:not(:focus-within) {
+    display: flex;
+    animation-delay: 0.58s;
+  }
+  @keyframes atmosphere {
+    50% {
+      opacity: 0.78;
+    }
+  }
+  @keyframes glint {
+    0% {
+      opacity: 0;
+      transform: translateX(-48%);
+    }
+    30% {
+      opacity: 0.86;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(45%);
+    }
+  }
+  @keyframes signature {
+    from {
+      clip-path: inset(0 0 87%);
+      color: var(--ivory);
+    }
+    65% {
+      clip-path: inset(0);
+      filter: brightness(1.45);
+    }
+    to {
+      filter: none;
+    }
+  }
+  @keyframes trace {
+    from {
+      transform: scaleX(0.04);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0.78;
+      transform: translateY(0.16em);
+    }
+  }
+}
+@media (max-width: 63.99rem), (max-aspect-ratio: 4/5) {
+  .cut .sf-frame[data-layout="bleed"] > * {
+    grid-area: auto;
+  }
+  .cut .sf-copy {
+    text-align: center;
+    justify-self: center;
+    width: 100%;
+    padding: 1.5rem var(--pad) 2.4rem;
+  }
+  .cut figure {
+    margin-top: var(--bar);
+  }
+  .cut-sign,
+  .cut-actions {
+    justify-content: center;
+  }
+  .cut-sign {
+    font-size: 0.65rem;
+    gap: 0.75rem;
+  }
+  .cut h1 {
+    max-width: none;
+    font-size: clamp(2rem, 8.1cqw, 4.7rem);
+    margin: 1rem auto;
+    line-height: 1.1;
+  }
+  .cut-description {
+    font-size: clamp(0.94rem, 2cqw, 1.2rem);
+    text-wrap: balance;
+  }
+  .cut-actions {
+    margin-top: 1.3rem;
+    gap: 0.45rem 1.4rem;
+  }
+  .cut-actions a:first-child {
+    gap: 1em;
+    padding-inline: 1.25em;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .cut figure {
+    margin-top: calc(2rem + env(safe-area-inset-top));
+    aspect-ratio: 1/1.23;
+    width: min(100%, 53svh);
+    justify-self: center;
+    mask-image: linear-gradient(90deg, transparent, black 9% 91%, transparent);
+  }
+  .cut figure picture {
+    position: absolute;
+    width: 100%;
+    top: -30%;
+  }
+  .cut figure:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(#080706ad, transparent 14% 87%, #080706);
+  }
+  .cut .sf-copy {
+    padding-top: 0.55rem;
+  }
+  .cut-light span {
+    left: 22%;
+    width: 60%;
+  }
+  .cut-light i {
+    inset: 0 16%;
+    mask-image: linear-gradient(transparent 5%, black 22%, transparent 46%);
+  }
+  .cut[data-unavailable] figure:after {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+}
+@media (max-width: 24rem) {
+  .cut-sign {
+    gap: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+  .cut-actions {
+    flex-direction: column;
+  }
+}
+@media (max-height: 33rem) and (min-width: 35rem) and (orientation: landscape) {
+  .cut .sf-frame[data-layout="bleed"] > * {
+    grid-area: 1/1;
+  }
+  .cut .sf-copy {
+    width: 52%;
+    justify-self: left;
+    text-align: left;
+    padding: 3rem 0 0 5vw;
+  }
+  .cut-sign,
+  .cut-actions {
+    justify-content: start;
+  }
+  .cut h1 {
+    font-size: 4.4cqw;
+    margin: 0.7rem 0;
+    max-width: 7em;
+  }
+  .cut-actions {
+    margin-top: 0.5rem;
+    gap: 0.2rem 1rem;
+  }
+  .cut-actions a:first-child {
+    min-height: 2.85rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 33rem) and (min-width: 35rem) {
+  .cut figure {
+    margin-top: 1.25rem;
+  }
+  .cut .cut-actions {
+    gap: 0.2rem 0.8rem;
+  }
+  .cut .cut-actions a {
+    font-size: 0.77rem;
+  }
+  .cut .cut-actions a:first-child {
+    padding-inline: 0.8em;
+  }
+  .cut-sign {
+    gap: 0.4rem;
+    letter-spacing: 0.12em;
+  }
+  .cut-description {
+    font-size: 0.88rem;
+  }
+}
+@media (max-aspect-ratio: 4/5) and (min-width: 40rem) {
+  .cut figure {
+    width: min(100%, 50svh);
+  }
+  .cut h1 {
+    font-size: 6.5cqw;
+  }
+}
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 4/5) {
+  .cut figure {
+    margin-top: var(--bar);
+  }
+}
+@media (min-width: 154rem) {
+  .cut figure {
+    mask-image: linear-gradient(90deg, transparent, black 6% 94%, transparent);
+  }
+}
+@media (min-width: 35rem) and (max-width: 42rem) and (max-height: 33rem) and (orientation: landscape) {
+  .cut .sf-copy {
+    padding-top: calc(4.5rem + env(safe-area-inset-top));
+  }
+  .cut figure {
+    margin-top: 2.15rem;
+  }
+}
+@media (max-height: 39rem) and (max-aspect-ratio: 4/5) {
+  .cut figure {
+    width: min(100%, 44svh);
+  }
+  .cut h1 {
+    margin: 0.65rem auto;
+  }
+  .cut-actions {
+    margin-top: 0.75rem;
+  }
+}

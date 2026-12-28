@@ -14,7 +14,7 @@ Acceptance — Links reach real destinations with JS off. Menu never hides focus
 
 Signature and NOCTIS hero. Use 01, 02, 18. Depends on 3.1.
 
-Switch at 680 px. Use a portrait with copy below on phones. Use picture and one high priority poster. Reveal the signature without a blocking intro.
+Select portrait art through a viewport aspect ratio of 4/5 per [Phase 3.2 media delivery](../storefront/MEDIA_DELIVERY.md). Use a portrait with copy below on phones. Use picture and one high priority poster. Reveal the signature without a blocking intro.
 
 Acceptance — One hero request. No duplicate orientation or legacy artwork. Test Cold network, CLS, contrast and reduced motion. Phase 4 option — Move a real light around the collar.
 

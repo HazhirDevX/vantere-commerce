@@ -67,3 +67,7 @@ See [The Journey of a Scent](docs/cinematic/CREATIVE_DIRECTION.md). Run `pnpm de
 ## Storefront foundation
 
 Run `pnpm dev` and open [the storefront study](http://127.0.0.1:3000/storefront-lab). See [review instructions](docs/storefront/PHASE_3_1_REVIEW.md) for the optional inspector. Production remains Coming Soon.
+
+## Cinematic opening
+
+Open the [Phase 3.2 review](docs/storefront/PHASE_3_2_REVIEW.md) to see the NOCTIS opening, replay it and inspect the responsive poster.

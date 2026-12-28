@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.2 — Cinematic opening
+
+Introduced the Suspended Cut reveal, responsive NOCTIS hero, pointer light, scroll shading and review controls. Stabilized native fragment offsets during hydration. Public Coming Soon content remains unchanged.
+
 ## Phase 3.1 — Storefront foundation
 
 Added a server-rendered shell, adaptive navigation, a modal menu, four collection studies and a development review route. Scoped the loading screen to the public route group for script-free review. Existing media and public page content are unchanged.

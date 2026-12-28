@@ -69,3 +69,7 @@ Run `pnpm assets:check` for full decoding and `pnpm assets:audit` to export the 
 ## Storefront foundation
 
 Run `pnpm check` and `pnpm test:studio` sequentially with the dev server stopped. Check three engines, axe rules, keyboard, touch, no scripts, source choice, fragments, orientation and overflow. Follow the [manual review](docs/storefront/PHASE_3_1_REVIEW.md) and check 200% browser zoom. Report simulations separately from hardware.
+
+## Cinematic opening
+
+The hero studio suite checks campaign identity, native source selection without scripts, interruption, blocked storage, deep links, image failure and both anchors in three engines. See [performance notes](docs/storefront/HERO_PERFORMANCE.md) for the separate optimized study.

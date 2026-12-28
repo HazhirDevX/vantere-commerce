@@ -1,3 +1,4 @@
+import { CinematicHero } from "@/components/storefront/cinematic-hero";
 import { StorefrontShell } from "@/components/storefront/shell";
 import {
   CinematicFrame,
@@ -39,25 +40,17 @@ export function Study({ review }: { review: boolean }) {
   return (
     <StorefrontShell
       nav={{ ...destinations, entries: groups.map((g) => g.entry) }}
-      overlay={review && <Inspector />}
+      overlay={
+        review && (
+          <Inspector wide={hero.framing.safe} tall={hero.portrait.safe} />
+        )
+      }
     >
-      <CinematicFrame
-        className="study-lead"
-        id="fragrances"
-        surface="dark"
-        header="transparent"
-        scene={hero}
+      <CinematicHero
         base={base}
-        priority
-      >
-        <p className="sf-label">
-          Noctis <span /> {catalog.fragrances[0].concentration}
-        </p>
-        <h1>{hero.heading}</h1>
-        <a tabIndex={0} className="sf-action" href="#collections">
-          Explore the collections <span aria-hidden>↓</span>
-        </a>
-      </CinematicFrame>
+        collection={destinations.collections.href}
+        discovery="#noctis"
+      />
       <div id="collections" tabIndex={-1}>
         {groups.map(({ collection, scene, products }, i) => (
           <CinematicFrame
@@ -88,7 +81,11 @@ export function Study({ review }: { review: boolean }) {
             {groups.map(({ products }) => {
               const p = products[0];
               return (
-                <article key={p.name}>
+                <article
+                  key={p.name}
+                  id={p.id === hero.productId ? "noctis" : undefined}
+                  tabIndex={-1}
+                >
                   <h3>{p.name}</h3>
                   <p>{p.short}</p>
                 </article>

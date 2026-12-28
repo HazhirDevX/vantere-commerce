@@ -54,3 +54,7 @@ The cinematic delivery module defines selection, ceilings and image props. A Vit
 ## Storefront foundation
 
 The [shell and frame architecture](docs/storefront/STOREFRONT_ARCHITECTURE.md) keeps scene selection on the server. See [media delivery](docs/storefront/MEDIA_DELIVERY.md) for picture selection and deferred requests.
+
+## Cinematic opening
+
+[CinematicHero](docs/storefront/CINEMATIC_HERO.md) composes the existing server frame. HeroLight enhances a decorative layer on the client. The visitor can use all actions before hydration.
