@@ -67,3 +67,7 @@ The [opening](docs/storefront/OPENING_MOTION.md) uses the permanent monogram geo
 ## Photographic markers
 
 Keep a 46 px button around the small numbered circle. A filled champagne disk, heavier line and matching index diamond identify selection. Preserve the image aspect ratio and the [component key](docs/storefront/ANATOMY_INTERACTIONS.md) at every size.
+
+## Collection environments
+
+Pair the Bodoni chapter title with a Manrope slogan. Reserve the full plate for photography. Use line weight, a small diamond and the checked radio state together. The four [compositions](docs/storefront/COLLECTION_EXPERIENCE.md) share this interaction and keep the foreground legible as palettes change.

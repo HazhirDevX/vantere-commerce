@@ -22,7 +22,7 @@ test("semantic shell, keyboard entry and collection disclosure", async ({
   for (const role of ["banner", "main", "contentinfo"] as const)
     await expect(page.getByRole(role)).toHaveCount(1);
   await expect(page.locator("h1")).toHaveText("Leave an Invisible Signature.");
-  await expect(page.locator("h2:not(dialog h2)")).toHaveCount(7);
+  await expect(page.locator("h2:not(dialog h2)")).toHaveCount(8);
   await expect(page.getByRole("link", { name: "VANTÈRE home" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByText("Skip to content")).toBeFocused();

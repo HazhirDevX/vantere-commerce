@@ -77,3 +77,7 @@ The hero studio suite checks campaign identity, native source selection without 
 ## Anatomy
 
 Run `pnpm check` and `pnpm test:studio`. The anatomy unit test joins scene, object keys and image references. The browser suite checks selection, geometry, motion, scripted and native fallbacks, focus and image errors. Repeat the [review steps](docs/storefront/PHASE_3_3_REVIEW.md) for actual zoom and photographic alignment.
+
+## Collection chapters
+
+Run `pnpm check` and `pnpm test:studio`. The collection unit test pins the twelve names, 100 ml prices and image pairs. Browser tests check both orientations, keyboard and touch, navigation, failed and delayed images, native reading and high-density resize. Use the [review guide](docs/storefront/PHASE_3_4_REVIEW.md) for direct links and framing.

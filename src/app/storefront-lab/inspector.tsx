@@ -44,6 +44,55 @@ export function Inspector({
       );
     probe.src = url;
   }
+  function chapter(action: string) {
+    const link = document.querySelector<HTMLAnchorElement>(
+      ".chapters [aria-current]",
+    );
+    const room =
+      link && document.querySelector<HTMLElement>(link.hash + " .room");
+    if (!room) {
+      inspect("Scroll to a collection first.");
+      return;
+    }
+    const stage = room.querySelector("figure")!;
+    const image = stage.querySelector<HTMLImageElement>(
+      "[data-state=current] img",
+    );
+    const url = image?.currentSrc ?? "";
+    const timing = performance.getEntriesByName(url).at(-1) as
+      PerformanceResourceTiming | undefined;
+    const header = document.querySelector("header")!;
+    const root = document.getElementById("collections")!;
+    if (action === "guides") room.toggleAttribute("data-guides");
+    if (action === "replay") {
+      root.removeAttribute("data-static");
+      room.removeAttribute("data-entered");
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => (room.dataset.entered = "true")),
+      );
+    }
+    if (action === "settle") root.setAttribute("data-static", "");
+    inspect(
+      [
+        room.dataset.collection,
+        stage.dataset.selected,
+        url.split("/").pop(),
+        matchMedia("(max-aspect-ratio:4/5)").matches ? "Portrait" : "Wide",
+        header.dataset.theme,
+        header.dataset.finish,
+        timing?.transferSize
+          ? timing.transferSize + " bytes"
+          : "Cached or pending",
+        root.hasAttribute("data-static") ||
+        matchMedia("(prefers-reduced-motion:reduce)").matches
+          ? "Static"
+          : "Motion",
+        stage.dataset.selected === "overview"
+          ? "Cyan bounds · amber safe area"
+          : "Guides refer to overview",
+      ].join(" · "),
+    );
+  }
   const [info, inspect] = useState("");
   return (
     <details id="inspector">
@@ -110,6 +159,12 @@ export function Inspector({
       >
         Anatomy guides
       </button>
+      <div>
+        <a href="#collections">Chapters</a>
+        <button onClick={() => chapter("guides")}>Chapter guides</button>
+        <button onClick={() => chapter("settle")}>Still chapters</button>
+        <button onClick={() => chapter("replay")}>Play chapter</button>
+      </div>
       <output>{info}</output>
       <p>Tab for focus · Resize for Menu</p>
       <a tabIndex={0} href="?review=0">

@@ -1,13 +1,12 @@
 import { AnatomySection } from "@/features/storefront/anatomy/section";
 import { CinematicHero } from "@/components/storefront/cinematic-hero";
 import { StorefrontShell } from "@/components/storefront/shell";
-import {
-  CinematicFrame,
-  StorefrontSection,
-} from "@/components/storefront/section";
+import { StorefrontSection } from "@/components/storefront/section";
+import { Collections } from "@/features/storefront/collections/collections";
+import { groups } from "@/features/storefront/collections/data";
 import { Container, Grid } from "@/components/layout";
 import { destinations } from "@/config/storefront-navigation";
-import { catalog } from "@/features/products/catalog";
+
 import { scenes } from "@/features/cinematic/scenes";
 import { byId } from "@/features/cinematic/registry";
 import { Inspector } from "./inspector";
@@ -15,32 +14,21 @@ import "./study.css";
 
 const base = "/cinematic-lab/media/";
 const hero = scenes[1];
-const groups = catalog.collections.map((collection) => {
-  const scene = scenes.find(
-    (s) => s.collectionId === collection.id && s.order >= 4,
-  )!;
-  const products = catalog.fragrances.filter(
-    (f) => f.collectionId === collection.id,
-  );
+const entries = groups.map(({ collection, scene, products }) => {
   const image = byId.get(scene.desktop)!;
   return {
-    collection,
-    scene,
-    products,
-    entry: {
-      name: scene.title,
-      href: "#" + collection.slug,
-      phrase: collection.slogan,
-      scents: products.map((p) => p.name).join(" · "),
-      image: base + image.sizes[1].file,
-      alt: image.alt,
-    },
+    name: scene.title,
+    href: "#" + collection.slug,
+    phrase: collection.slogan,
+    scents: products.map((p) => p.name).join(" · "),
+    image: base + image.sizes[1].file,
+    alt: image.alt,
   };
 });
 export function Study({ review }: { review: boolean }) {
   return (
     <StorefrontShell
-      nav={{ ...destinations, entries: groups.map((g) => g.entry) }}
+      nav={{ ...destinations, entries }}
       overlay={
         review && (
           <Inspector wide={hero.framing.safe} tall={hero.portrait.safe} />
@@ -53,28 +41,7 @@ export function Study({ review }: { review: boolean }) {
         discovery="#anatomy"
       />
       <AnatomySection base={base} />
-      <div id="collections" tabIndex={-1}>
-        {groups.map(({ collection, scene, products }, i) => (
-          <CinematicFrame
-            key={collection.id}
-            id={collection.slug}
-            surface={i === 1 || i === 2 ? "light" : "dark"}
-            header={i === 1 ? "transparent" : "solid"}
-            scene={scene}
-            base={base}
-            layout={i === 2 ? "reverse" : "split"}
-          >
-            <p className="sf-label">Collection &nbsp; 0{i + 1} / 04</p>
-            <h2>{scene.title}</h2>
-            <p>{collection.description}</p>
-            <ul>
-              {products.map((product) => (
-                <li key={product.name}>{product.name}</li>
-              ))}
-            </ul>
-          </CinematicFrame>
-        ))}
-      </div>
+      <Collections base={base} />
       <StorefrontSection id="discover" surface="light">
         <Container>
           <p className="sf-label">Discover</p>

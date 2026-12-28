@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.4 — Four worlds. One signature.
+
+Replaced the representative sections with four collection chapters. Added native fragrance selectors, portrait and landscape campaign switching, an active chapter index, fallback text, review guides and three-engine tests. The public page remains Coming Soon.
+
 ## Phase 3.3 — Beneath the cap
 
 Added the NOCTIS photographic anatomy, synchronized markers and names, on-demand inspection, static reading order and review guides. Discover NOCTIS now leads to the assembly. Entry 07 carries the existing catalog note.

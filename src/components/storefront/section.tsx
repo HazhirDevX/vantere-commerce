@@ -7,6 +7,7 @@ import type { Scene } from "@/features/cinematic/types";
 
 type Surface = {
   id: string;
+  label?: string;
   surface: "light" | "dark";
   header?: "transparent" | "solid";
   children: ReactNode;
@@ -15,6 +16,7 @@ type Surface = {
 export function StorefrontSection({
   id,
   surface,
+  label,
   header = "solid",
   children,
   className,
@@ -22,6 +24,7 @@ export function StorefrontSection({
   return (
     <Section
       id={id}
+      aria-label={label}
       tabIndex={-1}
       data-theme={surface}
       data-surface={surface}

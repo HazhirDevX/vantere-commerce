@@ -62,3 +62,7 @@ The [shell and frame architecture](docs/storefront/STOREFRONT_ARCHITECTURE.md) k
 ## NOCTIS anatomy
 
 Study inserts the server-rendered [anatomy section](docs/storefront/PRODUCT_ANATOMY.md) between the hero and collections. Only the explorer manages selection and image state. Its eight IDs can later address a viewer. The existing gated image route serves the plates.
+
+## Collection chapters
+
+The [collection sequence](docs/storefront/COLLECTION_EXPERIENCE.md) joins scenes and catalog records on the server. Each chapter has a native selection group. A small client component replaces its image and the existing header hook maintains the active chapter.

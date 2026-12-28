@@ -7,38 +7,10 @@
   text-wrap: balance;
 }
 
-#collections .sf-frame {
-  padding-block: var(--space);
-}
-#collections .sf-copy {
-  padding-block: 2rem;
-}
-#collections p:not(.sf-label),
 #discover article p {
   max-width: 35em;
   font-size: clamp(1rem, 1.18vw, 1.32rem);
   line-height: 1.85;
-}
-#collections ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.6rem;
-  border-top: 1px solid var(--hair);
-  margin-top: 2rem;
-  padding-top: 1.4rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-}
-#les-elements {
-  --bg: #e2e5dc;
-}
-#les-elements .sf-frame {
-  padding-inline-start: var(--pad);
-  grid-template-columns: 52% 48%;
-}
-#les-passions {
-  --bg: var(--wine);
-  --accent: var(--champagne);
 }
 #discover {
   padding: var(--space) var(--pad);
@@ -53,13 +25,6 @@
   margin-bottom: 1rem;
 }
 @media (max-width: 59.99rem) {
-  #les-elements .sf-frame {
-    grid-template-columns: 1fr;
-    padding-inline-start: 0;
-  }
-  #collections .sf-frame {
-    padding-block: 0 2rem;
-  }
   .store main h2 {
     font-size: clamp(2.35rem, 8vw, 4.5rem);
     margin-block: 1.3rem;
