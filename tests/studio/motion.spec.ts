@@ -169,6 +169,7 @@ test("a live reduced-motion change settles an in-flight section", async ({
   await page.goto(lab);
   const section = page.locator("#finale");
   await section.evaluate((element) => {
+    element.style.setProperty("--motion-cut-duration", "20s");
     element.dataset.motionState = "replaying";
     element.dataset.motionReplay = "T15";
   });
