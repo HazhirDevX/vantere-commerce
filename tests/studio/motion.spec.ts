@@ -170,7 +170,7 @@ test("a live reduced-motion change settles an in-flight section", async ({
   const section = page.locator("#finale");
   await page.addStyleTag({
     content:
-      '#finale[data-motion-state] > * { animation-duration: 60s !important; }',
+      "#finale[data-motion-state] > * { animation-duration: 60s !important; }",
   });
   await section.evaluate((element) => {
     delete element.dataset.motionState;
