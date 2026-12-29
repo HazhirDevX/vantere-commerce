@@ -93,9 +93,24 @@ test("recover when the AZURE primary image cannot load", async ({ page }) => {
   await group.scrollIntoViewIfNeeded();
   await expect(group.locator(".heroPrint")).toContainText("Image unavailable");
   await group.getByRole("button", { name: "Show Three-quarter" }).click();
-  await group
-    .locator(".heroPrint img")
-    .evaluate((i: HTMLImageElement) => i.decode());
+  const recovered = group.locator(".heroPrint img");
+  await expect
+    .poll(() =>
+      recovered.evaluate(async (image: HTMLImageElement) => {
+        const candidate = image.currentSrc;
+        if (!candidate.includes("azure-02-angle")) return "";
+        try {
+          await image.decode();
+        } catch {
+          // Responsive source selection may supersede an in-progress decode.
+          return "";
+        }
+        return image.currentSrc === candidate && image.naturalWidth
+          ? candidate
+          : "";
+      }),
+    )
+    .toContain("azure-02-angle");
   await expect(group.locator(".heroPrint img")).toHaveAttribute(
     "alt",
     /^AZURE/,

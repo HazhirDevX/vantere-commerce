@@ -29,3 +29,7 @@ For Phase 4, retain the two HTML states and their captions as permanent fallback
 In review mode, Gift review links to the live case controls. The viewer can inspect the current source and dimensions, display approved bounds, simulate failure and reset. Finale review reports the selected source, viewport and footer link count. The review archive contains the actual captures, reliability logs, local performance reports and public checks. Browser usability tests use emulated viewports. Manual screen-reader and physical-device work requires access to those devices.
 
 The first live regression run also exposed a timing race in the public motion assertion. With a slow image load, the finite entrance could finish before the test counted current animations. The test now observes actual animation start events during navigation and checks that reduced-motion sessions have neither start events nor active animations. The public page code and screenshot capture conditions are unchanged.
+
+The follow-up CI run also caught a WebKit decode interruption in the existing AZURE recovery case. The check now waits for the selected three-quarter candidate to decode and still requires a valid AZURE image. A failed or stale candidate cannot satisfy the assertion.
+
+Validation after the correction: the AZURE recovery case passed three consecutive times in each of Chromium, Firefox and WebKit. The complete studio suite passed 159 of 159 cases across those engines, and `pnpm check` passed all formatting, lint, type, unit, production build and 90 production-browser checks.
