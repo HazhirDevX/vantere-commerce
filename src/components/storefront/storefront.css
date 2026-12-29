@@ -434,3 +434,118 @@ html:has(#store-menu[open]) {
 .sf-deferred:has(picture) .sf-alternative {
   display: none;
 }
+@supports (content-visibility: auto) {
+  .store #content > section:not(#noctis) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 900px;
+  }
+
+  @media (max-width: 45.99rem) {
+    .store #content > section#anatomy {
+      contain-intrinsic-block-size: auto 1100px;
+    }
+
+    .store #content > section#worlds {
+      contain-intrinsic-block-size: auto 350px;
+    }
+
+    .store #content > section#les-ombres,
+    .store #content > section#la-lumiere,
+    .store #content > section#les-elements,
+    .store #content > section#les-passions {
+      contain-intrinsic-block-size: auto 1000px;
+    }
+
+    .store #content > section#fragrances {
+      contain-intrinsic-block-size: auto 3900px;
+    }
+
+    .store #content > section#discover {
+      contain-intrinsic-block-size: auto 1400px;
+    }
+
+    .store #content > section#gift {
+      contain-intrinsic-block-size: auto 755px;
+    }
+
+    .store #content > section#finale {
+      contain-intrinsic-block-size: auto 950px;
+    }
+  }
+
+  @media (min-width: 46rem) and (max-width: 75.99rem) {
+    .store #content > section#anatomy {
+      contain-intrinsic-block-size: auto 920px;
+    }
+
+    .store #content > section#worlds {
+      contain-intrinsic-block-size: auto 385px;
+    }
+
+    .store #content > section#les-ombres,
+    .store #content > section#la-lumiere,
+    .store #content > section#les-elements,
+    .store #content > section#les-passions {
+      contain-intrinsic-block-size: auto 790px;
+    }
+
+    .store #content > section#fragrances {
+      contain-intrinsic-block-size: auto 5350px;
+    }
+
+    .store #content > section#discover {
+      contain-intrinsic-block-size: auto 1625px;
+    }
+
+    .store #content > section#gift {
+      contain-intrinsic-block-size: auto 960px;
+    }
+
+    .store #content > section#finale {
+      contain-intrinsic-block-size: auto 1035px;
+    }
+  }
+
+  @media (min-width: 76rem) {
+    .store #content > section#anatomy {
+      contain-intrinsic-block-size: auto 840px;
+    }
+
+    .store #content > section#worlds {
+      contain-intrinsic-block-size: auto 450px;
+    }
+
+    .store #content > section#les-ombres,
+    .store #content > section#la-lumiere,
+    .store #content > section#les-elements {
+      contain-intrinsic-block-size: auto 780px;
+    }
+
+    .store #content > section#les-passions {
+      contain-intrinsic-block-size: auto 850px;
+    }
+
+    .store #content > section#fragrances {
+      contain-intrinsic-block-size: auto 2945px;
+    }
+
+    .store #content > section#discover {
+      contain-intrinsic-block-size: auto 1245px;
+    }
+
+    .store #content > section#gift {
+      contain-intrinsic-block-size: auto 855px;
+    }
+
+    .store #content > section#finale {
+      contain-intrinsic-block-size: auto 1260px;
+    }
+  }
+
+  @media print {
+    .store #content > section:not(#noctis) {
+      content-visibility: visible;
+      contain-intrinsic-block-size: auto;
+    }
+  }
+}

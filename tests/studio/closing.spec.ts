@@ -36,6 +36,16 @@ test("all rendered IDs are unique and every fragment resolves", async ({
     "Beneath the cap.",
   );
   await validateAnchors(page);
+  await page.goto(lab + "#finale");
+  await expect(page.locator("#finale h2")).toBeVisible();
+  const containment = await page.locator("#fragrances").evaluate((section) => ({
+    supported: CSS.supports("content-visibility", "auto"),
+    value: getComputedStyle(section).contentVisibility,
+    hasServerContent: Boolean(section.querySelector("h2")),
+  }));
+  expect(containment.hasServerContent).toBe(true);
+  if (containment.supported) expect(containment.value).toBe("auto");
+  await validateAnchors(page);
   await page.goto(lab + "?review=1#gift");
   await expect(currentCase(page)).toHaveAttribute("src", /campaign-14/);
   await validateAnchors(page);
