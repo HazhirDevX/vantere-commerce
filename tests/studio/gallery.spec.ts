@@ -84,8 +84,17 @@ test("reports an unavailable preview and recovers on selection", async ({
   await page.locator("#noctis [data-ready]").waitFor();
   await group.scrollIntoViewIfNeeded();
   await expect(group.locator(".heroPrint")).toContainText("Image unavailable");
-  await group.getByRole("button", { name: /Next/ }).click();
-  await group
-    .locator(".heroPrint img")
-    .evaluate((img: HTMLImageElement) => img.decode());
+  await group.getByRole("button", { name: "Next →", exact: true }).click();
+  await expect(group.locator(".transport").first()).toContainText(
+    "Three-quarter",
+  );
+  const recovered = group.locator(".heroPrint img");
+  await expect
+    .poll(() =>
+      recovered.evaluate(
+        (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
+  await recovered.evaluate((img: HTMLImageElement) => img.decode());
 });

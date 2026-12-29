@@ -168,8 +168,14 @@ test("a live reduced-motion change settles an in-flight section", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(lab);
   const section = page.locator("#finale");
+  await page.addStyleTag({
+    content:
+      '#finale[data-motion-state] > * { animation-duration: 60s !important; }',
+  });
   await section.evaluate((element) => {
-    element.style.setProperty("--motion-cut-duration", "20s");
+    delete element.dataset.motionState;
+    delete element.dataset.motionReplay;
+    void element.offsetWidth;
     element.dataset.motionState = "replaying";
     element.dataset.motionReplay = "T15";
   });
