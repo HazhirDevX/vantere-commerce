@@ -166,8 +166,25 @@ test("a live reduced-motion change settles an in-flight section", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto(lab);
+  await page.goto(`${lab}#finale`);
+  await expect(page.locator(".store")).toHaveAttribute(
+    "data-motion-ready",
+    "true",
+  );
   const section = page.locator("#finale");
+  await section.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const node = document.querySelector("#finale");
+    if (!node) return false;
+    const rect = node.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < innerHeight;
+  });
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
   await page.addStyleTag({
     content:
       "#finale[data-motion-state] > * { animation-duration: 60s !important; }",
