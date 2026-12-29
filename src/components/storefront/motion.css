@@ -1,0 +1,165 @@
+.store {
+  --motion-section: 650ms;
+  --motion-photo: 520ms;
+  --motion-ease: cubic-bezier(0.2, 0.75, 0.22, 1);
+}
+
+@media (min-width: 46rem) and (prefers-reduced-motion: no-preference) {
+  .store[data-motion-ready="true"] .sf-header {
+    transition:
+      color var(--standard) var(--motion-ease),
+      background-color var(--standard) var(--motion-ease),
+      border-color var(--standard) var(--motion-ease);
+  }
+
+  .store
+    main
+    section[data-motion-state]
+    > :is(.sf-frame, .worlds, .gift-story, .finale-plate, .finale-text) {
+    animation: motion-editorial
+      var(--motion-cut-duration, var(--motion-section)) var(--motion-ease) both;
+  }
+
+  .store[data-motion-concept="cinematic"]
+    main
+    section[data-motion-state]
+    > :is(.sf-frame, .worlds, .gift-story, .finale-plate, .finale-text) {
+    animation-name: motion-continuity;
+  }
+
+  .store[data-motion-concept="architectural"]
+    main
+    section[data-motion-state]
+    > :is(.sf-frame, .worlds, .gift-story, .finale-plate, .finale-text) {
+    animation-name: motion-architecture;
+  }
+
+  .store
+    main
+    section[data-motion-replay]
+    > :is(.sf-frame, .worlds, .gift-story, .finale-plate, .finale-text) {
+    animation-duration: var(--motion-cut-duration, var(--motion-section));
+    animation-fill-mode: both;
+  }
+
+  .store[data-motion-concept="cinematic"]
+    .chapter-art[data-motion-transition]
+    .plate[data-state="current"] {
+    animation: motion-photo-in
+      var(--motion-selection-duration, var(--motion-photo)) var(--motion-ease)
+      both;
+  }
+
+  .store[data-motion-concept="cinematic"]
+    .chapter-art[data-motion-transition]
+    .plate[data-state="out"] {
+    z-index: 0;
+    animation: motion-photo-out
+      var(--motion-selection-duration, var(--motion-photo)) var(--motion-ease)
+      both;
+  }
+
+  .store[data-motion-concept="architectural"]
+    .chapter-art[data-motion-transition]
+    .plate[data-state="current"] {
+    animation: motion-architecture
+      var(--motion-selection-duration, var(--motion-photo)) var(--motion-ease)
+      both;
+  }
+
+  .store[data-motion-concept="architectural"]
+    .chapter-art[data-motion-transition]
+    .plate[data-state="out"] {
+    z-index: 0;
+  }
+
+  .store[data-motion-concept="cinematic"] .ingredient-square picture,
+  .store[data-motion-concept="cinematic"] .case-stage picture {
+    transition: opacity var(--motion-photo) var(--motion-ease);
+  }
+
+  .store[data-motion-preview-static] main section[data-motion-state] > *,
+  .store[data-motion-preview-static] .chapter-art .plate,
+  .store[data-motion-preview-static] .ingredient-square picture,
+  .store[data-motion-preview-static] .case-stage picture {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 45.99rem), (prefers-reduced-motion: reduce) {
+  .store main section[data-motion-state] > *,
+  .store .chapter-art .plate,
+  .store .ingredient-square picture,
+  .store .case-stage picture {
+    animation: none !important;
+    transition: none !important;
+  }
+  .store #collections .chapter {
+    transition: none !important;
+  }
+}
+
+@keyframes motion-editorial {
+  from {
+    opacity: 0.84;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-continuity {
+  from {
+    opacity: 0.78;
+    transform: translateY(0.55rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-architecture {
+  from {
+    opacity: 0.9;
+    transform: translateX(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes motion-photo {
+  from {
+    opacity: 0.58;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-photo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-photo-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .store main section[data-motion-state] > * {
+    animation: none;
+  }
+}

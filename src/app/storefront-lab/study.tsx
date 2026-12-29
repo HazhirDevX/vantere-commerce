@@ -11,9 +11,11 @@ import { destinations } from "@/config/storefront-navigation";
 import { scenes } from "@/features/cinematic/scenes";
 import { byId } from "@/features/cinematic/registry";
 import { Inspector } from "./inspector";
+import { getMotionReviewStudies } from "@/features/cinematic/motion-review";
 import "./study.css";
 
 const base = "/cinematic-lab/media/";
+const motionStudies = getMotionReviewStudies(base);
 const hero = scenes[1];
 const entries = groups.map(({ collection, scene, products }) => {
   const image = byId.get(scene.desktop)!;
@@ -32,7 +34,11 @@ export function Study({ review }: { review: boolean }) {
       nav={{ ...destinations, entries }}
       overlay={
         review && (
-          <Inspector wide={hero.framing.safe} tall={hero.portrait.safe} />
+          <Inspector
+            wide={hero.framing.safe}
+            tall={hero.portrait.safe}
+            studies={motionStudies}
+          />
         )
       }
     >

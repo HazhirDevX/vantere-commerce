@@ -1,11 +1,15 @@
 "use client";
 import { useState } from "react";
+import { MotionReview } from "./motion-review";
+import type { MotionReviewStudy } from "@/features/cinematic/motion-review";
 export function Inspector({
   wide,
   tall,
+  studies,
 }: {
   wide: readonly number[];
   tall: readonly number[];
+  studies: readonly MotionReviewStudy[];
 }) {
   const target = () => document.querySelector<HTMLElement>(".cut")!;
   function motion(action: string) {
@@ -169,6 +173,7 @@ export function Inspector({
       <a href="#finale-review">Finale review</a>
       <a href="#ingredient-review">Ingredient review</a>
       <a href="#signature-review">Signature review</a>
+      <MotionReview studies={studies} />
       <output>{info}</output>
       <p>Tab for focus · Resize for Menu</p>
       <a tabIndex={0} href="?review=0">

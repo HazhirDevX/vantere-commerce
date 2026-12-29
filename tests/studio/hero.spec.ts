@@ -124,8 +124,8 @@ test.describe("enhanced opening", () => {
     expect(
       await page.evaluate(() => Reflect.get(window, "changes")),
     ).not.toContain("playing");
-    await page.locator("#inspector summary").click();
-    await page.getByRole("button", { name: "Replay" }).click();
+    await page.locator("#inspector > summary").click();
+    await page.getByRole("button", { name: "Replay", exact: true }).click();
     await expect(hero).toHaveAttribute("data-opening", "playing");
     await primary.press("Enter");
     await expect(page).toHaveURL(/#collections$/);

@@ -1,5 +1,11 @@
 "use client";
-import { useRef, useState, type ReactNode, type CSSProperties } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type CSSProperties,
+} from "react";
 import { DeferredCampaign } from "@/components/storefront/deferred";
 import type { responsiveSource } from "@/features/cinematic/delivery";
 import type { Frame } from "@/features/cinematic/types";
@@ -113,12 +119,15 @@ function LayerPhotos({
   const [outgoing, setOutgoing] = useState<number | null>(null);
   const [failure, fail] = useState<number | null>(null);
   const [sources, inspect] = useState<Record<number, string>>({});
+  const previousLayer = useRef(layer);
+  useLayoutEffect(() => {
+    if (previousLayer.current !== layer) {
+      previousLayer.current = layer;
+      setOutgoing(null);
+    }
+  }, [layer]);
   const unavailable = failure === layer;
   const target = unavailable ? (shown ?? (layer === 0 ? null : 0)) : layer;
-  if (target !== null && target === outgoing) {
-    setOutgoing(shown);
-    setShown(target);
-  }
   const loading = shown !== layer && !unavailable;
   return (
     <>

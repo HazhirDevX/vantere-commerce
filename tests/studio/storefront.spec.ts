@@ -262,20 +262,21 @@ test("review controls override the hero and restore automatic appearance", async
   await visit(page, 1440, 900, lab + "?review=1");
   const header = page.locator("header"),
     controls = page.locator("#inspector");
-  await controls.locator("summary").click();
+  await controls.locator(":scope > summary").click();
+  const headerMode = controls.locator(":scope > label select").first();
   for (const [state, color] of [
     ["dark solid", "rgb(10, 10, 10)"],
     ["light solid", "rgb(245, 241, 235)"],
     ["light transparent", "rgba(0, 0, 0, 0)"],
     ["dark transparent", "rgba(0, 0, 0, 0)"],
   ]) {
-    await controls.locator("select").selectOption(state);
+    await headerMode.selectOption(state);
     await expect(header).toHaveCSS("background-color", color);
     await expect(header).toHaveCSS("background-image", "none");
   }
-  await controls.locator("select").selectOption("compact");
+  await headerMode.selectOption("compact");
   expect((await header.boundingBox())!.height).toBeLessThan(70);
-  await controls.locator("select").selectOption("auto");
+  await headerMode.selectOption("auto");
   expect((await header.boundingBox())!.height).toBeGreaterThan(90);
   await controls.getByRole("link", { name: "Clean view" }).click();
   await expect(controls).toHaveCount(0);

@@ -19,3 +19,7 @@
 | T15 Gift → Finale               | campaign-15 → noctis-05-unboxing → campaign-16                                | Reframe the gift bottle before showing all twelve | Pull back to the horizon       | Replace the local softbox with four shared bays              | 1300 |
 
 For each row map the first, middle and last frames to 0, 50 and 100% of local scroll travel. Reverse with native scroll. Product steps within rooms use explicit selection. Cancel pending decodes and settle on the requested frame immediately on navigation. Never intercept vertical scroll. Hold only two decoded layers during the handoff and release the outgoing surface. Preserve the existing pose until a real occluder or cut separates different bottles. Phone uses a direct cut on tap with portrait posters. Reduced motion shows the destination immediately and keeps the index visible.
+
+## Homepage implementation map
+
+Phase 3.8 maps the original creative references to the completed homepage in `src/features/cinematic/homepage-motion.ts`. Some references describe spatial camera or local-scroll choreography that is not rendered as live 3D. The current page uses viewport-triggered section entrances, explicit radio selection transitions, and the existing hero opening while retaining native scrolling. T13 uses the existing Anatomy craftsmanship experience. T14 is adapted to the actual Ingredients-to-Gift order. The implementation, current timing caps and mobile direct-cut behavior are recorded in [the Phase 3.8 review](../storefront/PHASE_3_8_REVIEW.md).

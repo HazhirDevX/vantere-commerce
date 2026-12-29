@@ -1,5 +1,6 @@
 import { defineConfig } from "@playwright/test";
-const url = "http://127.0.0.1:3142";
+const externalUrl = process.env.STUDIO_URL;
+const url = externalUrl ?? "http://127.0.0.1:3142";
 export default defineConfig({
   outputDir: "test-results/studio",
   testDir: "./tests/studio",
@@ -11,9 +12,11 @@ export default defineConfig({
     use: { browserName },
   })),
   use: { baseURL: url, reducedMotion: "reduce", screenshot: "only-on-failure" },
-  webServer: {
-    command: "pnpm dev --hostname 127.0.0.1 -p 3142",
-    url: url + "/design-system",
-    timeout: 120000,
-  },
+  webServer: externalUrl
+    ? undefined
+    : {
+        command: "pnpm dev --hostname 127.0.0.1 -p 3142",
+        url: url + "/design-system",
+        timeout: 120000,
+      },
 });

@@ -3,6 +3,8 @@ import { StorefrontFooter } from "./footer";
 import type { StoreNavigation } from "@/config/storefront-navigation";
 import { StorefrontHeader } from "./header";
 import "./storefront.css";
+import "./motion.css";
+import { StorefrontMotion } from "@/components/animations/storefront-motion";
 
 export function StorefrontShell({
   nav,
@@ -22,6 +24,7 @@ export function StorefrontShell({
       <main id="content" tabIndex={-1}>
         {children}
       </main>
+      <StorefrontMotion />
       <StorefrontFooter nav={nav} />
       {overlay}
     </div>

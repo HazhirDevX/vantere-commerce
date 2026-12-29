@@ -1,6 +1,14 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import type { Chapter } from "./data";
+import { homepageMotions } from "@/features/cinematic/homepage-motion";
+import { transitions } from "@/features/cinematic/transitions";
 
 type Props = { model: Chapter; description: string; children: ReactNode };
 function Portrait({ item }: { item: Chapter["choices"][number] }) {
@@ -37,28 +45,37 @@ export function Selection({ model, description, children }: Props) {
   const [shown, show] = useState(0);
   const [previous, retain] = useState<number | null>(null);
   const [failed, fail] = useState(false);
+  const [motionCut, setMotionCut] = useState("");
+  const [motionDuration, setMotionDuration] = useState(520);
   const figure = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const room = figure.current!.closest<HTMLElement>(".room")!;
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          room.dataset.entered = "true";
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.08 },
-    );
-    observer.observe(room);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    if (previous === null) return;
-    const timer = setTimeout(() => retain(null), 550);
-    return () => clearTimeout(timer);
-  }, [previous, shown]);
+  const release = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (release.current !== null) window.clearTimeout(release.current);
+    },
+    [],
+  );
   function choose(index: number) {
+    if (release.current !== null) window.clearTimeout(release.current);
+    release.current = null;
+    const cut = homepageMotions.find(
+      (item) =>
+        item.mode === "selection" &&
+        item.target === id &&
+        item.fromSelection === shown &&
+        item.toSelection === index,
+    );
+    const referenceDuration = cut
+      ? (transitions.find((item) => item.id === cut.id)?.duration ?? 520)
+      : 520;
+    const duration = Math.min(referenceDuration, 650);
+    const rate = Number(
+      document.querySelector<HTMLElement>(".store")?.dataset.motionRate ?? "1",
+    );
+    setMotionCut(cut?.id ?? "selection");
+    setMotionDuration(
+      duration / (Number.isFinite(rate) && rate > 0 ? rate : 1),
+    );
     retain(null);
     select(index);
     fail(false);
@@ -76,6 +93,12 @@ export function Selection({ model, description, children }: Props) {
         ref={figure}
         className="chapter-art"
         aria-label={title + " campaign"}
+        data-motion-transition={motionCut || undefined}
+        style={
+          {
+            "--motion-selection-duration": `${motionDuration}ms`,
+          } as CSSProperties
+        }
         data-selected={choices[selected - 1]?.id ?? "overview"}
         aria-busy={selected !== shown && !failed}
       >
@@ -93,14 +116,31 @@ export function Selection({ model, description, children }: Props) {
             aria-hidden={index !== shown}
             onLoadCapture={() => {
               if (index === selected && index !== shown) {
-                retain(shown);
                 show(index);
+                const direct =
+                  matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                  matchMedia("(max-width: 45.99rem)").matches;
+                if (direct) {
+                  retain(null);
+                  figure.current?.removeAttribute("data-motion-transition");
+                  return;
+                }
+                retain(shown);
+                release.current = window.setTimeout(() => {
+                  release.current = null;
+                  retain(null);
+                  figure.current?.removeAttribute("data-motion-transition");
+                }, motionDuration);
               }
             }}
             onErrorCapture={() => {
               if (index === selected) {
                 fail(true);
                 retain(null);
+                if (release.current !== null)
+                  window.clearTimeout(release.current);
+                release.current = null;
+                figure.current?.removeAttribute("data-motion-transition");
               }
             }}
           >
