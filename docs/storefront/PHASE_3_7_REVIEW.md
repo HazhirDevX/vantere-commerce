@@ -27,3 +27,5 @@ For Phase 4, retain the two HTML states and their captions as permanent fallback
 ## Verification
 
 In review mode, Gift review links to the live case controls. The viewer can inspect the current source and dimensions, display approved bounds, simulate failure and reset. Finale review reports the selected source, viewport and footer link count. The review archive contains the actual captures, reliability logs, local performance reports and public checks. Browser usability tests use emulated viewports. Manual screen-reader and physical-device work requires access to those devices.
+
+The first live regression run also exposed a timing race in the public motion assertion. With a slow image load, the finite entrance could finish before the test counted current animations. The test now observes actual animation start events during navigation and checks that reduced-motion sessions have neither start events nor active animations. The public page code and screenshot capture conditions are unchanged.

@@ -41,6 +41,16 @@ for (const [width, height] of sizes) {
     await page.emulateMedia({
       reducedMotion: reduced ? "reduce" : "no-preference",
     });
+    await page.addInitScript(() => {
+      document.addEventListener(
+        "animationstart",
+        (event) => {
+          if (event.target instanceof Element && event.target.closest(".scene"))
+            document.documentElement.dataset.launchAnimationStarted = "true";
+        },
+        true,
+      );
+    });
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle("VANTÈRE — Leave an Invisible Signature.");
@@ -63,9 +73,22 @@ for (const [width, height] of sizes) {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
-    expect(await page.evaluate(() => document.getAnimations().length > 0)).toBe(
-      !reduced,
-    );
+    // An entrance may finish before a slow image or font completes.
+    if (reduced) {
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(
+        0,
+      );
+      expect(
+        await page
+          .locator("html")
+          .getAttribute("data-launch-animation-started"),
+      ).toBeNull();
+    } else {
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-launch-animation-started",
+        "true",
+      );
+    }
     if (captures[width]) {
       await page.waitForFunction(() =>
         document
