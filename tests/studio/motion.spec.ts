@@ -175,7 +175,7 @@ test("a live reduced-motion change settles an in-flight section", async ({
   await section.evaluate((element) => {
     delete element.dataset.motionState;
     delete element.dataset.motionReplay;
-    void element.offsetWidth;
+    element.getBoundingClientRect();
     element.dataset.motionState = "replaying";
     element.dataset.motionReplay = "T15";
   });
