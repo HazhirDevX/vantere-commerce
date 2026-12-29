@@ -9,3 +9,7 @@ Assign light or dark to each surface. Transparent sections require a clear upper
 ## Phase 3.5
 
 Fragrances now targets #fragrances after Les Passions. Browse fragrances targets #signatures. The flagship has its own #noctis ID. The [detail dialog](PHASE_3_5_REVIEW.md) preserves the active filter and restores its opener.
+
+## Phase 3.7
+
+The flagship owns the #noctis fragment. Use #anatomy or #anatomy-intro for the craftsmanship experience. The closing sequence introduces #gift and #finale before the established #maison target. The footer keeps #explore as the native mobile menu fallback. Back to top focuses #top.

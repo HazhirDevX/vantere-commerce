@@ -31,7 +31,9 @@ test("signature is optional and both calls to action work immediately", async ({
   await page.goBack();
   await page.getByRole("link", { name: "Discover NOCTIS" }).click();
   await expect(page.locator("#anatomy")).toBeFocused();
-  await expect(page.locator("#noctis h2")).toHaveText("Beneath the cap.");
+  await expect(page.locator("#anatomy-intro h2")).toHaveText(
+    "Beneath the cap.",
+  );
   await page.goBack();
   await page.goForward();
   await expect(page).toHaveURL(/#anatomy$/);

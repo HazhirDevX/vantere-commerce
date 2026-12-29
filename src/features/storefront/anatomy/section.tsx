@@ -24,7 +24,7 @@ export function AnatomySection({ base }: { base: string }) {
         scene={scene.id}
         ground={scene.background}
         intro={
-          <div id="noctis" tabIndex={-1}>
+          <div id="anatomy-intro" tabIndex={-1}>
             <p className="sf-label">
               NOCTIS &nbsp; / &nbsp; The art of construction
             </p>

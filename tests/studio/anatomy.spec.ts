@@ -7,7 +7,9 @@ test("official sequence, manual selection and inspection", async ({ page }) => {
   await page.goto(lab);
   const panel = page.locator("#anatomy");
   await expect(page.locator(".cut + #anatomy + #collections")).toHaveCount(1);
-  await expect(panel.locator("#noctis h2")).toHaveText("Beneath the cap.");
+  await expect(panel.locator("#anatomy-intro h2")).toHaveText(
+    "Beneath the cap.",
+  );
   await expect(panel).toContainText(
     "Follow the collar down to the glass that holds the scent.",
   );

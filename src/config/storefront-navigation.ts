@@ -33,3 +33,12 @@ export const destinations = {
   discover: { name: "Discover", href: "#discover" },
   maison: { name: "The Maison", href: "#maison" },
 } satisfies Omit<StoreNavigation, "entries">;
+
+export const lineupSizes =
+  "(max-aspect-ratio:4/5) min(100vw, 40svh), min(100vw, 110rem)";
+export const closingDestinations = {
+  anatomy: { name: "The Anatomy", href: "#anatomy" },
+  gallery: { name: "All fragrances", href: "#signatures" },
+  gift: { name: "Gift Presentation", href: "#gift" },
+  finale: { name: "Collection finale", href: "#finale" },
+} satisfies Record<string, NavItem>;

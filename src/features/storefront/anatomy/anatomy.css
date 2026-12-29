@@ -17,7 +17,7 @@
   font-size: clamp(1rem, 1.08vw, 1.35rem);
   line-height: 1.62;
 }
-#noctis {
+#anatomy-intro {
   grid-area: intro;
   text-align: center;
   padding-inline: var(--pad);
@@ -291,12 +291,12 @@ html:has(#anatomy dialog[open]) {
     min-height: calc(100svh - 4rem);
     padding-block: 2rem;
   }
-  #noctis {
+  #anatomy-intro {
     align-self: end;
     text-align: left;
     padding: 0;
   }
-  #anatomy #noctis h2 {
+  #anatomy #anatomy-intro h2 {
     font-size: clamp(3rem, 4.8vw, 6.5rem);
     margin: 1.3rem 0;
   }
@@ -322,7 +322,9 @@ html:has(#anatomy dialog[open]) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #anatomy:not(:target) [data-visible="true"] :is(#noctis, .component-key),
+  #anatomy:not(:target)
+    [data-visible="true"]
+    :is(#anatomy-intro, .component-key),
   .assembly [data-photo="ready"] .sf-deferred,
   #material > div,
   .inspection button img {
@@ -332,7 +334,7 @@ html:has(#anatomy dialog[open]) {
 #anatomy:focus-visible {
   outline: none;
 }
-#anatomy:focus-visible #noctis .sf-label {
+#anatomy:focus-visible #anatomy-intro .sf-label {
   text-decoration: underline;
   text-underline-offset: 0.5em;
 }
@@ -350,7 +352,7 @@ html:has(#anatomy dialog[open]) {
   .assembly {
     padding-block: 1.15rem;
   }
-  #anatomy #noctis h2 {
+  #anatomy #anatomy-intro h2 {
     font-size: 3.6rem;
     margin-block: 1rem;
   }
@@ -379,7 +381,7 @@ html:has(#anatomy dialog[open]) {
   #anatomy figure {
     max-width: 32rem;
   }
-  #anatomy #noctis {
+  #anatomy #anatomy-intro {
     text-align: center;
   }
 }

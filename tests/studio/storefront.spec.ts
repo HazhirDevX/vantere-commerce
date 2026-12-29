@@ -23,12 +23,14 @@ test("semantic shell, keyboard entry and collection disclosure", async ({
     await expect(page.getByRole(role)).toHaveCount(1);
   await expect(page.locator("h1")).toHaveText("Leave an Invisible Signature.");
   await expect(
-    page.locator("h2:visible:not(dialog h2, #fragrances h2)"),
+    page.locator(
+      "h2:visible:not(dialog h2, #fragrances h2, #gift h2, #finale h2)",
+    ),
   ).toHaveCount(8);
   await expect(page.locator("#fragrances h2")).toHaveText(
     "Twelve ways to wear it.",
   );
-  await expect(page.locator("h2:visible:not(dialog h2)")).toHaveCount(9);
+  await expect(page.locator("h2:visible:not(dialog h2)")).toHaveCount(11);
   await expect(page.getByRole("link", { name: "VANTÈRE home" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByText("Skip to content")).toBeFocused();

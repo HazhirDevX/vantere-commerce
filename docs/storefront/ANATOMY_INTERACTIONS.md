@@ -1,6 +1,6 @@
 # Exploring the assembly
 
-Discover NOCTIS reaches #anatomy. The old #noctis fragment points at the same introduction. Select 07 for the original catalog note. Explore the Collection continues to #collections.
+Discover NOCTIS reaches #anatomy. The #anatomy-intro fragment points at the anatomy introduction. The flagship hero owns #noctis. Select 07 for the original catalog note. Explore the Collection continues to #collections.
 
 - Above the desktop breakpoint, the introduction and material study face the index across the photograph. Portrait tablets place the index beside the image and the study below. Phones lead with the full photograph, then the current material, inspection and two columns of names.
 - Both sets of buttons use aria-pressed and refer to one polite live region. Press Enter or Space, click or tap. Selection stays in place. The cap starts selected. Nothing cycles. Inspect the details opens a native modal. Close or Escape returns to its trigger.

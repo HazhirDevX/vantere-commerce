@@ -10,6 +10,7 @@ import {
   formatPrice,
 } from "@/features/products/catalog";
 import { allPhotography } from "@/features/products/data/all-photography";
+import { lineupSizes } from "@/config/storefront-navigation";
 import { Gallery } from "./gallery";
 import "./discovery.css";
 
@@ -61,7 +62,7 @@ export function Discovery({ base, review }: { base: string; review: boolean }) {
           margin="0px"
           base={base}
           scene={scene}
-          sizes="(max-aspect-ratio:4/5) min(100vw, 40svh), min(100vw, 110rem)"
+          sizes={lineupSizes}
         />
         <div>
           <p className="sf-label">{scene.title}</p>

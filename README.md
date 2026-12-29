@@ -70,6 +70,8 @@ Run `pnpm dev` and open [the storefront study](http://127.0.0.1:3000/storefront-
 
 ## Cinematic opening
 
+Open [the Phase 3.7 closing review](docs/storefront/PHASE_3_7_REVIEW.md) for the gift case, finale and Maison footer.
+
 Open [The Ingredients](docs/storefront/PHASE_3_6_REVIEW.md) to explore the three layers of NOCTIS.
 
 Open [The Twelve Signatures](docs/storefront/PHASE_3_5_REVIEW.md) to compare all twelve fragrances, test size pricing and inspect supporting photographs.

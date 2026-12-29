@@ -1,3 +1,4 @@
+import { Closing } from "@/features/storefront/closing/section";
 import { Discovery } from "@/features/storefront/discovery/section";
 import { AnatomySection } from "@/features/storefront/anatomy/section";
 import { CinematicHero } from "@/components/storefront/cinematic-hero";
@@ -44,6 +45,7 @@ export function Study({ review }: { review: boolean }) {
       <Collections base={base} />
       <Discovery base={base} review={review} />
       <Ingredients base={base} review={review} />
+      <Closing base={base} review={review} />
     </StorefrontShell>
   );
 }

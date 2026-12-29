@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.7 — The Gift, Collection Finale and Maison
+
+Added the presentation case viewer, responsive collection finale and editorial footer. Preserved the flagship fragment and assigned the anatomy introduction its own destination.
+
 ## Phase 3.6 — The Ingredients
 
 Added the NOCTIS note pyramid, nine native disclosures, and responsive ingredient photography in the private storefront. Discover now leads to S09.
