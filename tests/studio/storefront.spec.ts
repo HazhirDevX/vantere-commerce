@@ -106,6 +106,29 @@ test("mobile modal locks, restores, resizes and follows anchors", async ({
   await expect(page.locator("#collection-panel")).toBeHidden();
   await expect(menu).toBeVisible();
 });
+test("forced colors keeps the masked wordmark distinct from its surface", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await visit(page, 390, 844, lab + "#les-ombres");
+  test.skip(
+    !(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)),
+    "This browser build does not expose forced-colors emulation.",
+  );
+  const mark = page.locator(".sf-mark .brand-mask:visible");
+  if (await page.evaluate(() => CSS.supports("forced-color-adjust", "none"))) {
+    await expect(mark).toHaveCSS("forced-color-adjust", "none");
+  }
+  const fill = await mark.evaluate(
+    (node) => getComputedStyle(node).backgroundColor,
+  );
+  const surface = await page
+    .locator(".sf-header")
+    .evaluate((node) => getComputedStyle(node).backgroundColor);
+  expect(fill).not.toBe(surface);
+  await page.locator(".sf-mobile button").focus();
+  await expect(page.locator(".sf-mobile button")).toBeFocused();
+});
 test("responsive widths, safe targets and adaptive surfaces", async ({
   page,
 }) => {

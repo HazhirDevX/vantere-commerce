@@ -22,6 +22,7 @@ function Mark({
   };
   return (
     <span
+      className="brand-mask"
       role={decorative ? undefined : "img"}
       aria-hidden={decorative}
       aria-label={decorative ? undefined : label}
@@ -30,7 +31,7 @@ function Mark({
         inlineSize: size ?? "100%",
         maxInlineSize: "100%",
         aspectRatio: ratio[name],
-        backgroundColor: "var(--" + tone + ")",
+        backgroundColor: "var(--brand-mark-fill, var(--" + tone + "))",
         mask:
           "url(/brand/logos/vantere-" +
           name +

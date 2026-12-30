@@ -93,6 +93,16 @@ html:has(#store-menu[open]) {
 .sf-header[data-finish="transparent"][data-compact="false"][data-panel="false"] {
   background: linear-gradient(to left, #000a, transparent 37%);
 }
+@media (forced-colors: active) {
+  .store .brand-mask {
+    --brand-mark-fill: CanvasText;
+    forced-color-adjust: none;
+  }
+  .sf-header,
+  .sf-header[data-finish="transparent"][data-compact="false"][data-panel="false"] {
+    background: Canvas;
+  }
+}
 .sf-header[data-compact="true"]:not(:has(dialog[open])) {
   --bar: 3.75rem;
 }
