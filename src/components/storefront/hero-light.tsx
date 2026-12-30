@@ -67,11 +67,11 @@ export function HeroLight({
       }
       reset();
     }
-    function play() {
+    function play(restart = true) {
       settle();
       if (!active()) return;
-      // Restart only the optional decorative entrance. No element waits for a timer to become usable.
-      void root.offsetWidth;
+      // Button replays can restart an active animation. First entry has no previous animation.
+      if (restart) void root.offsetWidth;
       root.dataset.opening = "playing";
       timer = window.setTimeout(settle, illumination + 420);
     }
@@ -92,7 +92,7 @@ export function HeroLight({
       try {
         if (!sessionStorage.getItem(seen)) {
           sessionStorage.setItem(seen, "1");
-          play();
+          play(false);
         }
       } catch {
         /* Restricted storage gets the complete still. */
@@ -105,7 +105,8 @@ export function HeroLight({
     observer.observe(root);
     root.addEventListener("pointermove", move, { passive: true });
     root.addEventListener("pointerleave", reset);
-    root.addEventListener("replay", play);
+    const replay = () => play();
+    root.addEventListener("replay", replay);
     root.addEventListener("settle", settle);
     root.addEventListener("motionchange", sync);
     document.addEventListener("visibilitychange", sync);
@@ -120,7 +121,7 @@ export function HeroLight({
       cancelAnimationFrame(frame);
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", reset);
-      root.removeEventListener("replay", play);
+      root.removeEventListener("replay", replay);
       root.removeEventListener("settle", settle);
       root.removeEventListener("motionchange", sync);
       photo.removeEventListener("error", checkImage);
