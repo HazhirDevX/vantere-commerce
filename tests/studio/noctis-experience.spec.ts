@@ -91,6 +91,18 @@ test("one real Chromium canvas follows the scroll journey and reassembles exactl
     await page
       .locator("canvas")
       .evaluate((canvas) => (canvas.dataset.instance = "original"));
+    for (const [width, height] of [
+      [390, 844],
+      [844, 390],
+      [820, 1180],
+      [1060, 820],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await expect(page.locator("canvas")).toHaveAttribute(
+        "data-instance",
+        "original",
+      );
+    }
     await page
       .locator("#noctis-anatomy-viewport")
       .evaluate((element) => element.scrollIntoView({ block: "center" }));
