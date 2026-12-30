@@ -13,7 +13,7 @@ The matched Phase 3.9 and Phase 4.1 builds both scored a median of 92 Performanc
 | Matched Phase 4.1            |          92 | 2286.6 |  202.2 |   0 |           100 |            100 |
 | Phase 4.1 recovery           |          96 | 2145.2 |   63.9 |   0 |           100 |            100 |
 
-The Phase 4.1 recovery passed its five-run median gate. Individual recovery scores were 96, 95, 91, 96 and 98. Browser timing remains variable. The delivery archive includes earlier failed measurements and the final Phase 4.2 photographic storefront results as a separate test.
+The Phase 4.1 recovery passed its five-run median gate. Individual recovery scores were 96, 95, 91, 96 and 98. Browser timing remains variable. The delivery archive includes the earlier failed measurements. The final Phase 4.2 photographic storefront separately passed with Performance 96, LCP 2,183 ms, TBT 100 ms, CLS 0, Accessibility 100 and Best Practices 100. The dedicated owner route keeps 3D styles outside the photographic entry, and the responsive preload selects the same single poster as the picture element. The final five scores were 93, 93, 96, 96 and 96.
 
 ## Original model and mechanical sequence
 

@@ -43,6 +43,7 @@ type Campaign = {
   decorative?: boolean;
   sizes?: string;
 };
+const portrait = "(max-aspect-ratio: 4/5)";
 export function CampaignImage({
   scene,
   base,
@@ -67,7 +68,7 @@ export function CampaignImage({
   const picture = (
     <picture style={style}>
       <source
-        media="(max-aspect-ratio: 4/5)"
+        media={portrait}
         srcSet={tall.srcSet}
         sizes={sizes}
         width={tall.width}
@@ -81,7 +82,25 @@ export function CampaignImage({
     </picture>
   );
   return priority ? (
-    picture
+    <>
+      <link
+        rel="preload"
+        as="image"
+        media={portrait}
+        imageSrcSet={tall.srcSet}
+        imageSizes={sizes}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media={`not all and ${portrait}`}
+        imageSrcSet={wide.srcSet}
+        imageSizes={sizes}
+        fetchPriority="high"
+      />
+      {picture}
+    </>
   ) : (
     <DeferredCampaign
       margin={margin}
