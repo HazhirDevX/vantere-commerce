@@ -1,4 +1,5 @@
 import { chromium, expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 test("the 3D storefront is opt-in and preserves native anatomy links", async ({
   page,
@@ -74,11 +75,12 @@ test("one real Chromium canvas follows the scroll journey and reassembles exactl
     args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
   });
   try {
-    const page = await browser.newPage({
+    const context = await browser.newContext({
       baseURL,
       viewport: { width: 1060, height: 820 },
       reducedMotion: "reduce",
     });
+    const page = await context.newPage();
     await page.goto("/storefront-lab?experience=1&review=1");
     await page
       .getByRole("button", { name: "Explore in 3D", exact: true })
@@ -102,6 +104,14 @@ test("one real Chromium canvas follows the scroll journey and reassembles exactl
     const review = page.locator(".atelier-animation-review");
     await review.locator("summary").first().click();
     await expect(page.getByLabel("Assembly progress")).toHaveValue("1");
+    const marker = page.locator(".atelier-hotspots button:visible").first();
+    await marker.scrollIntoViewIfNeeded();
+    await expect(marker).toBeVisible();
+    const scan = await new AxeBuilder({ page })
+      .include(".atelier-hotspots")
+      .withRules(["label-content-name-mismatch"])
+      .analyze();
+    expect(scan.violations).toEqual([]);
     await page.getByRole("button", { name: "Collapse", exact: true }).click();
     await expect(page.getByLabel("Assembly progress")).toHaveValue("0");
     await review.getByText("Original and current component transforms").click();
