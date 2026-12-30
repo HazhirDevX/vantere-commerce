@@ -1,0 +1,21 @@
+{
+  "bytes": 151036,
+  "triangles": 5303,
+  "meshes": 18,
+  "textureBytes": 17997,
+  "issues": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 1,
+    "numHints": 0,
+    "messages": [
+      {
+        "code": "IMAGE_NPOT_DIMENSIONS",
+        "message": "Image has non-power-of-two dimensions: 840x600.",
+        "severity": 2,
+        "pointer": "/images/0"
+      }
+    ],
+    "truncated": false
+  }
+}

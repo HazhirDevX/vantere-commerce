@@ -1,0 +1,362 @@
+.noctis-lab {
+  --atelier-ink: #100e0d;
+  --atelier-panel: #1a1614;
+  --atelier-text: #f3eae0;
+  --atelier-muted: #c5b7ab;
+  --atelier-gold: #e4c18b;
+  --atelier-line: #5b4a3d;
+  --text: var(--atelier-text);
+  min-height: 100svh;
+  background: var(--atelier-ink);
+  color: var(--atelier-text);
+  font-family: var(--body, sans-serif);
+  color-scheme: dark;
+  overflow-wrap: anywhere;
+}
+.noctis-lab :focus-visible {
+  outline: 2px solid var(--atelier-gold);
+  outline-offset: 4px;
+}
+.atelier-header,
+.atelier-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding: 1.4rem clamp(1rem, 5vw, 5rem);
+}
+.atelier-header {
+  border-bottom: 1px solid var(--atelier-line);
+}
+.atelier-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.atelier-brand {
+  width: min(150px, 40vw);
+}
+.atelier-header > a:last-child,
+.atelier-footer {
+  color: var(--atelier-muted);
+  font-size: 0.86rem;
+}
+.noctis-lab a {
+  text-underline-offset: 0.23em;
+}
+.atelier-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.78fr) minmax(18rem, 1fr);
+  align-items: center;
+  gap: clamp(1.7rem, 5vw, 6.3rem);
+  max-width: 112rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 4rem) clamp(1rem, 5vw, 5rem);
+}
+.atelier-preview {
+  min-width: 0;
+}
+.atelier-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: clamp(30rem, 71svh, 57rem);
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    #302723 0%,
+    #1a1512 53%,
+    #161210 100%
+  );
+  border: 1px solid var(--atelier-line);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.atelier-stage:focus-visible {
+  outline-offset: -3px;
+}
+.atelier-stage[data-render="webgl"] {
+  cursor: grab;
+}
+.atelier-stage[data-render="webgl"]:active {
+  cursor: grabbing;
+}
+.atelier-stage:fullscreen {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.atelier-photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.atelier-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+}
+.atelier-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.atelier-canvas[data-ready="true"] {
+  opacity: 1;
+}
+.atelier-canvas canvas {
+  display: block;
+}
+.atelier-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.atelier-frame-index {
+  position: absolute;
+  pointer-events: none;
+  inset: auto auto 0.95rem 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #f3eade;
+  background: #191411df;
+  padding: 0.45rem 0.6rem;
+}
+.atelier-fullscreen {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+}
+.atelier-status {
+  min-height: 1.5em;
+  color: var(--atelier-muted);
+  font-size: 0.82rem;
+  margin: 0.65rem 0 0;
+}
+.atelier-kicker,
+.atelier-concentration {
+  color: var(--atelier-gold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+.atelier-copy h1,
+.atelier-inspector h2 {
+  font-family: var(--display, Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+.atelier-copy h1 {
+  font-size: clamp(3.15rem, 7.1vw, 8rem);
+  margin: 0.85rem 0 1.15rem;
+}
+.atelier-concentration {
+  margin: 0 0 1.35rem;
+}
+.atelier-lede {
+  color: var(--atelier-muted);
+  max-width: 29ch;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+#atelier-instructions {
+  font-size: 0.86rem;
+  color: var(--atelier-muted);
+  line-height: 1.6;
+  max-width: 38ch;
+  margin: 1rem 0;
+}
+.noctis-lab button,
+.noctis-lab select {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--atelier-line);
+  padding: 0.55rem 0.78rem;
+  color: var(--atelier-text);
+  background: var(--atelier-panel);
+  font: inherit;
+  font-size: 0.86rem;
+  border-radius: 0;
+  cursor: pointer;
+}
+.noctis-lab button:disabled,
+.noctis-lab select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.noctis-lab button:not(:disabled):hover,
+.noctis-lab select:not(:disabled):hover {
+  border-color: var(--atelier-gold);
+}
+.noctis-lab .atelier-primary {
+  color: #211810;
+  background: var(--atelier-gold);
+  border-color: var(--atelier-gold);
+  padding-inline: 1.25rem;
+  font-weight: 650;
+}
+.atelier-controls {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 34rem;
+}
+.atelier-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--atelier-muted);
+  font-size: 0.86rem;
+}
+.atelier-select select {
+  min-width: 0;
+  width: 100%;
+}
+.atelier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.atelier-controls > button {
+  justify-self: start;
+}
+.atelier-inspector {
+  max-width: 112rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 5vw, 5rem) 3rem;
+  border-top: 1px solid var(--atelier-line);
+}
+.atelier-inspector h2 {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  margin: 0.85rem 0 1.5rem;
+}
+.atelier-inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.atelier-inspector details {
+  border: 1px solid var(--atelier-line);
+  padding: 0.75rem 1rem;
+  background: var(--atelier-panel);
+}
+.atelier-inspector details details {
+  background: transparent;
+  padding: 0.35rem 0.7rem;
+  margin: 0.55rem 0;
+}
+.atelier-inspector summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  font-weight: 600;
+}
+.atelier-inspector label:not(.atelier-select, .atelier-range) {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+}
+.atelier-inspector p,
+.atelier-inspector figcaption {
+  font-size: 0.86rem;
+  color: var(--atelier-muted);
+  margin: 0.6rem 0;
+}
+.atelier-range {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1.1fr) minmax(
+      2.4rem,
+      auto
+    );
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  min-height: 40px;
+}
+.atelier-range input {
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--atelier-gold);
+}
+.atelier-components {
+  columns: 2;
+  padding-inline-start: 1rem;
+  font-size: 0.84rem;
+}
+.atelier-reference {
+  margin: 0.4rem 0;
+  color: var(--atelier-muted);
+}
+.atelier-reference img {
+  display: block;
+  max-height: 16rem;
+  width: 100%;
+  object-fit: contain;
+  background: #141110;
+}
+.atelier-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  font-size: 0.84rem;
+}
+.atelier-stats div {
+  border-bottom: 1px solid var(--atelier-line);
+}
+.atelier-stats dt {
+  color: var(--atelier-muted);
+}
+.atelier-stats dd {
+  margin: 0 0 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+.atelier-footer {
+  border-top: 1px solid var(--atelier-line);
+}
+@media (max-width: 850px) {
+  .atelier-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .atelier-stage {
+    height: clamp(21rem, 60svh, 39rem);
+  }
+  .atelier-copy {
+    max-width: 36rem;
+  }
+}
+@media (max-width: 580px) {
+  .atelier-header {
+    padding-block: 0.65rem;
+  }
+  .atelier-inspector-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atelier-copy h1 {
+    margin-top: 0.65rem;
+  }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  .atelier-stage {
+    height: clamp(16.25rem, 76svh, 27rem);
+  }
+}
+@media (forced-colors: active) {
+  .noctis-lab .brand-mask {
+    --brand-mark-fill: CanvasText;
+    forced-color-adjust: none;
+  }
+}
