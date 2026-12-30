@@ -15,6 +15,11 @@ export const views = {
   Shoulder: { yaw: 32, pitch: 16, y: 73, span: 62 },
   Heel: { yaw: 16, pitch: -4, y: 13, span: 59 },
   Liquid: { yaw: 22, pitch: 8, y: 59, span: 77 },
+  Crown: { yaw: 16, pitch: 68, y: 108, span: 52 },
+  Liner: { yaw: 19, pitch: -27, y: 96, span: 53 },
+  Atomizer: { yaw: 20, pitch: 16, y: 98, span: 42 },
+  Neck: { yaw: 27, pitch: 18, y: 84, span: 53 },
+  "Heel signature": { yaw: 0, pitch: -82, y: 7, span: 62 },
 } as const;
 export type View = keyof typeof views;
 
@@ -99,6 +104,8 @@ export type Camera = {
   yaw: number;
   pitch: number;
   y: number;
+  x?: number;
+  z?: number;
   span: number;
   zoom: number;
   orthographic: boolean;

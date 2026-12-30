@@ -85,3 +85,7 @@ Run `pnpm check` and `pnpm test:studio`. The collection unit test pins the twelv
 ## Phase 3.5
 
 Run `pnpm test:studio discovery` for the price matrix, filters, keyboard, touch, native fallback, media recovery and accessibility. Follow the [review steps](docs/storefront/PHASE_3_5_REVIEW.md) at 200% and 400% zoom.
+
+## Phase 4.2 verification
+
+Run `pnpm test:3d` and `pnpm test:studio:3d` for model, mechanical and browser isolation checks. The [Phase 4.2 review](docs/3d/PHASE_4_2_REVIEW.md) documents the separate Phase 4.1 performance decision, GPU testing and physical-device coverage. Retain all Lighthouse runs and distinguish the photographic storefront from interactive 3D measurements.

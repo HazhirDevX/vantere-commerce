@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 4.2 — The Experience
+
+Shared photographic campaign observers and removed the initial hero layout flush. Added runtime NOCTIS assembly controls, component hotspots, camera studies, and an opt-in private hero-to-anatomy sequence with GSAP ScrollTrigger. Preserved the original model and public production surface.
+
 ## Phase 4.1 — The Architecture
 
 Added the private NOCTIS atelier, an editable 100 ml model, optical glass and liquid studies, three lighting presets and an on-demand WebGL viewer with photographic fallback. Added geometry, export, browser and production-isolation tests.

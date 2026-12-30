@@ -72,7 +72,7 @@
   );
   border: 1px solid var(--atelier-line);
   overflow: hidden;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .atelier-stage:focus-visible {
   outline-offset: -3px;
@@ -82,6 +82,157 @@
 }
 .atelier-stage[data-render="webgl"]:active {
   cursor: grabbing;
+}
+.atelier-frame-actions {
+  position: absolute;
+  z-index: 2;
+  inset: 0.75rem 0.75rem auto auto;
+  display: flex;
+  gap: 0.4rem;
+}
+.atelier-frame-actions .atelier-fullscreen {
+  position: static;
+}
+.atelier-frame-actions button,
+.atelier-assembly button,
+.atelier-animation-review button,
+.atelier-animation-review select {
+  min-height: 44px;
+  border: 1px solid var(--atelier-line, #5b4a3d);
+  background: #1a1614;
+  color: #f3eae0;
+  padding: 0.5rem 0.75rem;
+}
+.atelier-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.atelier-hotspots button {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0 auto auto 0;
+  border: 1px solid #e4c18b;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1a1614ee;
+  color: #f3eae0;
+  font:
+    600 0.79rem/1 var(--body),
+    sans-serif;
+}
+.atelier-hotspots button[aria-pressed="true"],
+.atelier-parts button[aria-pressed="true"] {
+  background: #e4c18b;
+  color: #100e0d;
+}
+.atelier-hotspots button[hidden],
+.atelier-assembly[hidden] {
+  display: none;
+}
+.atelier-hotspots button::after {
+  position: absolute;
+  content: "";
+  display: block;
+  top: 50%;
+  width: var(--marker-line, 0px);
+  border-block-start: 1px solid #e4c18b;
+  pointer-events: none;
+}
+.atelier-hotspots button[data-edge="left"]::after {
+  left: 100%;
+}
+.atelier-hotspots button[data-edge="right"]::after {
+  right: 100%;
+}
+.atelier-assembly,
+.atelier-animation-review {
+  max-width: 96rem;
+  margin: 1.5rem clamp(1rem, 5vw, 5rem) 2.5rem;
+  padding-block: 1.4rem;
+  border-block-start: 1px solid var(--atelier-line, #5b4a3d);
+  color: var(--atelier-text, #f3eae0);
+}
+.atelier-assembly h2 {
+  font:
+    400 clamp(1.8rem, 4vw, 3.7rem)/1.06 var(--display),
+    serif;
+  margin: 0 0 0.35em;
+}
+.atelier-assembly h3 {
+  font:
+    400 1.6rem/1.1 var(--display),
+    serif;
+}
+.atelier-assembly p {
+  max-width: 61ch;
+  margin: 0.3rem 0 0.65rem;
+}
+.atelier-mechanism {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+.atelier-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+}
+.atelier-parts button {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: start;
+  width: 100%;
+}
+.atelier-parts button span {
+  color: currentColor;
+  opacity: 0.76;
+  font-size: 0.72rem;
+}
+.atelier-assembly button:disabled {
+  opacity: 0.55;
+}
+.atelier-part-copy {
+  margin-top: 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid #e4c18b;
+}
+.atelier-animation-review summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.6rem;
+}
+.atelier-animation-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.atelier-animation-controls label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: min(100%, 10rem);
+}
+.atelier-animation-controls input {
+  accent-color: #e4c18b;
+  min-height: 44px;
+}
+.atelier-animation-review dd {
+  margin: 0 0 0.4rem;
+}
+.atelier-animation-review dd code {
+  overflow-wrap: anywhere;
+}
+.atelier-animation-review dt {
+  color: #e4c18b;
+  margin-top: 0.65rem;
 }
 .atelier-stage:fullscreen {
   width: 100%;

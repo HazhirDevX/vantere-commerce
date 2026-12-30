@@ -3,11 +3,13 @@
 import {
   useCallback,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { createPortal } from "react-dom";
 import {
   cameraFor,
   chooseProfile,
@@ -23,6 +25,17 @@ import {
   type View,
 } from "./config";
 import { Inspector } from "./inspector";
+import { parts } from "@/features/storefront/anatomy/data";
+import {
+  anatomy,
+  assembledOverview,
+  assemblyStages,
+  cameraStudies,
+  inspectionCamera,
+  mixCamera,
+  type Part,
+} from "./assembly";
+import type { TransformReport } from "./model-motion";
 
 type ViewerComponent = typeof import("./viewer").default;
 
@@ -50,7 +63,15 @@ const zoomTo = (zoom: number) =>
   Math.max(minimum, Math.min(maximum, Math.round(zoom * 100) / 100));
 const clampPitch = (value: number) => Math.max(-89.9, Math.min(89.9, value));
 
-export function Lab({ review }: { review: boolean }) {
+type Playable = { kill(): void; pause(): void; resume(): void };
+
+export function Lab({
+  review,
+  embedded,
+}: {
+  review: boolean;
+  embedded?: { host: HTMLDivElement; startAt: "hero" | "anatomy" };
+}) {
   const [Viewer, setViewer] = useState<ViewerComponent | null>(null);
   const [settings, setSettings] = useState(defaultSettings);
   const [active, setActive] = useState(false);
@@ -68,17 +89,86 @@ export function Lab({ review }: { review: boolean }) {
   const [inView, setInView] = useState(true);
   const [reduced, setReduced] = useState(true);
   const [overlay, setOverlay] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [spread, setSpread] = useState(1);
+  const [selected, setSelected] = useState<Part | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [journey, setJourney] = useState(true);
+  const [showAnatomy, setShowAnatomy] = useState(false);
+  const [loss, setLoss] = useState(0);
+  const [spinReset, setSpinReset] = useState(0);
+  const pauseIntent = useRef(false);
+  const [transforms, setTransforms] = useState<TransformReport>([]);
   const frame = useRef<HTMLDivElement>(null);
+  const markers = useRef<HTMLDivElement>(null);
+  const assemblyTween = useRef<Playable | null>(null);
+  const cameraTween = useRef<Playable | null>(null);
+  const assemblyIntent = useRef(0);
+  const cameraIntent = useRef(0);
+  const target = useRef(1);
+  const adaptive = useRef(0);
+  const opener = useRef<HTMLElement | null>(null);
+  const fullscreenControl = useRef<HTMLButtonElement>(null);
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const capabilities = useRef<ReturnType<typeof capability>>(null);
   const loadId = useRef(0);
+  const requested = useRef(false);
+  const motionReduced = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function cancelCamera(manual = true) {
+    ++cameraIntent.current;
+    cameraTween.current?.kill();
+    cameraTween.current = null;
+    if (manual) setJourney(false);
+  }
+
+  function cancelAssembly() {
+    ++assemblyIntent.current;
+    assemblyTween.current?.kill();
+    assemblyTween.current = null;
+    pauseIntent.current = false;
+    setPlaying(false);
+    setPaused(false);
+  }
+
+  useEffect(
+    () => () => {
+      ++loadId.current;
+      ++assemblyIntent.current;
+      ++cameraIntent.current;
+      assemblyTween.current?.kill();
+      cameraTween.current?.kill();
+    },
+    [],
+  );
+
+  const settleMotion = useEffectEvent(() => {
+    if (!motionReduced()) return;
+    const end = playing ? target.current : progress;
+    cancelAssembly();
+    cancelCamera();
+    setProgress(end);
+    setCamera(
+      selected
+        ? inspectionCamera(selected, end, spread)
+        : end
+          ? assembledOverview(end, spread)
+          : cameraFor(view),
+    );
+  });
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const visibility = () => setVisible(!document.hidden);
     const motion = () => {
       setReduced(media.matches);
-      if (media.matches) setTurn(false);
+      if (media.matches) {
+        setTurn(false);
+        settleMotion();
+      }
     };
     const initial = requestAnimationFrame(() => {
       motion();
@@ -100,8 +190,29 @@ export function Lab({ review }: { review: boolean }) {
   }, []);
 
   useEffect(() => {
+    const trigger = fullscreenControl.current;
+    const restore = () => {
+      if (!document.fullscreenElement && trigger?.isConnected)
+        trigger.focus({ preventScroll: true });
+    };
+    if (ready) document.addEventListener("fullscreenchange", restore);
+    return () => document.removeEventListener("fullscreenchange", restore);
+  }, [ready]);
+
+  useEffect(() => {
+    if (!visible || !inView) {
+      assemblyTween.current?.pause();
+      cameraTween.current?.pause();
+    } else {
+      if (!paused) assemblyTween.current?.resume();
+      cameraTween.current?.resume();
+    }
+  }, [visible, inView, paused]);
+
+  useEffect(() => {
     if (!active || ready) return;
     const timer = window.setTimeout(() => {
+      requested.current = false;
       loadId.current++;
       setFailure(true);
       setActive(false);
@@ -113,12 +224,20 @@ export function Lab({ review }: { review: boolean }) {
   }, [active, ready]);
 
   const onReady = useCallback((value: RenderStats) => {
+    if (!requested.current) return;
     setReady(true);
     setStats(value);
     setStatus("3D model ready.");
   }, []);
   const onFailure = useCallback((message: string) => {
+    requested.current = false;
     loadId.current++;
+    ++assemblyIntent.current;
+    ++cameraIntent.current;
+    assemblyTween.current?.kill();
+    cameraTween.current?.kill();
+    setPlaying(false);
+    setPaused(false);
     setReady(false);
     setActive(false);
     setTurn(false);
@@ -136,6 +255,11 @@ export function Lab({ review }: { review: boolean }) {
         return;
       }
       capabilities.current = result;
+      requested.current = true;
+      if (document.activeElement instanceof HTMLElement)
+        opener.current = document.activeElement;
+      adaptive.current = 0;
+      setLoss(0);
       setRenderer(result.renderer);
       setSettings((s) => ({ ...s, profile: preferred ?? result.profile }));
       setReady(false);
@@ -165,22 +289,231 @@ export function Lab({ review }: { review: boolean }) {
   }
 
   function photo() {
+    requested.current = false;
     loadId.current++;
     setActive(false);
     setReady(false);
     setTurn(false);
     setFailure(false);
     setStats(null);
+    cancelAssembly();
+    cancelCamera(false);
+    setProgress(0);
+    setSelected(null);
+    setShowAnatomy(false);
+    setCamera(cameraFor("Three-quarter"));
     setStatus("Photograph ready.");
+    requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
   }
+
+  function moveCamera(to: Camera, duration = 0.42) {
+    cancelCamera();
+    setSpinReset((value) => value + 1);
+    if (motionReduced() || !duration) {
+      setCamera(to);
+      return;
+    }
+    const token = cameraIntent.current;
+    void import("./motion").then(({ animateValue }) => {
+      if (token !== cameraIntent.current) return;
+      cameraTween.current = animateValue(
+        0,
+        1,
+        duration,
+        (value) =>
+          setCamera(mixCamera(camera, to, value * value * (3 - 2 * value))),
+        () => {
+          cameraTween.current = null;
+          setCamera(to);
+        },
+      );
+    });
+  }
+
+  function directProgress(value: number, distance = spread) {
+    cancelAssembly();
+    cancelCamera();
+    setTurn(false);
+    setSpinReset((value) => value + 1);
+    setSelected(null);
+    setProgress(value);
+    setCamera(assembledOverview(value, distance));
+  }
+
+  function animateAssembly(end: number) {
+    cancelAssembly();
+    cancelCamera();
+    setTurn(false);
+    setSpinReset((value) => value + 1);
+    setSelected(null);
+    target.current = end;
+    if (motionReduced() || end === progress) {
+      setProgress(end);
+      setCamera(assembledOverview(end, spread));
+      return;
+    }
+    const token = assemblyIntent.current;
+    setPlaying(true);
+    void import("./motion").then(({ animateValue }) => {
+      if (token !== assemblyIntent.current) return;
+      assemblyTween.current = animateValue(
+        progress,
+        end,
+        Math.max(0.2, 2.8 * Math.abs(end - progress)) / speed,
+        (value) => {
+          setProgress(value);
+          setCamera(assembledOverview(value, spread));
+        },
+        () => {
+          assemblyTween.current = null;
+          setPlaying(false);
+          setPaused(false);
+        },
+      );
+      if (pauseIntent.current) assemblyTween.current.pause();
+    });
+  }
+
+  function inspectPart(part: Part) {
+    cancelAssembly();
+    setTurn(false);
+    setSelected(part);
+    setShowAnatomy(true);
+    const step =
+      part === "Cap_Inner"
+        ? 0.73
+        : part === "Atomizer" || part === "Bottle_Neck"
+          ? 0.84
+          : 0;
+    const arrangement = Math.max(progress, step);
+    setProgress(arrangement);
+    moveCamera(inspectionCamera(part, arrangement, spread));
+  }
+
+  function study(name: keyof typeof cameraStudies) {
+    cancelAssembly();
+    cancelCamera();
+    setTurn(false);
+    setSpinReset((value) => value + 1);
+    setProgress(0);
+    setSelected(null);
+    if (motionReduced()) {
+      setCamera(cameraFor(cameraStudies[name][0]));
+      return;
+    }
+    const token = cameraIntent.current;
+    void import("./motion").then(({ playStudy }) => {
+      if (token === cameraIntent.current)
+        cameraTween.current = playStudy(
+          cameraStudies[name],
+          camera,
+          speed,
+          setCamera,
+          () => {
+            cameraTween.current = null;
+          },
+        );
+    });
+  }
+
+  const beginEmbedded = useEffectEvent((place: "hero" | "anatomy") => {
+    setJourney(place === "hero");
+    if (!active) {
+      setCamera(
+        place === "hero"
+          ? { ...cameraFor("Three-quarter"), yaw: -12, pitch: 5, span: 173 }
+          : cameraFor("Three-quarter"),
+      );
+      start();
+    }
+  });
+
+  useEffect(() => {
+    if (!embedded) return;
+    let initial = requestAnimationFrame(() => beginEmbedded(embedded.startAt));
+    const activate = (event: Event) => {
+      cancelAnimationFrame(initial);
+      const place = (event as CustomEvent<"hero" | "anatomy">).detail;
+      initial = requestAnimationFrame(() => beginEmbedded(place));
+    };
+    document.addEventListener("noctis:explore", activate);
+    return () => {
+      cancelAnimationFrame(initial);
+      document.removeEventListener("noctis:explore", activate);
+    };
+  }, [embedded]);
+
+  const scrollCamera = useEffectEvent((value: number) => {
+    if (journey && !reduced && visible && !playing && !turn) {
+      setCamera(
+        mixCamera(
+          { ...cameraFor("Three-quarter"), yaw: -12, pitch: 5, span: 173 },
+          { ...cameraFor("Three-quarter"), yaw: 29, pitch: 11, span: 130 },
+          value,
+        ),
+      );
+    }
+  });
+
+  useEffect(() => {
+    if (!embedded || !ready) return;
+    const hero = document.getElementById("noctis-hero-viewport");
+    const anatomy = document.getElementById("noctis-anatomy-viewport");
+    if (!hero || !anatomy) return;
+    let closed = false;
+    let trigger: ReturnType<typeof import("./motion").linkJourney> | undefined;
+    void import("./motion").then(({ linkJourney }) => {
+      if (closed) return;
+      const update = (value: number) => {
+        if (!document.fullscreenElement) {
+          const destination = value > 0.58 ? anatomy : hero;
+          if (embedded.host.parentElement !== destination)
+            destination.append(embedded.host);
+        }
+        scrollCamera(value);
+      };
+      trigger = linkJourney(hero, anatomy, update);
+      update(trigger.progress);
+    });
+    return () => {
+      closed = true;
+      trigger?.kill();
+    };
+  }, [embedded, ready]);
+
+  const onSlow = useCallback(() => {
+    if (adaptive.current === 0) {
+      adaptive.current++;
+      setSettings((s) => ({ ...s, profile: "Low" }));
+      return;
+    }
+    onFailure(
+      "This graphics device could not sustain the 3D view. The original photograph is available.",
+    );
+  }, [onFailure]);
 
   function select(name: View) {
     setView(name);
-    setCamera(cameraFor(name));
+    cancelAssembly();
+    setSelected(null);
+    if (name === "Atomizer" || name === "Liner" || name === "Neck") {
+      inspectPart(
+        name === "Atomizer"
+          ? "Atomizer"
+          : name === "Liner"
+            ? "Cap_Inner"
+            : "Bottle_Neck",
+      );
+      return;
+    }
+    setProgress(0);
+    moveCamera(cameraFor(name));
     setTurn(false);
   }
 
   function rotate(x: number, y: number) {
+    cancelCamera();
+    cancelAssembly();
     setCamera((s) => ({
       ...s,
       yaw: s.yaw + x,
@@ -190,6 +523,13 @@ export function Lab({ review }: { review: boolean }) {
     setTurn(false);
   }
 
+  function zoom(step: number) {
+    cancelCamera();
+    cancelAssembly();
+    setTurn(false);
+    setCamera((c) => ({ ...c, zoom: zoomTo(c.zoom + step) }));
+  }
+
   function key(event: KeyboardEvent<HTMLDivElement>) {
     if (!ready) return;
     const actions: Record<string, () => void> = {
@@ -197,9 +537,12 @@ export function Lab({ review }: { review: boolean }) {
       ArrowRight: () => rotate(12, 0),
       ArrowUp: () => rotate(0, 10),
       ArrowDown: () => rotate(0, -10),
-      "+": () => setCamera((c) => ({ ...c, zoom: zoomTo(c.zoom + 0.2) })),
-      "-": () => setCamera((c) => ({ ...c, zoom: zoomTo(c.zoom - 0.2) })),
+      "+": () => zoom(0.2),
+      "-": () => zoom(-0.2),
       Home: () => select("Three-quarter"),
+      Escape: () => {
+        if (!document.fullscreenElement) photo();
+      },
     };
     if (Object.hasOwn(actions, event.key)) {
       event.preventDefault();
@@ -238,88 +581,139 @@ export function Lab({ review }: { review: boolean }) {
     );
   }
 
-  return (
-    <>
-      <section className="atelier-layout" aria-labelledby="noctis-title">
-        <div className="atelier-preview">
-          <div
-            ref={frame}
-            className="atelier-stage"
-            tabIndex={0}
-            role="region"
-            aria-label="NOCTIS bottle inspection"
-            aria-describedby="atelier-instructions"
-            data-render={active ? (ready ? "webgl" : "loading") : "static"}
-            onKeyDown={key}
-            onPointerDown={down}
-            onPointerMove={move}
-            onPointerUp={() => {
-              pointer.current = null;
-            }}
-            onPointerCancel={() => {
-              pointer.current = null;
-            }}
-            onLostPointerCapture={() => {
-              pointer.current = null;
-            }}
-          >
-            {!ready && (
-              <figure className="atelier-photo">
-                {/* Approved, private product photograph with intrinsic dimensions. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photograph}
-                  alt="NOCTIS 100 ml bottle with its stepped blackened brass cap, gold collar and clear optical heel"
-                  width={680}
-                  height={850}
-                  fetchPriority="high"
-                />
-              </figure>
-            )}
-            {active && Viewer && (
-              <div className="atelier-canvas" data-ready={ready}>
-                <Viewer
-                  settings={settings}
-                  camera={camera}
-                  turn={turn && !reduced && visible && inView}
-                  inspect={review}
-                  onReady={onReady}
-                  onFailure={onFailure}
-                />
-              </div>
-            )}
-            {ready && overlay > 0 && review && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                className="atelier-overlay"
-                src={photograph}
-                alt=""
-                style={{ opacity: overlay }}
-              />
-            )}
-            <span className="atelier-frame-index" aria-hidden="true">
-              NOCTIS / 01
-            </span>
-            {ready && (
+  const preview = (
+    <div className="atelier-preview">
+      <div
+        ref={frame}
+        className="atelier-stage"
+        tabIndex={0}
+        role="region"
+        aria-label="NOCTIS bottle inspection"
+        aria-describedby="atelier-instructions"
+        data-render={active ? (ready ? "webgl" : "loading") : "static"}
+        onKeyDown={key}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={() => {
+          pointer.current = null;
+        }}
+        onPointerCancel={() => {
+          pointer.current = null;
+        }}
+        onLostPointerCapture={() => {
+          pointer.current = null;
+        }}
+      >
+        {!ready && !embedded && (
+          <figure className="atelier-photo">
+            {/* Approved, private product photograph with intrinsic dimensions. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photograph}
+              alt="NOCTIS 100 ml bottle with its stepped blackened brass cap, gold collar and clear optical heel"
+              width={680}
+              height={850}
+              fetchPriority="high"
+            />
+          </figure>
+        )}
+        {active && Viewer && (
+          <div className="atelier-canvas" data-ready={ready}>
+            <Viewer
+              settings={settings}
+              camera={camera}
+              turn={turn && !reduced && visible && inView}
+              inspect={review}
+              suspended={!visible || !inView}
+              progress={progress}
+              spread={spread}
+              selected={selected}
+              hotspots={showAnatomy ? markers : undefined}
+              onTransforms={review ? setTransforms : undefined}
+              onSlow={embedded ? onSlow : undefined}
+              loss={loss}
+              spinReset={spinReset}
+              onReady={onReady}
+              onFailure={onFailure}
+            />
+          </div>
+        )}
+        {ready && overlay > 0 && review && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            className="atelier-overlay"
+            src={photograph}
+            alt=""
+            style={{ opacity: overlay }}
+          />
+        )}
+        <span className="atelier-frame-index" aria-hidden="true">
+          NOCTIS / 01
+        </span>
+        {ready && (
+          <div className="atelier-frame-actions">
+            <button
+              ref={fullscreenControl}
+              className="atelier-fullscreen"
+              type="button"
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={fullscreen}
+            >
+              Full screen
+            </button>
+            {embedded && (
               <button
-                className="atelier-fullscreen"
                 type="button"
                 onPointerDown={(event) => event.stopPropagation()}
-                onClick={fullscreen}
+                onClick={photo}
               >
-                Full screen
+                Close 3D
               </button>
             )}
           </div>
-          <p className="atelier-status" role="status">
-            {status}
-          </p>
-        </div>
+        )}
+        {ready && showAnatomy && (
+          <div
+            ref={markers}
+            className="atelier-hotspots"
+            aria-label="Model hotspots"
+          >
+            {parts.map((part) => (
+              <button
+                key={part.id}
+                hidden
+                type="button"
+                data-part={part.id}
+                aria-label={`Inspect ${part.name.toLowerCase()} on model`}
+                aria-pressed={selected === part.id}
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => inspectPart(part.id)}
+              >
+                {part.number}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <p className="atelier-status" role="status">
+        {status}
+      </p>
+    </div>
+  );
+
+  return (
+    <>
+      <section className="atelier-layout" aria-labelledby="noctis-title">
+        {embedded ? createPortal(preview, embedded.host) : preview}
         <div className="atelier-copy">
           <p className="atelier-kicker">
             Les Ombres <span aria-hidden="true">·</span> The Architecture
           </p>
-          <h1 id="noctis-title">NOCTIS</h1>
+          {embedded ? (
+            <h2 id="noctis-title">Inspect NOCTIS</h2>
+          ) : (
+            <h1 id="noctis-title">NOCTIS</h1>
+          )}
           <p className="atelier-concentration">
             Extrait de Parfum <span aria-hidden="true">/</span> 100 ml
           </p>
@@ -420,9 +814,7 @@ export function Lab({ review }: { review: boolean }) {
                 type="button"
                 disabled={!ready || camera.zoom <= minimum}
                 aria-label="Zoom out"
-                onClick={() =>
-                  setCamera((c) => ({ ...c, zoom: zoomTo(c.zoom - 0.2) }))
-                }
+                onClick={() => zoom(-0.2)}
               >
                 −
               </button>
@@ -430,9 +822,7 @@ export function Lab({ review }: { review: boolean }) {
                 type="button"
                 disabled={!ready || camera.zoom >= maximum}
                 aria-label="Zoom in"
-                onClick={() =>
-                  setCamera((c) => ({ ...c, zoom: zoomTo(c.zoom + 0.2) }))
-                }
+                onClick={() => zoom(0.2)}
               >
                 +
               </button>
@@ -448,27 +838,272 @@ export function Lab({ review }: { review: boolean }) {
               type="button"
               aria-pressed={turn}
               disabled={!ready || reduced}
-              onClick={() => setTurn(!turn)}
+              onClick={() => {
+                cancelAssembly();
+                cancelCamera();
+                setTurn(!turn);
+              }}
             >
               {turn ? "Stop turntable" : "Start turntable"}
             </button>
+            {ready && (
+              <button
+                type="button"
+                aria-expanded={showAnatomy}
+                aria-controls="noctis-assembly"
+                onClick={() => setShowAnatomy(!showAnatomy)}
+              >
+                {showAnatomy ? "Hide 3D anatomy" : "Explore 3D anatomy"}
+              </button>
+            )}
+            {ready && embedded && !reduced && !journey && (
+              <button
+                type="button"
+                onClick={() => {
+                  cancelAssembly();
+                  cancelCamera(false);
+                  setSelected(null);
+                  setProgress(0);
+                  setTurn(false);
+                  setJourney(true);
+                }}
+              >
+                Resume scroll-guided camera
+              </button>
+            )}
           </div>
         </div>
       </section>
-      {review && (
-        <Inspector
-          settings={settings}
-          update={setSettings}
-          camera={camera}
-          stats={stats}
-          renderer={renderer}
-          overlay={overlay}
-          setOverlay={setOverlay}
-        />
+      {ready && (
+        <section
+          id="noctis-assembly"
+          className="atelier-assembly"
+          hidden={!showAnatomy}
+          aria-labelledby="noctis-assembly-title"
+        >
+          <header>
+            <h2 id="noctis-assembly-title">The anatomy of NOCTIS</h2>
+            <p>
+              Lift the cap and examine the eight parts. The glass neck, body and
+              heel stay together.
+            </p>
+          </header>
+          <div
+            className="atelier-mechanism"
+            role="group"
+            aria-label="Assembly controls"
+          >
+            <button type="button" onClick={() => animateAssembly(1)}>
+              Expand
+            </button>
+            <button type="button" onClick={() => animateAssembly(0)}>
+              Collapse
+            </button>
+            <button
+              type="button"
+              disabled={!playing}
+              onClick={() => {
+                pauseIntent.current = !paused;
+                if (paused) assemblyTween.current?.resume();
+                else assemblyTween.current?.pause();
+                setPaused(!paused);
+              }}
+            >
+              {paused ? "Resume" : "Pause"}
+            </button>
+            <button
+              type="button"
+              disabled={!playing && progress === 0}
+              onClick={() => animateAssembly(target.current === 1 ? 0 : 1)}
+            >
+              Reverse
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                target.current = 1;
+                directProgress(0);
+              }}
+            >
+              Reset assembly
+            </button>
+          </div>
+          <ol className="atelier-parts">
+            {parts.map((part) => (
+              <li key={part.id}>
+                <button
+                  type="button"
+                  aria-pressed={selected === part.id}
+                  onClick={() => inspectPart(part.id)}
+                >
+                  <span aria-hidden="true">{part.number}</span>
+                  {part.name}
+                </button>
+              </li>
+            ))}
+          </ol>
+          {selected &&
+            (() => {
+              const part = parts.find((item) => item.id === selected)!;
+              return (
+                <div className="atelier-part-copy" aria-live="polite">
+                  <h3>{part.name}</h3>
+                  <p>{part.material}</p>
+                  <p>{part.description}</p>
+                  <small>
+                    {anatomy[selected].moving
+                      ? "Separates in the visual study"
+                      : "Inspected in place"}
+                  </small>
+                </div>
+              );
+            })()}
+        </section>
       )}
-      <footer className="atelier-footer">
-        VANTÈRE · Private digital product study
-      </footer>
+      {review && (
+        <>
+          {ready && (
+            <details className="atelier-animation-review">
+              <summary>Animation review</summary>
+              <div className="atelier-animation-controls">
+                <label>
+                  Assembly stage
+                  <select
+                    aria-label="Assembly stage"
+                    value={
+                      assemblyStages.reduce((best, stage) =>
+                        Math.abs(stage[1] - progress) <
+                        Math.abs(best[1] - progress)
+                          ? stage
+                          : best,
+                      )[1]
+                    }
+                    onChange={(event) => {
+                      setShowAnatomy(true);
+                      directProgress(+event.target.value);
+                    }}
+                  >
+                    {assemblyStages.map(([name, value]) => (
+                      <option key={name} value={value}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Assembly progress
+                  <input
+                    aria-label="Assembly progress"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.001"
+                    value={progress}
+                    onChange={(event) => {
+                      setShowAnatomy(true);
+                      directProgress(+event.target.value);
+                    }}
+                  />
+                </label>
+                <label>
+                  Separation distance
+                  <input
+                    aria-label="Separation distance"
+                    type="range"
+                    min="0.65"
+                    max="1.35"
+                    step="0.05"
+                    value={spread}
+                    onChange={(event) => {
+                      const value = +event.target.value;
+                      setSpread(value);
+                      directProgress(progress, value);
+                    }}
+                  />
+                </label>
+                <label>
+                  Playback speed
+                  <select
+                    aria-label="Playback speed"
+                    value={speed}
+                    onChange={(event) => setSpeed(+event.target.value)}
+                  >
+                    {[0.5, 1, 1.5, 2].map((rate) => (
+                      <option key={rate} value={rate}>
+                        {rate}×
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div
+                  className="atelier-mechanism"
+                  role="group"
+                  aria-label="Camera presentation studies"
+                >
+                  {(
+                    Object.keys(cameraStudies) as (keyof typeof cameraStudies)[]
+                  ).map((name) => (
+                    <button
+                      type="button"
+                      key={name}
+                      onClick={() => study(name)}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLoss((value) => value + 1)}
+                >
+                  Test graphics context loss
+                </button>
+                <output aria-label="Camera target">
+                  Target {(camera.x ?? 0).toFixed(1)}, {camera.y.toFixed(1)},{" "}
+                  {(camera.z ?? 0).toFixed(1)} mm
+                </output>
+              </div>
+              <details>
+                <summary>Original and current component transforms</summary>
+                <p>Position in metres, quaternion x/y/z/w, scale x/y/z.</p>
+                <dl>
+                  {transforms.map((item) => (
+                    <div key={item.name}>
+                      <dt>{item.name}</dt>
+                      <dd>
+                        Original{" "}
+                        <code>
+                          {item.original.map((v) => v.toFixed(5)).join(" · ")}
+                        </code>
+                      </dd>
+                      <dd>
+                        Current{" "}
+                        <code>
+                          {item.current.map((v) => v.toFixed(5)).join(" · ")}
+                        </code>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            </details>
+          )}
+          <Inspector
+            settings={settings}
+            update={setSettings}
+            camera={camera}
+            stats={stats}
+            renderer={renderer}
+            overlay={overlay}
+            setOverlay={setOverlay}
+          />
+        </>
+      )}
+      {!embedded && (
+        <footer className="atelier-footer">
+          VANTÈRE · Private digital product study
+        </footer>
+      )}
     </>
   );
 }

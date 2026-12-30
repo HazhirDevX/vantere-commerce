@@ -6,9 +6,16 @@ import { byId } from "@/features/cinematic/registry";
 import { responsiveSource } from "@/features/cinematic/delivery";
 import { parts, scene } from "./data";
 import { Explorer } from "./explorer";
+import type { ReactNode } from "react";
 import "./anatomy.css";
 
-export function AnatomySection({ base }: { base: string }) {
+export function AnatomySection({
+  base,
+  experience,
+}: {
+  base: string;
+  experience?: ReactNode;
+}) {
   const sources = Object.fromEntries(
     [...new Set(parts.map((p) => p.macro))].map((id) => [
       id,
@@ -39,6 +46,7 @@ export function AnatomySection({ base }: { base: string }) {
           sizes="(min-width:64rem) min(44vw, 69svh), (min-width:46rem) 54vw, min(100vw, 420px)"
         />
       </Explorer>
+      {experience}
     </StorefrontSection>
   );
 }

@@ -6,9 +6,15 @@ export const metadata = {
 export default async function Review({
   searchParams,
 }: {
-  searchParams: Promise<{ review?: string }>;
+  searchParams: Promise<{ review?: string; experience?: string }>;
 }) {
   if (process.env.NODE_ENV !== "development") notFound();
   const { Study } = await import("./study");
-  return <Study review={(await searchParams).review === "1"} />;
+  const query = await searchParams;
+  return (
+    <Study
+      review={query.review === "1"}
+      experience={query.experience === "1"}
+    />
+  );
 }

@@ -21,6 +21,8 @@
     "test:e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
     "test:studio": "playwright test -c playwright.studio.config.ts",
+    "test:3d": "vitest run tests/unit/noctis-3d.test.ts tests/unit/noctis-assembly.test.ts",
+    "test:studio:3d": "playwright test -c playwright.studio.config.ts noctis",
     "assets:check": "vitest run tests/unit/assets.test.ts tests/unit/cinematic.test.ts",
     "assets:audit": "vitest run tests/unit/assets.test.ts",
     "assets:budget": "vitest run tests/unit/assets.test.ts -t \"every delivery budget\"",
@@ -35,6 +37,7 @@
   "dependencies": {
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
+    "gsap": "3.15.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

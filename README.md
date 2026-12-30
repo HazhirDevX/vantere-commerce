@@ -22,6 +22,8 @@ Open http://localhost:3000. No credentials are required. Copy .env.example to .e
 
 The private Phase 4.1 NOCTIS lab is available at `/3d-lab` under the development server. Add `?review=1` for the material, lighting, geometry and performance controls. The lab starts with the approved photograph and activates WebGL only on request. See the [model and lab review](docs/3d/PHASE_4_1_REVIEW.md) for regeneration and testing.
 
+The private [Phase 4.2 experience](docs/3d/PHASE_4_2_REVIEW.md) is available at `/storefront-lab?experience=1`. Select Explore in 3D to load the viewer. Add `&review=1` for assembly, camera and rendering diagnostics.
+
 ## Commands
 
 | pnpm script                       | Purpose                                            |

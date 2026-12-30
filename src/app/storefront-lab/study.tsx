@@ -28,7 +28,14 @@ const entries = groups.map(({ collection, scene, products }) => {
     alt: image.alt,
   };
 });
-export function Study({ review }: { review: boolean }) {
+export async function Study({
+  review,
+  experience = false,
+}: {
+  review: boolean;
+  experience?: boolean;
+}) {
+  const entry = experience ? await import("./noctis-experience") : null;
   return (
     <StorefrontShell
       nav={{ ...destinations, entries }}
@@ -46,8 +53,13 @@ export function Study({ review }: { review: boolean }) {
         base={base}
         collection={destinations.collections.href}
         discovery="#anatomy"
+        stage={entry && <entry.HeroStage />}
+        action={entry && <entry.HeroEntry />}
       />
-      <AnatomySection base={base} />
+      <AnatomySection
+        base={base}
+        experience={entry && <entry.AnatomyExperience review={review} />}
+      />
       <Collections base={base} />
       <Discovery base={base} review={review} />
       <Ingredients base={base} review={review} />

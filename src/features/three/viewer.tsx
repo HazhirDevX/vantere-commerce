@@ -23,7 +23,16 @@ import {
   type WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Component,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import { bindAssembly, type TransformReport } from "./model-motion";
+import { anatomy, type Part } from "./assembly";
 import {
   glassStudies,
   lighting,
@@ -40,6 +49,15 @@ type ViewerProps = {
   camera: Camera;
   turn: boolean;
   inspect: boolean;
+  suspended?: boolean;
+  progress?: number;
+  spread?: number;
+  selected?: Part | null;
+  hotspots?: RefObject<HTMLDivElement | null>;
+  onTransforms?: (report: TransformReport) => void;
+  onSlow?: () => void;
+  loss?: number;
+  spinReset?: number;
   onReady: (stats: RenderStats) => void;
   onFailure: (message: string) => void;
 };
@@ -52,6 +70,7 @@ type Drawable = {
   }[];
   loadMs: number;
   started: number;
+  assembly: ReturnType<typeof bindAssembly>;
 };
 
 class RenderingBoundary extends Component<
@@ -122,7 +141,13 @@ function prepare(root: Group, started: number): Drawable {
     const original = editable.clone();
     meshes.push({ mesh: node, material: editable, original });
   });
-  return { root, meshes, started, loadMs: performance.now() - started };
+  return {
+    root,
+    meshes,
+    started,
+    loadMs: performance.now() - started,
+    assembly: bindAssembly(root),
+  };
 }
 
 function materialPart(name: string): MaterialPart | undefined {
@@ -149,6 +174,7 @@ function applyMaterials(
   settings: Settings,
   clay: Material,
   normals: Material,
+  selected: Part | null,
 ) {
   for (const { mesh, material, original } of model.meshes) {
     mesh.visible =
@@ -164,6 +190,14 @@ function applyMaterials(
       material.attenuationDistance = study.distance;
     }
     const part = materialPart(original.name);
+    if (
+      selected &&
+      isIn(mesh, anatomy[selected].node) &&
+      settings.mode === "Materials"
+    ) {
+      material.emissive.set("#876044");
+      material.emissiveIntensity = 0.21;
+    }
     if (part && settings.edits[part]) material.setValues(settings.edits[part]!);
     if (
       settings.profile === "Low" &&
@@ -212,7 +246,11 @@ function applyMaterials(
 function cameraPose(camera: Camera, width: number, height: number) {
   const aspect = width / Math.max(1, height);
   const span = (camera.span / 1000 / camera.zoom) * Math.max(1, 0.86 / aspect);
-  const target = new Vector3(0, camera.y / 1000, 0);
+  const target = new Vector3(
+    (camera.x ?? 0) / 1000,
+    camera.y / 1000,
+    (camera.z ?? 0) / 1000,
+  );
   const yaw = (camera.yaw * Math.PI) / 180,
     pitch = (camera.pitch * Math.PI) / 180;
   const fov = 32;
@@ -355,14 +393,40 @@ function listenForShaderErrors(renderer: WebGLRenderer, listener: () => void) {
 }
 
 function Scene(props: ViewerProps) {
-  const { settings, camera, turn, inspect, onReady, onFailure } = props;
+  const {
+    settings,
+    camera,
+    turn,
+    inspect,
+    onReady,
+    onFailure,
+    progress = 0,
+    spread = 1,
+    selected = null,
+    hotspots,
+    onTransforms,
+    onSlow,
+    suspended,
+    loss = 0,
+    spinReset = 0,
+  } = props;
   const { gl, scene, size, invalidate } = useThree();
   const [drawable, setDrawable] = useState<Drawable>();
+  const faulted = useRef(false);
   const materialSet = useRef<{
     clay: MeshStandardMaterial;
     normal: MeshNormalMaterial;
   } | null>(null);
-  const flags = useRef({ angle: 0, frame: 0, reported: false, last: 0 });
+  const flags = useRef({
+    angle: 0,
+    frame: 0,
+    reported: false,
+    last: 0,
+    previous: 0,
+    slow: 0,
+    notified: 0,
+    spinReset: 0,
+  });
   const cameraRef = useRef<PerspectiveCamera | OrthographicCamera | null>(null);
   const gpu = useRef<{
     api: WebGL2RenderingContext;
@@ -408,10 +472,14 @@ function Scene(props: ViewerProps) {
           return;
         }
         const foil = root.getObjectByName("FrontBranding");
+        const cap = root.getObjectByName("SignatureCap");
         if (
           !(foil instanceof Mesh) ||
           !(foil.material instanceof MeshStandardMaterial) ||
-          !foil.material.map
+          !foil.material.map ||
+          !(cap instanceof Mesh) ||
+          !(cap.material instanceof MeshStandardMaterial) ||
+          !cap.material.normalMap
         ) {
           dispose(root);
           throw new Error("The original transfer texture is missing");
@@ -443,16 +511,18 @@ function Scene(props: ViewerProps) {
   useEffect(() => {
     const handleLost = (event: Event) => {
       event.preventDefault();
+      faulted.current = true;
       onFailure(
         "Main graphics context lost. The original photograph is available.",
       );
     };
     gl.domElement.addEventListener("webglcontextlost", handleLost);
-    const stopListening = listenForShaderErrors(gl, () =>
+    const stopListening = listenForShaderErrors(gl, () => {
+      faulted.current = true;
       onFailure(
         "A graphics shader did not compile. The original photograph is available.",
-      ),
-    );
+      );
+    });
     return () => {
       gl.domElement.removeEventListener("webglcontextlost", handleLost);
       stopListening();
@@ -466,10 +536,11 @@ function Scene(props: ViewerProps) {
         settings,
         materialSet.current.clay,
         materialSet.current.normal,
+        selected,
       );
     configureRenderer(gl, settings);
     invalidate();
-  }, [drawable, gl, invalidate, settings]);
+  }, [drawable, gl, invalidate, settings, selected]);
 
   useEffect(() => {
     cameraRef.current = cameraPose(camera, size.width, size.height);
@@ -490,30 +561,53 @@ function Scene(props: ViewerProps) {
 
   useEffect(() => {
     if (!settings.axes) return;
-    const axes = new AxesHelper(0.08);
-    scene.add(axes);
+    const axes = new AxesHelper(selected ? 0.028 : 0.08);
+    const pivot = selected
+      ? drawable?.root.getObjectByName(anatomy[selected].node)
+      : scene;
+    pivot?.add(axes);
     invalidate();
     return () => {
-      scene.remove(axes);
+      pivot?.remove(axes);
       axes.dispose();
       invalidate();
     };
-  }, [scene, settings.axes, invalidate]);
+  }, [scene, settings.axes, invalidate, drawable, selected]);
 
   useEffect(() => {
     invalidate();
-  }, [invalidate, turn]);
+  }, [
+    invalidate,
+    turn,
+    progress,
+    spread,
+    selected,
+    suspended,
+    hotspots,
+    spinReset,
+  ]);
+
+  useEffect(() => {
+    if (loss > 0)
+      gl.getContext().getExtension("WEBGL_lose_context")?.loseContext();
+  }, [gl, loss]);
 
   useFrame((_, delta) => {
     const active = cameraRef.current;
-    if (!active) return;
+    if (!active || faulted.current || (suspended && flags.current.reported))
+      return;
     const tick = performance.now();
     if (drawable) {
+      if (flags.current.spinReset !== spinReset) {
+        flags.current.angle = 0;
+        flags.current.spinReset = spinReset;
+      }
       if (turn) {
         flags.current.angle += Math.min(0.055, delta) * 0.76;
         invalidate();
-      } else flags.current.angle = 0;
+      }
       drawable.root.rotation.set(0, flags.current.angle, 0);
+      drawable.assembly.position(progress, spread);
     }
     const timer = gpu.current;
     if (
@@ -533,11 +627,20 @@ function Scene(props: ViewerProps) {
     if (timer && query)
       timer.api.beginQuery(timer.extension.TIME_ELAPSED_EXT, query);
     gl.render(scene, active);
+    if (drawable && hotspots?.current)
+      drawable.assembly.project(
+        active,
+        hotspots.current,
+        size.width,
+        size.height,
+        selected,
+        progress,
+      );
     if (timer && query) {
       timer.api.endQuery(timer.extension.TIME_ELAPSED_EXT);
       timer.query = query;
     }
-    if (drawable && (!flags.current.reported || inspect)) {
+    if (drawable && !faulted.current && (!flags.current.reported || inspect)) {
       const info = gl.info,
         now = performance.now();
       const stamp = flags.current;
@@ -558,8 +661,21 @@ function Scene(props: ViewerProps) {
           loadMs: drawable.loadMs,
           firstFrameMs: stamp.frame,
         });
+        onTransforms?.(drawable.assembly.report());
         stamp.last = now;
         stamp.reported = true;
+      }
+    }
+    if (drawable && onSlow && tick - flags.current.notified > 2300) {
+      const sample = flags.current;
+      const gap = tick - sample.previous;
+      sample.previous = tick;
+      sample.slow =
+        gap > 65 && gap < 1100 ? sample.slow + 1 : Math.max(0, sample.slow - 1);
+      if (sample.slow >= 5) {
+        sample.slow = 0;
+        sample.notified = tick;
+        onSlow();
       }
     }
   }, 1);

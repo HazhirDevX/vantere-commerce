@@ -1,0 +1,121 @@
+#noctis-hero-viewport {
+  position: absolute;
+  inset: 0 0 0 48%;
+  z-index: 2;
+  pointer-events: none;
+}
+#noctis-hero-viewport .atelier-preview:has([data-render="webgl"]) {
+  pointer-events: auto;
+}
+#noctis-hero-viewport .noctis-moving-viewport,
+#noctis-hero-viewport .atelier-preview,
+#noctis-hero-viewport .atelier-stage {
+  height: 100%;
+}
+#noctis-hero-viewport .atelier-stage {
+  border: 0;
+  background: transparent;
+}
+#noctis-hero-viewport .atelier-frame-actions {
+  inset: auto 0.85rem 0.85rem auto;
+}
+#noctis-hero-viewport .atelier-canvas {
+  mask-image: linear-gradient(to right, transparent, black 16%);
+}
+#noctis-hero-viewport
+  .atelier-preview:not(:has([data-render="webgl"]))
+  .atelier-stage {
+  visibility: hidden;
+}
+#noctis-hero-viewport .atelier-status {
+  position: absolute;
+  inset: auto 0.9rem 0.7rem auto;
+  max-width: min(90%, 30ch);
+  background: #100e0df2;
+  color: #f3eae0;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+}
+#noctis-hero-viewport:has([data-render="webgl"]) .atelier-status {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+.cut figure:has(#noctis-hero-viewport [data-render="webgl"]) {
+  background: linear-gradient(90deg, #100e0d 35%, #29231f 72%);
+}
+.cut
+  figure:has(#noctis-hero-viewport [data-render="webgl"])
+  > :is(picture, .cut-light) {
+  opacity: 0;
+}
+.cut .sf-copy {
+  z-index: 3;
+}
+.noctis-3d-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.86rem;
+  border: 1px solid #a3825e;
+  background: #100e0de6;
+  color: #e4c18b;
+}
+.noctis-integration {
+  --atelier-text: #f3eae0;
+  --atelier-gold: #e4c18b;
+  --atelier-line: #5b4a3d;
+  max-width: min(96rem, 100%);
+  margin-inline: auto;
+  padding: 0 clamp(1rem, 5vw, 4.5rem) 2rem;
+}
+.noctis-integration > button {
+  margin-block: 0.4rem 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.noctis-embedded {
+  min-height: 0;
+  background: transparent;
+}
+.noctis-embedded .atelier-layout {
+  display: block;
+  padding: 1.4rem 0;
+}
+.noctis-embedded :is(.atelier-assembly, .atelier-animation-review) {
+  margin-inline: 0;
+}
+.noctis-embedded .atelier-copy h2 {
+  font:
+    400 clamp(2.25rem, 5vw, 4.6rem)/1.04 var(--display),
+    serif;
+  margin-block: 0.4em;
+}
+.noctis-experience-status:empty {
+  display: none;
+}
+.noctis-experience-status {
+  min-height: 1.5rem;
+}
+#noctis-anatomy-viewport:has([data-render="static"]) .atelier-stage {
+  display: none;
+}
+#noctis-anatomy-viewport .atelier-stage {
+  height: clamp(18rem, 62svh, 42rem);
+}
+@media (max-aspect-ratio: 4/5) {
+  #noctis-hero-viewport {
+    inset: 0 0 auto;
+    height: 94%;
+  }
+  #noctis-hero-viewport .atelier-canvas {
+    mask-image: linear-gradient(black 88%, transparent);
+  }
+  #noctis-hero-viewport .atelier-frame-index {
+    display: none;
+  }
+  .cut figure:has(#noctis-hero-viewport [data-render="webgl"]) {
+    background: #100e0d;
+  }
+}
