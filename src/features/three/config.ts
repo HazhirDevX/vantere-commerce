@@ -1,5 +1,5 @@
 export const modelUrl = "/3d-lab/media/noctis-monolith.glb";
-export const photograph = "/product-lab/media/noctis-01-front-medium.webp";
+export const photograph = "/3d-lab/media/noctis-front.webp";
 
 export const views = {
   "Three-quarter": { yaw: 21, pitch: 8, y: 58, span: 155 },

@@ -13,6 +13,13 @@ const policy = [
 ].join("; ");
 const config: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    "/3d-lab/media/**": [
+      "./docs/3d/assets/noctis-monolith.glb",
+      "./docs/products/references/views.svg",
+      "./docs/products/photography/noctis/noctis-01-front-medium.webp",
+    ],
+  },
   pageExtensions: [
     ...(production ? [] : ["dev.tsx"]),
     "tsx",
