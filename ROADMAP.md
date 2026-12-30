@@ -56,7 +56,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 - **3.5** The Twelve Signatures · Completed in the development studio
 - **3.6** The Ingredients · Available in the development studio
 - **3.7** The Gift, Collection Finale and Maison · Available in the development studio
-- **3.8** Cinematic motion and interactive transitions · Implemented privately; Lighthouse Performance, LCP and TBT acceptance thresholds remain unmet
+- **3.8** Cinematic motion and interactive transitions · Implemented privately; five-run Lighthouse gate met (median Performance 95, LCP 2,168 ms, TBT 112 ms, CLS 0); GitHub Quality passed on the recovery commit
 - **Pending** 3.9 final homepage verification and owner review
 - **Scope and features** Premium editorial homepage, interactive storytelling, responsive navigation, featured collections and brand presentation.
 - **Objective** Introduce the collection through storytelling
