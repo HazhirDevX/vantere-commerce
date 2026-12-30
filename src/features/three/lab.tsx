@@ -676,6 +676,7 @@ export function Lab({
           <div
             ref={markers}
             className="atelier-hotspots"
+            role="group"
             aria-label="Model hotspots"
           >
             {parts.map((part) => (
@@ -1058,10 +1059,10 @@ export function Lab({
                 >
                   Test graphics context loss
                 </button>
-                <output aria-label="Camera target">
+                <p>
                   Target {(camera.x ?? 0).toFixed(1)}, {camera.y.toFixed(1)},{" "}
                   {(camera.z ?? 0).toFixed(1)} mm
-                </output>
+                </p>
               </div>
               <details>
                 <summary>Original and current component transforms</summary>
