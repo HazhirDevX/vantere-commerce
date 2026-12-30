@@ -13,11 +13,21 @@ test("the 3D storefront is opt-in and preserves native anatomy links", async ({
       models.push(request.url());
   });
   await page.goto("/storefront-lab#anatomy");
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.styleSheets).some((sheet) =>
+        Array.from(sheet.cssRules).some((rule) =>
+          /\.atelier-stage|#noctis-hero-viewport/.test(rule.cssText),
+        ),
+      ),
+    ),
+  ).toBe(false);
   await expect(
     page.getByRole("button", { name: "Explore in 3D", exact: true }),
   ).toHaveCount(0);
   await expect(page.locator("#anatomy")).toBeAttached();
   await page.goto("/storefront-lab?experience=1#noctis");
+  await expect(page).toHaveURL(/\/storefront-lab\/experience#noctis$/);
   await expect(
     page.getByRole("button", { name: "Explore in 3D", exact: true }),
   ).toBeVisible();
