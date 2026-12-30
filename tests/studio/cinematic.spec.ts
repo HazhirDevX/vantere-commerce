@@ -88,11 +88,19 @@ test("direct the journey, inspect sources and return from presentation", async (
   }
   for (let i = 0; i < 12; i++) {
     await page.locator("aside button").nth(i).click();
-    await page
-      .locator(".cine-stage img")
-      .evaluateAll((els) =>
-        Promise.all(els.map((el) => (el as HTMLImageElement).decode())),
-      );
+    await expect(page.locator(".cine-stage")).toHaveAttribute(
+      "data-scene",
+      `S${String(i + 1).padStart(2, "0")}`,
+    );
+    const image = page.locator(".cine-stage img").first();
+    await expect
+      .poll(() =>
+        image.evaluate((node: HTMLImageElement) =>
+          Boolean(node.currentSrc && node.complete && node.naturalWidth > 0),
+        ),
+      )
+      .toBe(true);
+    await image.evaluate((node: HTMLImageElement) => node.decode());
   }
   expect(errors).toEqual([]);
 });
