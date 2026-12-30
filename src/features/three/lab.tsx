@@ -685,7 +685,7 @@ export function Lab({
                 hidden
                 type="button"
                 data-part={part.id}
-                aria-label={`Inspect ${part.name.toLowerCase()} on model`}
+                aria-label={`${part.number} · Inspect ${part.name.toLowerCase()} on model`}
                 aria-pressed={selected === part.id}
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={() => inspectPart(part.id)}

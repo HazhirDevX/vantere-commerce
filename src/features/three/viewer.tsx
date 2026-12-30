@@ -25,6 +25,7 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
   Component,
+  memo,
   useEffect,
   useRef,
   useState,
@@ -294,7 +295,13 @@ const groundFragment = `
   }
 `;
 
-function Stage({ settings, camera }: Pick<ViewerProps, "settings" | "camera">) {
+const Stage = memo(function Stage({
+  settings,
+  showGround,
+}: {
+  settings: Settings;
+  showGround: boolean;
+}) {
   const preset = lighting[settings.light];
   const profile = profiles[settings.profile];
   const daylight = settings.light === "Editorial Daylight";
@@ -359,7 +366,7 @@ function Stage({ settings, camera }: Pick<ViewerProps, "settings" | "camera">) {
         color={preset.rim}
         intensity={0.55 * settings.rim}
       />
-      {camera.pitch > -19 && (
+      {showGround && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.00075, 0]}>
           <planeGeometry args={[0.56, 0.56]} />
           <shaderMaterial
@@ -375,7 +382,7 @@ function Stage({ settings, camera }: Pick<ViewerProps, "settings" | "camera">) {
       )}
     </>
   );
-}
+});
 
 // The renderer and scene live outside React. Effects update them through these APIs.
 function configureRenderer(renderer: WebGLRenderer, settings: Settings) {
@@ -588,6 +595,14 @@ function Scene(props: ViewerProps) {
   ]);
 
   useEffect(() => {
+    if (!drawable) return;
+    drawable.assembly.position(progress, spread);
+    if (suspended || progress === 0 || progress === 1)
+      onTransforms?.(drawable.assembly.report());
+    invalidate();
+  }, [drawable, progress, spread, suspended, onTransforms, invalidate]);
+
+  useEffect(() => {
     if (loss > 0)
       gl.getContext().getExtension("WEBGL_lose_context")?.loseContext();
   }, [gl, loss]);
@@ -607,7 +622,6 @@ function Scene(props: ViewerProps) {
         invalidate();
       }
       drawable.root.rotation.set(0, flags.current.angle, 0);
-      drawable.assembly.position(progress, spread);
     }
     const timer = gpu.current;
     if (
@@ -682,7 +696,7 @@ function Scene(props: ViewerProps) {
 
   return (
     <>
-      <Stage settings={settings} camera={camera} />
+      <Stage settings={settings} showGround={camera.pitch > -19} />
       {drawable && <primitive object={drawable.root} dispose={null} />}
     </>
   );
