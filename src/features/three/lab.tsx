@@ -631,6 +631,7 @@ export function Lab({
               hotspots={showAnatomy ? markers : undefined}
               onTransforms={review ? setTransforms : undefined}
               onSlow={embedded ? onSlow : undefined}
+              animatedAssembly={playing && !paused && visible && inView}
               loss={loss}
               spinReset={spinReset}
               onReady={onReady}

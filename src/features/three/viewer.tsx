@@ -57,6 +57,7 @@ type ViewerProps = {
   hotspots?: RefObject<HTMLDivElement | null>;
   onTransforms?: (report: TransformReport) => void;
   onSlow?: () => void;
+  animatedAssembly?: boolean;
   loss?: number;
   spinReset?: number;
   onReady: (stats: RenderStats) => void;
@@ -378,6 +379,7 @@ function Scene(props: ViewerProps) {
     hotspots,
     onTransforms,
     onSlow,
+    animatedAssembly,
     suspended,
     loss = 0,
     spinReset = 0,
@@ -653,12 +655,18 @@ function Scene(props: ViewerProps) {
         stamp.reported = true;
       }
     }
-    if (drawable && onSlow && tick - flags.current.notified > 2300) {
-      const sample = flags.current;
+    const sample = flags.current;
+    if (!turn && !animatedAssembly) {
+      sample.previous = 0;
+      sample.slow = 0;
+    } else if (drawable && onSlow && tick - sample.notified > 2300) {
       const gap = tick - sample.previous;
+      const previous = sample.previous;
       sample.previous = tick;
       sample.slow =
-        gap > 65 && gap < 1100 ? sample.slow + 1 : Math.max(0, sample.slow - 1);
+        previous > 0 && gap > 65
+          ? sample.slow + 1
+          : Math.max(0, sample.slow - 1);
       if (sample.slow >= 5) {
         sample.slow = 0;
         sample.notified = tick;
