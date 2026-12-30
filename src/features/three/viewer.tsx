@@ -13,12 +13,11 @@ import {
   MeshNormalMaterial,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
-  OrthographicCamera,
-  PerspectiveCamera,
+  type OrthographicCamera,
+  type PerspectiveCamera,
   SRGBColorSpace,
   Texture,
   TextureLoader,
-  Vector3,
   type Material,
   type WebGLRenderer,
 } from "three";
@@ -34,6 +33,7 @@ import {
 } from "react";
 import { bindAssembly, type TransformReport } from "./model-motion";
 import { anatomy, type Part } from "./assembly";
+import { cameraPose, createCameraRig, type Cameras } from "./camera-rig";
 import {
   glassStudies,
   lighting,
@@ -244,41 +244,6 @@ function applyMaterials(
   }
 }
 
-function cameraPose(camera: Camera, width: number, height: number) {
-  const aspect = width / Math.max(1, height);
-  const span = (camera.span / 1000 / camera.zoom) * Math.max(1, 0.86 / aspect);
-  const target = new Vector3(
-    (camera.x ?? 0) / 1000,
-    camera.y / 1000,
-    (camera.z ?? 0) / 1000,
-  );
-  const yaw = (camera.yaw * Math.PI) / 180,
-    pitch = (camera.pitch * Math.PI) / 180;
-  const fov = 32;
-  const distance = span / (2 * Math.tan((fov * Math.PI) / 360));
-  const next = camera.orthographic
-    ? new OrthographicCamera(
-        (-span * aspect) / 2,
-        (span * aspect) / 2,
-        span / 2,
-        -span / 2,
-        0.002,
-        3,
-      )
-    : new PerspectiveCamera(fov, aspect, 0.002, 3);
-  next.position
-    .set(
-      Math.sin(yaw) * Math.cos(pitch),
-      Math.sin(pitch),
-      Math.cos(yaw) * Math.cos(pitch),
-    )
-    .multiplyScalar(distance)
-    .add(target);
-  next.lookAt(target);
-  next.updateProjectionMatrix();
-  return next;
-}
-
 const groundFragment = `
   varying vec2 coord;
   uniform vec3 floorColor;
@@ -435,6 +400,7 @@ function Scene(props: ViewerProps) {
     spinReset: 0,
   });
   const cameraRef = useRef<PerspectiveCamera | OrthographicCamera | null>(null);
+  const cameras = useRef<Cameras | null>(null);
   const gpu = useRef<{
     api: WebGL2RenderingContext;
     query: WebGLQuery | null;
@@ -550,7 +516,14 @@ function Scene(props: ViewerProps) {
   }, [drawable, gl, invalidate, settings, selected]);
 
   useEffect(() => {
-    cameraRef.current = cameraPose(camera, size.width, size.height);
+    // Three.js associates transmission render targets with camera IDs.
+    cameras.current ??= createCameraRig();
+    cameraRef.current = cameraPose(
+      camera,
+      size.width,
+      size.height,
+      cameras.current,
+    );
     invalidate();
   }, [camera, size.width, size.height, invalidate]);
 

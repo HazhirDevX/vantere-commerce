@@ -8,6 +8,7 @@ import {
   mixCamera,
   separation,
 } from "@/features/three/assembly";
+import { cameraPose, createCameraRig } from "@/features/three/camera-rig";
 import { cameraFor } from "@/features/three/config";
 import { bindAssembly } from "@/features/three/model-motion";
 
@@ -92,5 +93,23 @@ describe("reversible NOCTIS assembly", () => {
     expect(inspectionCamera("Cap_Outer", 1, 1).y).toBeGreaterThan(150);
     expect(inspectionCamera("Collar_Metal", 1, 1).x).toBeCloseTo(35);
     expect(Object.values(cameraStudies)).toHaveLength(3);
+  });
+  it("keeps one camera identity per projection through repeated moves and resizes", () => {
+    const rig = createCameraRig();
+    const start = cameraFor("Three-quarter");
+    for (let i = 0; i < 20; i++) {
+      expect(
+        cameraPose({ ...start, yaw: i * 18 }, 1440 - i * 10, 900, rig),
+      ).toBe(rig.perspective);
+      expect(
+        cameraPose(
+          { ...cameraFor("Front"), zoom: 1 + i * 0.05 },
+          1440 - i * 10,
+          900,
+          rig,
+        ),
+      ).toBe(rig.orthographic);
+    }
+    expect(rig.perspective.id).not.toBe(rig.orthographic.id);
   });
 });
