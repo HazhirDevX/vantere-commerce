@@ -2,7 +2,7 @@
 
 ## Phase 3.9 — Cinematic homepage verification
 
-Moved the focused skip link below the adaptive header so it does not obscure navigation targets. Added a geometry assertion to the three-engine storefront check. Recorded responsive, catalog, accessibility, asset and performance review evidence in the Phase 3.9 delivery.
+Moved the focused skip link below the adaptive header and kept the masked wordmark distinct from its surface in forced colors. Added three-engine assertions for the skip link geometry and the forced-color wordmark. Recorded responsive, catalog, accessibility, asset and performance review evidence in the Phase 3.9 delivery.
 
 ## Phase 3.7 — The Gift, Collection Finale and Maison
 
