@@ -21,6 +21,13 @@ const config: NextConfig = {
     "js",
   ],
   devIndicators: false,
+  outputFileTracingIncludes: {
+    "/cinematic-lab/media/**": [
+      "./docs/cinematic/media/**/*.webp",
+      "./docs/products/photography/**/*.webp",
+    ],
+    "/product-lab/media/**": ["./docs/products/photography/**/*.webp"],
+  },
   async headers() {
     return [
       {
