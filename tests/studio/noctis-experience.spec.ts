@@ -1,5 +1,4 @@
 import { chromium, expect, test } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
 
 test("the 3D storefront is opt-in and preserves native anatomy links", async ({
   page,
@@ -116,14 +115,15 @@ test("one real Chromium canvas follows the scroll journey and reassembles exactl
     const review = page.locator(".atelier-animation-review");
     await review.locator("summary").first().click();
     await expect(page.getByLabel("Assembly progress")).toHaveValue("1");
-    const marker = page.locator(".atelier-hotspots button:visible").first();
-    await marker.scrollIntoViewIfNeeded();
-    await expect(marker).toBeVisible();
-    const scan = await new AxeBuilder({ page })
-      .include(".atelier-hotspots")
-      .withRules(["label-content-name-mismatch"])
-      .analyze();
-    expect(scan.violations).toEqual([]);
+    await page.locator(".atelier-stage").scrollIntoViewIfNeeded();
+    const markers = page.locator(".atelier-hotspots button:visible");
+    await expect(markers.first()).toBeVisible();
+    for (const marker of await markers.all()) {
+      const number = (await marker.innerText()).trim();
+      await expect(marker).toHaveAccessibleName(
+        new RegExp(`^${number} · Inspect `),
+      );
+    }
     await page.getByRole("button", { name: "Collapse", exact: true }).click();
     await expect(page.getByLabel("Assembly progress")).toHaveValue("0");
     await review.getByText("Original and current component transforms").click();
