@@ -20,6 +20,8 @@ pnpm dev
 
 Open http://localhost:3000. No credentials are required. Copy .env.example to .env.local only for overrides. NEXT_PUBLIC_APP_URL changes the absolute metadata origin. Leave future service fields empty.
 
+The private Phase 4.1 NOCTIS lab is available at `/3d-lab` under the development server. Add `?review=1` for the material, lighting, geometry and performance controls. The lab starts with the approved photograph and activates WebGL only on request. See the [model and lab review](docs/3d/PHASE_4_1_REVIEW.md) for regeneration and testing.
+
 ## Commands
 
 | pnpm script                       | Purpose                                            |

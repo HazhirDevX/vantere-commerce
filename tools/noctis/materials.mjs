@@ -53,14 +53,14 @@ export const materials = [
       metallicFactor: 0,
     },
   }),
-  make("AmberLiquid", "#511e08", 0.26, 0, {
+  make("AmberLiquid", "#36180b", 0.26, 0, {
     KHR_materials_ior: { ior: 1.36 },
     KHR_materials_clearcoat: {
       clearcoatFactor: 0.8,
       clearcoatRoughnessFactor: 0.07,
     },
   }),
-  make("BlackBrass", "#55514d", 0.33, 0.76, {
+  make("BlackBrass", "#2f2b27", 0.29, 0.82, {
     KHR_materials_anisotropy: {
       anisotropyStrength: 0.58,
       anisotropyRotation: Math.PI / 2,

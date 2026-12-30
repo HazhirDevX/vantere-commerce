@@ -68,14 +68,12 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 
 ### Phase 4 — Advanced 3D and Motion Experience
 
-- **Status** Planned
-- **Scope and features** Original 3D perfume bottles, realistic materials, glass rendering, lighting, reflections, GSAP animations, camera movement, interactive product viewer and mobile optimization.
-- **Objective** Explore a bottle from every angle
-- **Dependencies** 2–3
-- **Technical requirements** Lazy Three.js, Fiber, Drei and GSAP ScrollTrigger
-- **Deliverables** Viewer with static fallback
-- **Acceptance** Fallback works without WebGL
-- **Tests** GPU memory, touch, frame time and motion preference
+| Phase | Name             | Status and scope                                                                                                                                                                                                             |
+| ----- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4.1   | The Architecture | Implemented in the private lab. Original NOCTIS model, three glass studies, three light sets, keyboard and touch inspection, opt-in renderer and photographic fallback. See [Phase 4.1 review](docs/3d/PHASE_4_1_REVIEW.md). |
+| 4.2   | The Experience   | Planned. Detailed inspection, exploded anatomy, GSAP ScrollTrigger sequences and cinematic homepage integration.                                                                                                             |
+| 4.3   | The Universe     | Planned. Eleven additional fragrance models, collection environments and interactive gallery.                                                                                                                                |
+| 4.4   | The Refinement   | Planned. GPU and asset optimization, physical-device coverage, accessibility and final integration checks.                                                                                                                   |
 
 ## MILESTONE 2 — E-COMMERCE AND BACKEND
 

@@ -44,6 +44,7 @@ function Range({
       {label}
       <input
         type="range"
+        aria-label={label}
         min={min}
         max={max}
         step={step}
@@ -140,6 +141,7 @@ export function Inspector({
           <label className="atelier-select">
             Surface view
             <select
+              aria-label="Surface view"
               value={settings.mode}
               onChange={(e) => set("mode", e.target.value as Mode)}
             >
@@ -175,6 +177,7 @@ export function Inspector({
           <label className="atelier-select">
             Isolate component
             <select
+              aria-label="Isolate component"
               value={settings.isolation}
               onChange={(e) => set("isolation", e.target.value)}
             >
@@ -198,6 +201,7 @@ export function Inspector({
           <label className="atelier-select">
             Glass study
             <select
+              aria-label="Glass study"
               value={settings.glass}
               onChange={(e) =>
                 update((s) => ({
@@ -315,7 +319,19 @@ export function Inspector({
               </div>
               <div>
                 <dt>Frame interval</dt>
-                <dd>{stats.intervalMs.toFixed(1)} ms</dd>
+                <dd>
+                  {stats.intervalMs
+                    ? `${stats.intervalMs.toFixed(1)} ms`
+                    : "On demand"}
+                </dd>
+              </div>
+              <div>
+                <dt>GPU draw timer</dt>
+                <dd>
+                  {stats.gpuMs === null
+                    ? "Unavailable / pending"
+                    : `${stats.gpuMs.toFixed(2)} ms`}
+                </dd>
               </div>
               <div>
                 <dt>First model frame</dt>

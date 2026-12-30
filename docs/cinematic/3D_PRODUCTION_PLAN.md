@@ -1,5 +1,7 @@
 # Phase 4 production study
 
+The [Phase 4.1 NOCTIS review](../3d/PHASE_4_1_REVIEW.md) describes the implemented model and private renderer. The [roadmap](../../ROADMAP.md#phase-4--advanced-3d-and-motion-experience) tracks later animation, collection and integration work. The tables below are production study references.
+
 Use [Concept A](../products/BOTTLE_DESIGN.md) and its size table. Model the 100 ml Architectural Monolith at 80 × 42 × 116 mm. Raise the shoulder from 71 to 84. Keep a clean rear face. Work in mm and export in metres with transforms applied.
 
 ```

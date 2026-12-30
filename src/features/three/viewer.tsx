@@ -264,7 +264,7 @@ function Stage({ settings, camera }: Pick<ViewerProps, "settings" | "camera">) {
     <>
       <color attach="background" args={[preset.background]} />
       <Environment
-        key={settings.light + settings.profile}
+        key={`${settings.light}-${settings.profile}-${settings.key}-${settings.fill}-${settings.rim}`}
         resolution={profile.environment}
         frames={1}
         environmentIntensity={settings.intensity}
@@ -339,6 +339,21 @@ function Stage({ settings, camera }: Pick<ViewerProps, "settings" | "camera">) {
   );
 }
 
+// The renderer and scene live outside React. Effects update them through these APIs.
+function configureRenderer(renderer: WebGLRenderer, settings: Settings) {
+  renderer.toneMappingExposure = settings.exposure;
+  renderer.transmissionResolutionScale =
+    profiles[settings.profile].transmission || 0.25;
+}
+
+function listenForShaderErrors(renderer: WebGLRenderer, listener: () => void) {
+  const previous = renderer.debug.onShaderError;
+  renderer.debug.onShaderError = listener;
+  return () => {
+    renderer.debug.onShaderError = previous;
+  };
+}
+
 function Scene(props: ViewerProps) {
   const { settings, camera, turn, inspect, onReady, onFailure } = props;
   const { gl, scene, size, invalidate } = useThree();
@@ -349,6 +364,24 @@ function Scene(props: ViewerProps) {
   } | null>(null);
   const flags = useRef({ angle: 0, frame: 0, reported: false, last: 0 });
   const cameraRef = useRef<PerspectiveCamera | OrthographicCamera | null>(null);
+  const gpu = useRef<{
+    api: WebGL2RenderingContext;
+    query: WebGLQuery | null;
+    ms: number | null;
+    extension: { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number };
+  } | null>(null);
+
+  useEffect(() => {
+    if (!inspect) return;
+    const api = gl.getContext();
+    if (!(api instanceof WebGL2RenderingContext)) return;
+    const extension = api.getExtension("EXT_disjoint_timer_query_webgl2");
+    if (extension) gpu.current = { api, query: null, ms: null, extension };
+    return () => {
+      if (gpu.current?.query) api.deleteQuery(gpu.current.query);
+      gpu.current = null;
+    };
+  }, [gl, inspect]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -415,13 +448,14 @@ function Scene(props: ViewerProps) {
       );
     };
     gl.domElement.addEventListener("webglcontextlost", handleLost);
-    gl.debug.onShaderError = () =>
+    const stopListening = listenForShaderErrors(gl, () =>
       onFailure(
         "A graphics shader did not compile. The original photograph is available.",
-      );
+      ),
+    );
     return () => {
       gl.domElement.removeEventListener("webglcontextlost", handleLost);
-      gl.debug.onShaderError = null;
+      stopListening();
     };
   }, [gl, onFailure]);
 
@@ -433,9 +467,7 @@ function Scene(props: ViewerProps) {
         materialSet.current.clay,
         materialSet.current.normal,
       );
-    gl.toneMappingExposure = settings.exposure;
-    gl.transmissionResolutionScale =
-      profiles[settings.profile].transmission || 0.25;
+    configureRenderer(gl, settings);
     invalidate();
   }, [drawable, gl, invalidate, settings]);
 
@@ -481,9 +513,30 @@ function Scene(props: ViewerProps) {
         flags.current.angle += Math.min(0.055, delta) * 0.76;
         invalidate();
       } else flags.current.angle = 0;
-      drawable.root.rotation.y = flags.current.angle;
+      drawable.root.rotation.set(0, flags.current.angle, 0);
     }
+    const timer = gpu.current;
+    if (
+      timer?.query &&
+      timer.api.getQueryParameter(timer.query, timer.api.QUERY_RESULT_AVAILABLE)
+    ) {
+      const api = timer.api;
+      if (!api.getParameter(timer.extension.GPU_DISJOINT_EXT)) {
+        timer.ms =
+          Number(api.getQueryParameter(timer.query, api.QUERY_RESULT)) / 1e6;
+      }
+      api.deleteQuery(timer.query);
+      timer.query = null;
+    }
+    const query =
+      timer && !timer.query && drawable ? timer.api.createQuery() : null;
+    if (timer && query)
+      timer.api.beginQuery(timer.extension.TIME_ELAPSED_EXT, query);
     gl.render(scene, active);
+    if (timer && query) {
+      timer.api.endQuery(timer.extension.TIME_ELAPSED_EXT);
+      timer.query = query;
+    }
     if (drawable && (!flags.current.reported || inspect)) {
       const info = gl.info,
         now = performance.now();
@@ -500,7 +553,8 @@ function Scene(props: ViewerProps) {
           height: gl.domElement.height,
           dpr: gl.getPixelRatio(),
           frameMs: now - tick,
-          intervalMs: delta * 1000,
+          intervalMs: turn ? delta * 1000 : 0,
+          gpuMs: timer?.ms ?? null,
           loadMs: drawable.loadMs,
           firstFrameMs: stamp.frame,
         });

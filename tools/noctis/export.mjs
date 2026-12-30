@@ -1,7 +1,9 @@
+import { Buffer } from "node:buffer";
+import console from "node:console";
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, URL } from "node:url";
 import { validateBytes } from "gltf-validator";
 import { buildNoctis } from "./geometry.mjs";
 import { materials } from "./materials.mjs";
@@ -53,6 +55,30 @@ function encodeGlb(json, buffers) {
 
 await mkdir(output, { recursive: true });
 const png = await makeTransfer();
+// Fine horizontal brush marks are generated, not sampled from photography.
+const strokes = Buffer.alloc(8 * 256 * 3);
+for (let y = 0; y < 256; y++) {
+  const slope =
+    0.24 * Math.sin(y * 1.78) +
+    0.17 * Math.sin(y * 3.37) +
+    0.045 * Math.sin(y * 0.29);
+  for (let x = 0; x < 8; x++) {
+    const at = (y * 8 + x) * 3;
+    strokes[at] = 128;
+    strokes[at + 1] = Math.round(127.5 * (1 + slope));
+    strokes[at + 2] = Math.round(127.5 * (1 + Math.sqrt(1 - slope * slope)));
+  }
+}
+const brush = await sharp(strokes, {
+  raw: { width: 8, height: 256, channels: 3 },
+})
+  .png()
+  .toBuffer();
+await writeFile(join(output, "cap-directional-normal.png"), brush);
+materials.find((material) => material.name === "BlackBrass").normalTexture = {
+  index: 1,
+  scale: 0.32,
+};
 const parts = buildNoctis();
 const buffers = [];
 let offset = 0;
@@ -80,7 +106,7 @@ const doc = {
   bufferViews: [],
   meshes: [],
   materials,
-  textures: [{ source: 0 }],
+  textures: [{ source: 0 }, { source: 1 }],
   images: [],
   extensionsUsed: [
     ...new Set(materials.flatMap((m) => Object.keys(m.extensions ?? {}))),
@@ -111,7 +137,7 @@ function accessor(array, itemSize, target, min, max) {
     ),
     componentType: array instanceof Float32Array ? 5126 : 5123,
     count: array.length / itemSize,
-    type: ["", "SCALAR", "VEC2", "VEC3"][itemSize],
+    type: ["", "SCALAR", "VEC2", "VEC3", "VEC4"][itemSize],
     ...(min && max ? { min, max } : {}),
   });
   return index;
@@ -131,6 +157,8 @@ for (const part of parts) {
   };
   if (mesh.attributes.uv)
     attrs.TEXCOORD_0 = accessor(mesh.attributes.uv.array, 2, 34962);
+  if (mesh.attributes.tangent)
+    attrs.TANGENT = accessor(mesh.attributes.tangent.array, 4, 34962);
   const indices = accessor(Uint16Array.from(mesh.index.array), 1, 34963);
   const material = materials.findIndex((x) => x.name === part.material);
   if (material < 0) throw new Error("Unknown material: " + part.material);
@@ -160,6 +188,11 @@ doc.images.push({
   mimeType: "image/png",
   bufferView: view(png),
 });
+doc.images.push({
+  name: "Satin brass directional normal",
+  mimeType: "image/png",
+  bufferView: view(brush),
+});
 doc.buffers = [{ byteLength: offset }];
 const file = encodeGlb(doc, buffers);
 const validation = await validateBytes(new Uint8Array(file), {
@@ -169,7 +202,7 @@ const results = {
   bytes: file.length,
   triangles,
   meshes: doc.meshes.length,
-  textureBytes: png.length,
+  textureBytes: png.length + brush.length,
   issues: validation.issues,
 };
 for (const issue of validation.issues.messages)

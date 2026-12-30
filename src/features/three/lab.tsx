@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import {
   useCallback,
   useEffect,
@@ -25,7 +24,7 @@ import {
 } from "./config";
 import { Inspector } from "./inspector";
 
-const Viewer = dynamic(() => import("./viewer"), { ssr: false });
+type ViewerComponent = typeof import("./viewer").default;
 
 function capability() {
   const context = document
@@ -52,6 +51,7 @@ const zoomTo = (zoom: number) =>
 const clampPitch = (value: number) => Math.max(-89.9, Math.min(89.9, value));
 
 export function Lab({ review }: { review: boolean }) {
+  const [Viewer, setViewer] = useState<ViewerComponent | null>(null);
   const [settings, setSettings] = useState(defaultSettings);
   const [active, setActive] = useState(false);
   const [status, setStatus] = useState("Photograph ready.");
@@ -71,6 +71,7 @@ export function Lab({ review }: { review: boolean }) {
   const frame = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const capabilities = useRef<ReturnType<typeof capability>>(null);
+  const loadId = useRef(0);
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -79,8 +80,11 @@ export function Lab({ review }: { review: boolean }) {
       setReduced(media.matches);
       if (media.matches) setTurn(false);
     };
-    motion();
-    visibility();
+    const initial = requestAnimationFrame(() => {
+      motion();
+      visibility();
+      if (frame.current) frame.current.dataset.hydrated = "true";
+    });
     document.addEventListener("visibilitychange", visibility);
     media.addEventListener("change", motion);
     const observer = new IntersectionObserver(([entry]) =>
@@ -88,6 +92,7 @@ export function Lab({ review }: { review: boolean }) {
     );
     if (frame.current) observer.observe(frame.current);
     return () => {
+      cancelAnimationFrame(initial);
       observer.disconnect();
       document.removeEventListener("visibilitychange", visibility);
       media.removeEventListener("change", motion);
@@ -97,6 +102,7 @@ export function Lab({ review }: { review: boolean }) {
   useEffect(() => {
     if (!active || ready) return;
     const timer = window.setTimeout(() => {
+      loadId.current++;
       setFailure(true);
       setActive(false);
       setStatus(
@@ -112,6 +118,7 @@ export function Lab({ review }: { review: boolean }) {
     setStatus("3D model ready.");
   }, []);
   const onFailure = useCallback((message: string) => {
+    loadId.current++;
     setReady(false);
     setActive(false);
     setTurn(false);
@@ -136,6 +143,20 @@ export function Lab({ review }: { review: boolean }) {
       setStats(null);
       setActive(true);
       setStatus("Loading the NOCTIS 3D model.");
+      if (!Viewer) {
+        const current = ++loadId.current;
+        void import("./viewer").then(
+          ({ default: Component }) => {
+            if (loadId.current === current) setViewer(() => Component);
+          },
+          () => {
+            if (loadId.current === current)
+              onFailure(
+                "The 3D engine could not load. The original photograph is available.",
+              );
+          },
+        );
+      }
     } catch {
       onFailure(
         "Graphics initialization failed. The original photograph is available.",
@@ -144,6 +165,7 @@ export function Lab({ review }: { review: boolean }) {
   }
 
   function photo() {
+    loadId.current++;
     setActive(false);
     setReady(false);
     setTurn(false);
@@ -254,7 +276,7 @@ export function Lab({ review }: { review: boolean }) {
                 />
               </figure>
             )}
-            {active && (
+            {active && Viewer && (
               <div className="atelier-canvas" data-ready={ready}>
                 <Viewer
                   settings={settings}
@@ -326,6 +348,7 @@ export function Lab({ review }: { review: boolean }) {
             <label className="atelier-select">
               Inspection angle
               <select
+                aria-label="Inspection angle"
                 value={view}
                 disabled={!active}
                 onChange={(e) => select(e.target.value as View)}
@@ -338,6 +361,7 @@ export function Lab({ review }: { review: boolean }) {
             <label className="atelier-select">
               Studio lighting
               <select
+                aria-label="Studio lighting"
                 value={settings.light}
                 disabled={!active}
                 onChange={(e) =>
@@ -355,6 +379,7 @@ export function Lab({ review }: { review: boolean }) {
             <label className="atelier-select">
               Render quality
               <select
+                aria-label="Render quality"
                 value={active ? settings.profile : "Static"}
                 onChange={(e) => {
                   const key = e.target.value;

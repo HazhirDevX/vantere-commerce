@@ -1,4 +1,10 @@
-import { BufferAttribute, BufferGeometry, ShapeUtils, Vector2 } from "three";
+import {
+  BufferAttribute,
+  BufferGeometry,
+  ShapeUtils,
+  Vector2,
+  Vector3,
+} from "three";
 
 const mm = 0.001;
 const fractions = [0, 0.055, 0.5, 0.945];
@@ -95,6 +101,38 @@ function turned(profile) {
   );
 }
 
+// A skew projection gives the brushed cap tangents on every face, including
+// its top and short sides. No face is parallel to both UV axes.
+function brushed(shape) {
+  const positions = shape.getAttribute("position");
+  const normals = shape.getAttribute("normal");
+  const uv = new Float32Array(positions.count * 2);
+  const tangents = new Float32Array(positions.count * 4);
+  const axisU = new Vector3(1, 0, 0.31),
+    axisV = new Vector3(0, 1, 0.49);
+  const normal = new Vector3(),
+    tangent = new Vector3(),
+    bitangent = new Vector3();
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i),
+      y = positions.getY(i),
+      z = positions.getZ(i);
+    uv[i * 2] = (x + 0.31 * z) / 0.05 + 0.5;
+    uv[i * 2 + 1] = (y + 0.49 * z) / 0.042 + 0.2;
+    normal.fromBufferAttribute(normals, i);
+    tangent.crossVectors(axisV, normal).normalize();
+    if (tangent.dot(axisU) < 0) tangent.negate();
+    bitangent.crossVectors(normal, tangent);
+    tangents.set(
+      [tangent.x, tangent.y, tangent.z, bitangent.dot(axisV) < 0 ? -1 : 1],
+      i * 4,
+    );
+  }
+  shape.setAttribute("uv", new BufferAttribute(uv, 2));
+  shape.setAttribute("tangent", new BufferAttribute(tangents, 4));
+  return shape;
+}
+
 function transfer() {
   return geometry(
     [
@@ -183,6 +221,32 @@ function mark(polygons, width, viewWidth, y, underside = false) {
   return geometry(pts, triangles);
 }
 
+function crownRoof(outer) {
+  const holes = cutV.map((path) =>
+    path.map(([x, z]) => new Vector2((x - 50) * 0.12, (z - 48) * 0.12)),
+  );
+  const perimeter = outer.map(([x, , z]) => new Vector2(x, z));
+  const faces = ShapeUtils.triangulateShape(perimeter, holes);
+  const points = [...perimeter, ...holes.flat()].map(({ x, y }) => [x, 27, y]);
+  const indices = faces.flatMap(([a, b, c]) => {
+    const p = points[a],
+      q = points[b],
+      r = points[c];
+    const y = (q[2] - p[2]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[2] - p[2]);
+    return y > 0 ? [a, b, c] : [a, c, b];
+  });
+  const grooves = holes.map((path) => {
+    const winding = ShapeUtils.isClockWise(path) ? path : [...path].reverse();
+    return loft(
+      [27, 26.68].map((y) => winding.map(({ x, y: z }) => [x, y, z])),
+    );
+  });
+  const plate = geometry(points, indices);
+  const normals = plate.getAttribute("normal");
+  for (let i = 0; i < normals.count; i++) normals.setXYZ(i, 0, 1, 0);
+  return { plate, grooves };
+}
+
 export function buildNoctis() {
   const shoulder = ring(84, 55.4, 17.4, 3.0);
   const barrel = [
@@ -218,13 +282,14 @@ export function buildNoctis() {
     ring(26.5, 35.8, 22, 0.48),
     ring(27, 34.9, 21.1, 0.43),
   ];
-  const capShell = loft(cap, { top: true });
+  const capShell = loft(cap);
+  const roof = crownRoof(cap.at(-1));
   const rows = [];
   function add(name, material, mesh, parent = null, pivot = [0, 0, 0]) {
     rows.push({
       name,
       material,
-      mesh,
+      mesh: material === "BlackBrass" ? brushed(mesh) : mesh,
       parent,
       pivot: pivot.map((x) => x * mm),
     });
@@ -325,6 +390,10 @@ export function buildNoctis() {
   nozzle.translate(0, 0.097, 0.0079);
   add("Nozzle", "Engraving", nozzle, "Atomizer");
   add("SignatureCap", "BlackBrass", capShell, null, capPivot);
+  add("CrownFace", "BlackBrass", roof.plate, "SignatureCap");
+  roof.grooves.forEach((groove, index) =>
+    add("CrownCutWall" + (index + 1), "BlackBrass", groove, "SignatureCap"),
+  );
   add(
     "CapUnderside",
     "BlackBrass",
@@ -370,7 +439,7 @@ export function buildNoctis() {
   add(
     "CrownMonogram",
     "Engraving",
-    mark(cutV, 12, 100, 27.006),
+    mark(cutV, 12, 100, 26.681),
     "SignatureCap",
   );
   add("FragranceVolume", "AmberLiquid", loft(liquid, { bottom: true }));

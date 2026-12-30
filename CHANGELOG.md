@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 4.1 — The Architecture
+
+Added the private NOCTIS atelier, an editable 100 ml model, optical glass and liquid studies, three lighting presets and an on-demand WebGL viewer with photographic fallback. Added geometry, export, browser and production-isolation tests.
+
 ## Phase 3.9 — Cinematic homepage verification
 
 Moved the focused skip link below the adaptive header and kept the masked wordmark distinct from its surface in forced colors. Added three-engine assertions for the skip link geometry and the forced-color wordmark. Recorded responsive, catalog, accessibility, asset and performance review evidence in the Phase 3.9 delivery.

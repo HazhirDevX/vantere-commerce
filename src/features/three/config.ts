@@ -154,6 +154,7 @@ export type RenderStats = {
   dpr: number;
   frameMs: number;
   intervalMs: number;
+  gpuMs: number | null;
   loadMs: number;
   firstFrameMs: number;
 };
