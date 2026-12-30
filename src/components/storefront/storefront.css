@@ -45,15 +45,16 @@ html:has(#store-menu[open]) {
 }
 .store .sf-skip {
   position: fixed;
-  inset: 1rem auto auto 1rem;
-  transform: translateY(-200%);
+  inset: calc(var(--bar) + env(safe-area-inset-top) + 0.5rem) auto auto
+    max(1rem, env(safe-area-inset-left));
+  clip-path: inset(50%);
   background: var(--ink);
   color: var(--ivory);
   padding-inline: 1rem;
   z-index: var(--z-dialog);
 }
 .store .sf-skip:focus {
-  transform: none;
+  clip-path: none;
 }
 .sf-label,
 .sf-action {

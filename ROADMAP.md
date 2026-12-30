@@ -57,7 +57,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 - **3.6** The Ingredients · Available in the development studio
 - **3.7** The Gift, Collection Finale and Maison · Available in the development studio
 - **3.8** Cinematic motion and interactive transitions · Implemented privately; five-run Lighthouse gate met (median Performance 95, LCP 2,168 ms, TBT 112 ms, CLS 0); GitHub Quality passed on the recovery commit
-- **Pending** 3.9 final homepage verification and owner review
+- **3.9** Final cinematic homepage verification · Engineering evidence in the [Phase 3.9 review](docs/storefront/PHASE_3_9_REVIEW.md); physical devices, assistive technology and creative approval remain owner review items
 - **Scope and features** Premium editorial homepage, interactive storytelling, responsive navigation, featured collections and brand presentation.
 - **Objective** Introduce the collection through storytelling
 - **Dependencies** 1–2

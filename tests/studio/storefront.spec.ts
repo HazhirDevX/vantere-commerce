@@ -34,6 +34,13 @@ test("semantic shell, keyboard entry and collection disclosure", async ({
   await expect(page.getByRole("link", { name: "VANTÈRE home" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByText("Skip to content")).toBeFocused();
+  const skipTop = await page
+    .getByText("Skip to content")
+    .evaluate((link) => link.getBoundingClientRect().top);
+  const headerBottom = await page
+    .locator("header")
+    .evaluate((header) => header.getBoundingClientRect().bottom);
+  expect(skipTop).toBeGreaterThan(headerBottom);
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
   await audit(page);

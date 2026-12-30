@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3.9 — Cinematic homepage verification
+
+Moved the focused skip link below the adaptive header so it does not obscure navigation targets. Added a geometry assertion to the three-engine storefront check. Recorded responsive, catalog, accessibility, asset and performance review evidence in the Phase 3.9 delivery.
+
 ## Phase 3.7 — The Gift, Collection Finale and Maison
 
 Added the presentation case viewer, responsive collection finale and editorial footer. Preserved the flagship fragment and assigned the anatomy introduction its own destination.
