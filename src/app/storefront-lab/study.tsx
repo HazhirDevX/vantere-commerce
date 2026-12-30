@@ -12,6 +12,7 @@ import { scenes } from "@/features/cinematic/scenes";
 import { byId } from "@/features/cinematic/registry";
 import { Inspector } from "./inspector";
 import { getMotionReviewStudies } from "@/features/cinematic/motion-review";
+import type { ReactNode } from "react";
 import "./study.css";
 
 const base = "/cinematic-lab/media/";
@@ -28,14 +29,17 @@ const entries = groups.map(({ collection, scene, products }) => {
     alt: image.alt,
   };
 });
-export async function Study({
+export function Study({
   review,
-  experience = false,
+  stage,
+  action,
+  anatomy,
 }: {
   review: boolean;
-  experience?: boolean;
+  stage?: ReactNode;
+  action?: ReactNode;
+  anatomy?: ReactNode;
 }) {
-  const entry = experience ? await import("./noctis-experience") : null;
   return (
     <StorefrontShell
       nav={{ ...destinations, entries }}
@@ -53,13 +57,10 @@ export async function Study({
         base={base}
         collection={destinations.collections.href}
         discovery="#anatomy"
-        stage={entry && <entry.HeroStage />}
-        action={entry && <entry.HeroEntry />}
+        stage={stage}
+        action={action}
       />
-      <AnatomySection
-        base={base}
-        experience={entry && <entry.AnatomyExperience review={review} />}
-      />
+      <AnatomySection base={base} experience={anatomy} />
       <Collections base={base} />
       <Discovery base={base} review={review} />
       <Ingredients base={base} review={review} />

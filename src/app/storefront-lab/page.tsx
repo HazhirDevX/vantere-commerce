@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
@@ -15,12 +15,10 @@ export default async function Review({
     process.env.VERCEL_GIT_COMMIT_REF !== "phase-4.2-experience-owner-preview"
   )
     notFound();
-  const { Study } = await import("./study");
   const query = await searchParams;
-  return (
-    <Study
-      review={query.review === "1"}
-      experience={query.experience === "1"}
-    />
-  );
+  const review = query.review === "1";
+  if (query.experience === "1")
+    redirect(`/storefront-lab/experience${review ? "?review=1" : ""}`);
+  const { Study } = await import("./study");
+  return <Study review={review} />;
 }

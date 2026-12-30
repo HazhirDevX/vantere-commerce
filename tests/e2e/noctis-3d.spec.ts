@@ -9,6 +9,7 @@ test("public 3D lab and its asset route are excluded from the release", async ({
     "/3d-lab?review=1",
     "/3d-lab/media/noctis-monolith.glb",
     "/3d-lab/media/orthographic.svg",
+    "/storefront-lab/experience?review=1",
   ])
     expect((await request.get(route)).status(), route).toBe(404);
   const inappropriate: string[] = [];
