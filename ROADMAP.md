@@ -73,7 +73,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 | 4.1   | The Architecture | Implemented in the private lab. Original NOCTIS model, three glass studies, three light sets, keyboard and touch inspection, opt-in renderer and photographic fallback. See [Phase 4.1 review](docs/3d/PHASE_4_1_REVIEW.md). |
 | 4.2   | The Experience   | Implemented for private review. Advanced inspection, reversible anatomy, camera studies and opt-in GSAP ScrollTrigger integration. See [Phase 4.2 review](docs/3d/PHASE_4_2_REVIEW.md).                                      |
 | 4.3   | The Universe     | Implemented for private review. Twelve fragrance models, four collection environments, three NOCTIS ingredient layers and mechanical gift presentation. See the [Phase 4.3 review](docs/3d/PHASE_4_3_REVIEW.md).             |
-| 4.4   | The Refinement   | Planned. GPU and asset optimization, physical-device coverage, accessibility and final integration checks.                                                                                                                   |
+| 4.4   | The Refinement   | Implemented for engineering and owner review. Adaptive rendering, page lifecycle, optimized scenes and production isolation. See the [Phase 4.4 review](docs/3d/PHASE_4_4_REVIEW.md).                                        |
 
 ## MILESTONE 2 — E-COMMERCE AND BACKEND
 

@@ -1,10 +1,17 @@
 import models from "../../../docs/3d/universe/models.json";
+import optimizedScenes from "../../../docs/3d/universe/runtime.json";
 import scenes from "../../../docs/3d/universe/scenes.json";
 
 export const modelManifest = models;
 export const sceneManifest = scenes;
+export const runtimeScenes = optimizedScenes;
 export const modelBySlug = new Map(models.map((entry) => [entry.slug, entry]));
 export const mediaBase = "/3d-lab/universe/media/";
+export function sceneSource(slug: string) {
+  return (
+    mediaBase + runtimeScenes.find((scene) => scene.slug === slug)!.filename
+  );
+}
 export const approvedModel = "/3d-lab/media/noctis-monolith.glb";
 export const modelSource = (slug: string) => {
   const model = modelBySlug.get(slug);
@@ -63,6 +70,9 @@ export type Perspective =
   | "cap"
   | "branding"
   | "detail"
+  | "left"
+  | "collar"
+  | "shoulder"
   | "side"
   | "overhead";
 export const perspectives: { id: Perspective; label: string }[] = [
@@ -72,7 +82,10 @@ export const perspectives: { id: Perspective; label: string }[] = [
   { id: "cap", label: "Cap macro" },
   { id: "branding", label: "Branding macro" },
   { id: "detail", label: "Product detail" },
-  { id: "side", label: "Side" },
+  { id: "left", label: "Left side" },
+  { id: "side", label: "Right side" },
+  { id: "collar", label: "Collar macro" },
+  { id: "shoulder", label: "Shoulder macro" },
   { id: "overhead", label: "Overhead" },
 ];
 export type Quality = "static" | "low" | "balanced" | "high";
@@ -96,6 +109,16 @@ export type Diagnostics = {
   ms: number;
   renderMs: number;
   fps: number | null;
+  pacing?: {
+    samples: number;
+    median: number;
+    p95: number;
+    p99: number;
+    longFrames: number;
+  };
+  firstFrameMs: number;
+  programs: number;
+  dpr: number;
   renderer: string;
   resolution: string;
   nodes: string[];

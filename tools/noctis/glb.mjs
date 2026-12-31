@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
 
-function encodeGlb(json, buffers) {
+export function encodeGlb(json, buffers) {
   const data = Buffer.from(JSON.stringify(json), "utf8");
   const aligned = (data.length + 3) & ~3;
   const body = Buffer.concat(buffers);

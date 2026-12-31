@@ -6,6 +6,7 @@ import {
   approvedModel,
   environments,
   mediaBase,
+  sceneSource,
   modelBySlug,
   modelSource,
   type EnvironmentId,
@@ -166,10 +167,7 @@ export function IngredientsStudy({
   const [selected, setSelected] = useState("");
   const layer = layers.find((item) => item.id === id)!;
   const note = layer.notes.find((item) => item.id === selected);
-  const assets = useMemo(
-    () => [{ path: mediaBase + "noctis-" + id + ".glb" }],
-    [id],
-  );
+  const assets = useMemo(() => [{ path: sceneSource("noctis-" + id) }], [id]);
   return (
     <div id="universe-ingredients" className="universe-experience">
       <div
@@ -246,7 +244,7 @@ export function IngredientsStudy({
 }
 
 const giftAssets = [
-  { path: mediaBase + "noctis-presentation.glb" },
+  { path: sceneSource("noctis-presentation") },
   { path: approvedModel },
 ];
 export function GiftStudy({

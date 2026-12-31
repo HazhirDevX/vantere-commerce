@@ -1,5 +1,7 @@
 "use client";
 
+import { usePageActive } from "./page-activity";
+
 import {
   useCallback,
   useEffect,
@@ -85,7 +87,7 @@ export function Lab({
   );
   const [stats, setStats] = useState<RenderStats | null>(null);
   const [turn, setTurn] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const visible = usePageActive();
   const [inView, setInView] = useState(true);
   const [reduced, setReduced] = useState(true);
   const [overlay, setOverlay] = useState(0);
@@ -145,6 +147,8 @@ export function Lab({
     [],
   );
 
+  const pausedByPage = useRef(false);
+
   const settleMotion = useEffectEvent(() => {
     if (!motionReduced()) return;
     const end = playing ? target.current : progress;
@@ -162,7 +166,6 @@ export function Lab({
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const visibility = () => setVisible(!document.hidden);
     const motion = () => {
       setReduced(media.matches);
       if (media.matches) {
@@ -172,10 +175,8 @@ export function Lab({
     };
     const initial = requestAnimationFrame(() => {
       motion();
-      visibility();
       if (frame.current) frame.current.dataset.hydrated = "true";
     });
-    document.addEventListener("visibilitychange", visibility);
     media.addEventListener("change", motion);
     const observer = new IntersectionObserver(([entry]) =>
       setInView(entry.isIntersecting),
@@ -184,7 +185,6 @@ export function Lab({
     return () => {
       cancelAnimationFrame(initial);
       observer.disconnect();
-      document.removeEventListener("visibilitychange", visibility);
       media.removeEventListener("change", motion);
     };
   }, []);
@@ -200,7 +200,8 @@ export function Lab({
   }, [ready]);
 
   useEffect(() => {
-    if (!visible || !inView) {
+    pausedByPage.current = !visible || !inView;
+    if (pausedByPage.current) {
       assemblyTween.current?.pause();
       cameraTween.current?.pause();
     } else {
@@ -327,6 +328,7 @@ export function Lab({
           setCamera(to);
         },
       );
+      if (pausedByPage.current || document.hidden) cameraTween.current.pause();
     });
   }
 
@@ -370,7 +372,8 @@ export function Lab({
           setPaused(false);
         },
       );
-      if (pauseIntent.current) assemblyTween.current.pause();
+      if (pauseIntent.current || pausedByPage.current || document.hidden)
+        assemblyTween.current.pause();
     });
   }
 
@@ -403,7 +406,7 @@ export function Lab({
     }
     const token = cameraIntent.current;
     void import("./motion").then(({ playStudy }) => {
-      if (token === cameraIntent.current)
+      if (token === cameraIntent.current) {
         cameraTween.current = playStudy(
           cameraStudies[name],
           camera,
@@ -413,6 +416,9 @@ export function Lab({
             cameraTween.current = null;
           },
         );
+        if (pausedByPage.current || document.hidden)
+          cameraTween.current.pause();
+      }
     });
   }
 
@@ -625,6 +631,7 @@ export function Lab({
               turn={turn && !reduced && visible && inView}
               inspect={review}
               suspended={!visible || !inView}
+              pageInactive={!visible}
               progress={progress}
               spread={spread}
               selected={selected}
@@ -906,7 +913,8 @@ export function Lab({
               disabled={!playing}
               onClick={() => {
                 pauseIntent.current = !paused;
-                if (paused) assemblyTween.current?.resume();
+                if (paused && !pausedByPage.current)
+                  assemblyTween.current?.resume();
                 else assemblyTween.current?.pause();
                 setPaused(!paused);
               }}

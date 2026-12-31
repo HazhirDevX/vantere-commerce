@@ -21,6 +21,8 @@ import {
   type SceneSettings,
 } from "./data";
 
+import { usePageActive } from "@/features/three/page-activity";
+
 const Canvas = dynamic(() => import("./canvas"), { ssr: false });
 const eventName = "vantere:graphics-owner";
 const hydrated = () => true;
@@ -76,27 +78,33 @@ export function Stage({
   const anchor = id ?? uid;
   const [active, setActive] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [tabVisible, setTabVisible] = useState(true);
+  const tabVisible = usePageActive();
   const [failed, setFailed] = useState("");
   const [rendered, setRendered] = useState<string>();
+  const [lost, setLost] = useState(0);
   const [previousScene, setPreviousScene] = useState(sceneKey);
   if (previousScene !== sceneKey) {
     setPreviousScene(sceneKey);
     setRendered(undefined);
+    setFailed("");
+    setLost(0);
   }
   const [diagnostics, setDiagnostics] = useState<Diagnostics>();
   const [environment, setEnvironment] = useState<EnvironmentId>();
   const [view, setView] = useState<SceneSettings["view"]>("three-quarter");
   const compact = useSyncExternalStore(subscribeCompact, isCompact, server);
-  const [selectedQuality, setQuality] = useState<Quality>();
-  const quality = selectedQuality ?? (compact ? "low" : "balanced");
+  const [selectedQuality, setQuality] = useState<Quality | "auto">("auto");
+  const [automatic, setAutomatic] = useState<"low" | "static">();
+  const quality =
+    selectedQuality === "auto"
+      ? (automatic ?? (compact ? "low" : "balanced"))
+      : selectedQuality;
   const [finish, setFinish] = useState<SceneSettings["finish"]>("material");
   const [bounds, setBounds] = useState(false);
   const [axes, setAxes] = useState(false);
   const [angle, setAngle] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [orbit, setOrbit] = useState(false);
-  const [lost, setLost] = useState(0);
   const [progress, setProgress] = useState(0);
   const [direction, setDirection] = useState<-1 | 0 | 1>(0);
   const [controls, setControls] = useState<HTMLDivElement | null>(null);
@@ -107,9 +115,10 @@ export function Stage({
     direction?: "horizontal" | "vertical";
   }>(null);
   const latestProgress = useRef(0);
-  const current =
-    active && visible && tabVisible && !failed && quality !== "static";
-  const ready = current && rendered === sceneKey;
+  const enabledScene = active && !failed && quality !== "static";
+  const ready = enabledScene && rendered === sceneKey;
+  const suspended = !visible || !tabVisible;
+  const current = enabledScene && (!suspended || ready);
   const reduced = useSyncExternalStore(
     subscribeMotion,
     prefersReduced,
@@ -127,11 +136,22 @@ export function Stage({
     },
     [review, sceneKey],
   );
+  const onQuality = useCallback((next: Quality) => {
+    if (next === "static" || next === "low") setAutomatic(next);
+    if (next === "static") {
+      setRendered(undefined);
+      setDirection(0);
+      setOrbit(false);
+    }
+  }, []);
   const start = () => {
     document.dispatchEvent(new CustomEvent(eventName, { detail: uid }));
     setFailed("");
     setLost(0);
-    if (quality === "static") setQuality(compact ? "low" : "balanced");
+    if (quality === "static") {
+      setAutomatic(undefined);
+      setQuality("low");
+    }
     setActive(true);
     setVisible(true);
   };
@@ -182,6 +202,7 @@ export function Stage({
   useEffect(() => {
     if (!controls || !active) return;
     let timer: number | undefined;
+    if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         window.clearTimeout(timer);
@@ -189,29 +210,23 @@ export function Stage({
         else
           timer = window.setTimeout(() => {
             setVisible(false);
-            setRendered(undefined);
           }, 700);
       },
       { rootMargin: "100px" },
     );
     observer.observe(controls);
-    const visibility = () => {
-      setTabVisible(!document.hidden);
-      if (document.hidden) setRendered(undefined);
-    };
-    document.addEventListener("visibilitychange", visibility);
     return () => {
       window.clearTimeout(timer);
       observer.disconnect();
-      document.removeEventListener("visibilitychange", visibility);
     };
   }, [active, controls]);
 
   useEffect(() => {
-    if (!ready || !direction) return;
+    if (!ready || suspended || !direction) return;
     let frame = 0;
     let previous: number | undefined;
     function tick(now: number) {
+      if (document.hidden) return;
       if (previous === undefined) previous = now;
       const next = reduced
         ? direction === 1
@@ -231,17 +246,19 @@ export function Stage({
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [direction, ready, reduced]);
+  }, [direction, ready, reduced, suspended]);
 
   const surface = environment ?? defaultEnvironment;
   const status =
     failed ||
     (active
-      ? ready
-        ? "Interactive 3D ready."
-        : !visible || !tabVisible
+      ? quality === "static"
+        ? "Graphics switched to photography. You can retry at low quality."
+        : suspended
           ? "3D paused."
-          : "Loading 3D."
+          : ready
+            ? "Interactive 3D ready."
+            : "Loading 3D."
       : "");
   const settings = {
     quality,
@@ -260,6 +277,8 @@ export function Stage({
       className={"universe-stage universe-" + mode}
       data-universe={sceneKey}
       data-render={ready ? "webgl" : failed ? "fallback" : "photograph"}
+      data-suspended={suspended}
+      data-quality={quality}
     >
       <div
         className="universe-frame"
@@ -310,6 +329,10 @@ export function Stage({
               settings={settings}
               progress={progress}
               lost={lost}
+              suspended={suspended}
+              adaptive={selectedQuality === "auto"}
+              review={review}
+              onQuality={onQuality}
               onReady={onReady}
               onFailure={onFailure}
             />
@@ -322,14 +345,34 @@ export function Stage({
           {mode === "bottle" && <p>100 ml · 3D study</p>}
         </div>
         <div className="universe-actions">
+          {(review || active) && (
+            <label className="universe-quality">
+              Quality{" "}
+              <select
+                aria-label="Quality"
+                value={selectedQuality}
+                onChange={(event) => {
+                  setQuality(event.target.value as Quality | "auto");
+                  setAutomatic(undefined);
+                  if (event.target.value === "static") stop();
+                }}
+              >
+                <option value="auto">Auto</option>
+                <option value="static">Static</option>
+                <option value="low">Low</option>
+                <option value="balanced">Balanced</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+          )}
           <button
             type="button"
             disabled={!enabled}
-            onClick={active && !failed ? stop : start}
+            onClick={enabledScene ? stop : start}
           >
-            {active && !failed
+            {enabledScene
               ? "Return to photography"
-              : failed
+              : failed || (active && quality === "static")
                 ? "Retry 3D"
                 : action}
           </button>
@@ -512,22 +555,6 @@ export function Stage({
               />{" "}
               Axes
             </label>
-            <label>
-              Quality{" "}
-              <select
-                aria-label="Quality"
-                value={quality}
-                onChange={(event) => {
-                  setQuality(event.target.value as Quality);
-                  if (event.target.value === "static") stop();
-                }}
-              >
-                <option value="static">Static</option>
-                <option value="low">Low</option>
-                <option value="balanced">Balanced</option>
-                <option value="high">High</option>
-              </select>
-            </label>
             {ready && (
               <button type="button" onClick={() => setLost((old) => old + 1)}>
                 Simulate context loss
@@ -578,7 +605,31 @@ export function Stage({
                 </div>
                 <div>
                   <dt>Drawing buffer</dt>
-                  <dd>{diagnostics.resolution}</dd>
+                  <dd>
+                    {diagnostics.resolution} · DPR {diagnostics.dpr.toFixed(2)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Shader programs</dt>
+                  <dd>{diagnostics.programs}</dd>
+                </div>
+                <div>
+                  <dt>First 3D frame</dt>
+                  <dd>{Math.round(diagnostics.firstFrameMs)} ms</dd>
+                </div>
+                <div>
+                  <dt>Frame intervals (median / p95 / p99)</dt>
+                  <dd>
+                    {diagnostics.pacing
+                      ? [
+                          diagnostics.pacing.median,
+                          diagnostics.pacing.p95,
+                          diagnostics.pacing.p99,
+                        ]
+                          .map((value) => value.toFixed(1))
+                          .join(" / ") + " ms"
+                      : "Waiting for sustained interaction"}
+                  </dd>
                 </div>
                 {mode === "gift" && (
                   <div>

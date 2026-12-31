@@ -51,6 +51,7 @@ type ViewerProps = {
   turn: boolean;
   inspect: boolean;
   suspended?: boolean;
+  pageInactive?: boolean;
   progress?: number;
   spread?: number;
   selected?: Part | null;
@@ -381,6 +382,7 @@ function Scene(props: ViewerProps) {
     onSlow,
     animatedAssembly,
     suspended,
+    pageInactive,
     loss = 0,
     spinReset = 0,
   } = props;
@@ -582,9 +584,19 @@ function Scene(props: ViewerProps) {
       gl.getContext().getExtension("WEBGL_lose_context")?.loseContext();
   }, [gl, loss]);
 
+  useEffect(() => {
+    if (!pageInactive) invalidate();
+  }, [pageInactive, invalidate]);
+
   useFrame((_, delta) => {
     const active = cameraRef.current;
-    if (!active || faulted.current || (suspended && flags.current.reported))
+    if (
+      !active ||
+      faulted.current ||
+      pageInactive ||
+      document.hidden ||
+      (suspended && flags.current.reported)
+    )
       return;
     const tick = performance.now();
     if (drawable) {

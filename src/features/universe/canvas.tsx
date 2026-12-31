@@ -33,6 +33,7 @@ import {
   type Material,
   type WebGLRendererParameters,
   type Scene as ThreeScene,
+  type Side,
   type WebGLRenderer,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -46,6 +47,11 @@ import {
   type SceneSettings,
 } from "./data";
 
+import { downshift, framePacing, sampleSize } from "./frame-pacing";
+
+const worldUp = new Vector3(0, 1, 0);
+const noteOffset = new Vector3(0, 0.011, 0);
+
 type Props = {
   assets: readonly SceneAsset[];
   mode: ExperienceMode;
@@ -54,6 +60,10 @@ type Props = {
   note?: string;
   progress: number;
   lost: number;
+  suspended: boolean;
+  adaptive: boolean;
+  review: boolean;
+  onQuality: (quality: SceneSettings["quality"]) => void;
   sceneKey: string;
   onReady: (data: Diagnostics) => void;
   onFailure: (text: string) => void;
@@ -123,7 +133,7 @@ function loadModel(asset: SceneAsset, signal: AbortSignal) {
 
 // The bottle sits against pale satin here. An alpha-blended glass presentation
 // avoids screen-space refraction sampling the interior walls at grazing angles.
-function prepareInstalledBottle(root: Group) {
+function tuneNoctisGlass(root: Group, fittedToCase: boolean) {
   root.traverse((mesh) => {
     if (
       !(mesh instanceof Mesh) ||
@@ -134,7 +144,8 @@ function prepareInstalledBottle(root: Group) {
     if (material.name !== "SmokeGlass" && material.name !== "OpticalGlass")
       return;
     const heel = material.name === "OpticalGlass";
-    material.color.set(heel ? "#b18260" : "#221316");
+    if (heel && !fittedToCase) return;
+    material.color.set(heel ? "#b18260" : fittedToCase ? "#221316" : "#302023");
     material.transmission = 0;
     material.roughness = heel ? 0.13 : 0.19;
     material.clearcoat = 0.6;
@@ -338,6 +349,9 @@ const viewPoints = {
   branding: [0, 0.056, 0.105],
   detail: [0.084, 0.04, 0.112],
   side: [0.245, 0.071, 0.001],
+  left: [-0.245, 0.071, 0.001],
+  collar: [0.044, 0.106, 0.087],
+  shoulder: [0.069, 0.114, 0.117],
   overhead: [0, 0.333, 0.035],
 } as const;
 
@@ -348,6 +362,10 @@ function Scene({
   note,
   progress,
   lost,
+  suspended,
+  adaptive,
+  review,
+  onQuality,
   onReady,
   onFailure,
 }: Props) {
@@ -355,6 +373,7 @@ function Scene({
   const [assembly, setAssembly] = useState<{
     group: Group;
     duration: number;
+    started: number;
     nodes: string[];
   }>();
   const statistics = useRef({
@@ -362,8 +381,14 @@ function Scene({
     iterations: 0,
     time: 0,
     angle: 0,
-    orbitStarted: 0,
-    orbitFrames: 0,
+    previousFrame: 0,
+    progress,
+    warm: 0,
+    intervals: [] as number[],
+    pacing: null as ReturnType<typeof framePacing>,
+    quality: settings.quality,
+    slowWindows: 0,
+    firstFrameMs: 0,
   });
   const failure = useRef(false);
   const motion = useRef(new Vector3());
@@ -397,15 +422,26 @@ function Scene({
           onFailure(fallback);
           return;
         }
-        prepareInstalledBottle(items[1]);
+        tuneNoctisGlass(items[1], true);
         seat.add(items[1]);
         group.add(items[0]);
-      } else group.add(...items);
+      } else {
+        items.forEach((item, index) => {
+          if (assets[index].path.endsWith("/noctis-monolith.glb"))
+            tuneNoctisGlass(item, false);
+          group.add(item);
+        });
+      }
       const nodes: string[] = [];
       group.traverse((node) => {
         if (node.name) nodes.push(node.name);
       });
-      setAssembly({ group, nodes, duration: performance.now() - started });
+      setAssembly({
+        group,
+        nodes,
+        started,
+        duration: performance.now() - started,
+      });
     });
     return () => {
       window.clearTimeout(timer);
@@ -449,23 +485,66 @@ function Scene({
   useEffect(() => {
     configureQuality(gl, settings.quality);
     if (!assembly) return;
-    const physical = new Map<MeshPhysicalMaterial, number>();
+    const physical = new Map<
+      MeshPhysicalMaterial,
+      {
+        transmission: number;
+        transparent: boolean;
+        opacity: number;
+        color: Color;
+        depthWrite: boolean;
+        side: Side;
+      }
+    >();
     assembly.group.traverse((node) => {
       if (
         !(node instanceof Mesh) ||
         !(node.material instanceof MeshPhysicalMaterial)
       )
         return;
-      if (node.material.transmission === 0 || physical.has(node.material))
+      const material = node.material;
+      if (!material.transmission || physical.has(material)) return;
+      const inexpensiveGlass =
+        settings.quality === "low" &&
+        (material.name === "SmokeGlass" || material.name === "OpticalGlass");
+      if (!inexpensiveGlass && settings.quality !== "low" && mode !== "gift")
         return;
-      physical.set(node.material, node.material.transmission);
-      node.material.transmission *=
-        settings.quality === "low" ? 0.58 : mode === "gift" ? 0.82 : 1;
+      physical.set(material, {
+        transmission: material.transmission,
+        transparent: material.transparent,
+        opacity: material.opacity,
+        color: material.color.clone(),
+        depthWrite: material.depthWrite,
+        side: material.side,
+      });
+      if (inexpensiveGlass) {
+        material.transmission = 0;
+        material.transparent = true;
+        const heel = material.name === "OpticalGlass";
+        const frost = material.roughness >= 0.3;
+        const dark =
+          material.attenuationColor.r +
+            material.attenuationColor.g +
+            material.attenuationColor.b <
+          0.58;
+        if (!heel && !frost)
+          material.color.lerp(material.attenuationColor, 0.7);
+        material.opacity = heel ? 0.35 : frost ? 0.65 : dark ? 0.62 : 0.26;
+        material.depthWrite = false;
+        material.side = DoubleSide;
+        material.needsUpdate = true;
+      } else {
+        material.transmission *= settings.quality === "low" ? 0.58 : 0.82;
+      }
     });
     invalidate();
     return () => {
-      for (const [material, transmission] of physical)
-        material.transmission = transmission;
+      for (const [material, state] of physical) {
+        const recompile =
+          (material.transmission === 0) !== (state.transmission === 0);
+        material.setValues(state);
+        if (recompile) material.needsUpdate = true;
+      }
     };
   }, [assembly, gl, invalidate, mode, settings.quality]);
 
@@ -525,23 +604,42 @@ function Scene({
 
   useEffect(() => {
     invalidate();
-  }, [assembly, invalidate, note, progress, settings, size]);
+  }, [assembly, invalidate, note, progress, settings, size, suspended]);
+
+  useEffect(() => {
+    if (!suspended) return;
+    const flags = statistics.current;
+    flags.previousFrame = 0;
+    flags.warm = 0;
+    flags.intervals.length = 0;
+    flags.slowWindows = 0;
+  }, [suspended]);
 
   useFrame((_, delta) => {
-    if (failure.current) return;
     const flags = statistics.current;
-    const moving = settings.orbit && !settings.stationary;
-    if (moving) {
-      if (!flags.orbitStarted) {
-        flags.orbitStarted = performance.now();
-        flags.orbitFrames = 0;
-      }
-      flags.angle += Math.min(delta, 0.06) * 0.43;
-      flags.orbitFrames++;
-    } else {
-      flags.angle = 0;
-      flags.orbitStarted = 0;
+    if (suspended || document.hidden || failure.current) {
+      flags.previousFrame = 0;
+      flags.warm = 0;
+      flags.intervals.length = 0;
+      flags.slowWindows = 0;
+      return;
     }
+    if (!assembly) return;
+    if (flags.quality !== settings.quality) {
+      flags.quality = settings.quality;
+      flags.last = -1;
+      flags.warm = 0;
+      flags.previousFrame = 0;
+      flags.intervals.length = 0;
+      flags.pacing = null;
+      flags.slowWindows = 0;
+    }
+    const moving = settings.orbit && !settings.stationary;
+    const hingeMoving = Math.abs(progress - flags.progress) > 0.0001;
+    flags.progress = progress;
+    if (moving && flags.previousFrame > 0)
+      flags.angle += Math.min(delta, 0.05) * 0.43;
+    else if (!moving) flags.angle = 0;
     if (mode === "gift") {
       cameraTarget.set(-0.058 * progress, 0.019, 0);
       if (settings.view === "overhead") motion.current.set(0, 0.48, 0.007);
@@ -552,9 +650,9 @@ function Scene({
       else motion.current.set(0.08, 0.34, 0.259);
     } else if (mode === "ingredients") {
       const part = note ? assembly?.group.getObjectByName(note) : null;
-      cameraTarget
-        .copy(part?.position ?? new Vector3())
-        .add(new Vector3(0, 0.011, 0));
+      cameraTarget.set(0, 0, 0);
+      if (part) cameraTarget.copy(part.position);
+      cameraTarget.add(noteOffset);
       motion.current.set(
         note?.length ? 0.023 : 0.016,
         note ? 0.087 : 0.128,
@@ -573,7 +671,11 @@ function Scene({
             ? 0.021
             : view === "branding"
               ? 0.049
-              : 0.056,
+              : view === "collar"
+                ? 0.086
+                : view === "shoulder"
+                  ? 0.075
+                  : 0.056,
         0,
       );
       const [x, y, z] = viewPoints[view];
@@ -581,7 +683,7 @@ function Scene({
     }
     const narrow = Math.max(1, 0.95 / (size.width / Math.max(size.height, 1)));
     motion.current
-      .applyAxisAngle(new Vector3(0, 1, 0), settings.angle + flags.angle)
+      .applyAxisAngle(worldUp, settings.angle + flags.angle)
       .multiplyScalar(narrow / settings.zoom);
     camera.position.copy(cameraTarget).add(motion.current);
     camera.lookAt(cameraTarget);
@@ -589,39 +691,63 @@ function Scene({
     const begin = performance.now();
     gl.render(scene, camera);
     const now = performance.now();
-    if (assembly) {
-      flags.iterations++;
-      if (flags.iterations < 3 && flags.last < 0) {
-        invalidate();
-        return;
+    flags.iterations++;
+    flags.time += now - begin;
+    if (!flags.firstFrameMs) flags.firstFrameMs = now - assembly.started;
+
+    if (moving || hingeMoving) {
+      const previous = flags.previousFrame;
+      flags.previousFrame = begin;
+      if (previous && ++flags.warm > 8) flags.intervals.push(begin - previous);
+      if (flags.intervals.length >= sampleSize) {
+        flags.pacing = framePacing(flags.intervals);
+        flags.intervals.length = 0;
+        if (adaptive && flags.pacing) {
+          const next = downshift(
+            settings.quality,
+            flags.pacing,
+            flags.slowWindows,
+          );
+          flags.slowWindows = next.windows;
+          if (next.quality !== settings.quality) onQuality(next.quality);
+        }
       }
-      flags.time += now - begin;
-      if (flags.last < 0 || (settings.orbit && now - flags.last > 850)) {
-        const { render, memory } = gl.info;
-        const screen = gl.getDrawingBufferSize(new Vector2());
-        const hinge = assembly.group.getObjectByName("PresentationHinge");
-        onReady({
-          calls: render.calls,
-          triangles: render.triangles,
-          geometries: memory.geometries,
-          textures: memory.textures,
-          ms: assembly.duration,
-          renderMs: flags.time / flags.iterations,
-          renderer: renderer.current,
-          fps:
-            moving && now - flags.orbitStarted > 500
-              ? (flags.orbitFrames * 1000) / (now - flags.orbitStarted)
-              : null,
-          resolution: screen.width + " × " + screen.height,
-          nodes: assembly.nodes,
-          hinge: hinge ? (hinge.rotation.z * 180) / Math.PI : undefined,
-        });
-        flags.last = now;
-        flags.iterations = 0;
-        flags.time = 0;
-      }
+    } else {
+      flags.previousFrame = 0;
+      flags.warm = 0;
+      flags.intervals.length = 0;
+      flags.slowWindows = 0;
     }
-    if (settings.orbit && !settings.stationary) invalidate();
+
+    if (
+      flags.last < 0 ||
+      (review && (moving || hingeMoving) && now - flags.last > 800)
+    ) {
+      const { render, memory } = gl.info;
+      const screen = gl.getDrawingBufferSize(new Vector2());
+      const hinge = assembly.group.getObjectByName("PresentationHinge");
+      onReady({
+        calls: render.calls,
+        triangles: render.triangles,
+        geometries: memory.geometries,
+        textures: memory.textures,
+        ms: assembly.duration,
+        firstFrameMs: flags.firstFrameMs,
+        renderMs: flags.time / flags.iterations,
+        renderer: renderer.current,
+        programs: gl.info.programs?.length ?? 0,
+        dpr: gl.getPixelRatio(),
+        fps: moving || hingeMoving ? (flags.pacing?.fps ?? null) : null,
+        pacing: flags.pacing ?? undefined,
+        resolution: screen.width + " × " + screen.height,
+        nodes: assembly.nodes,
+        hinge: hinge ? (hinge.rotation.z * 180) / Math.PI : undefined,
+      });
+      flags.last = now;
+      flags.iterations = 0;
+      flags.time = 0;
+    }
+    if (moving) invalidate();
   }, 1);
   return <>{assembly && <primitive object={assembly.group} />}</>;
 }
@@ -651,7 +777,7 @@ export default function UniverseCanvas(props: Props) {
     <FrameBoundary onFailure={props.onFailure}>
       <Canvas
         aria-hidden="true"
-        frameloop="demand"
+        frameloop={props.suspended ? "never" : "demand"}
         dpr={
           props.settings.quality === "high"
             ? [1, 1.6]

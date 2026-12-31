@@ -50,7 +50,7 @@
   overflow: hidden;
   block-size: clamp(19rem, 63vh, 43rem);
   background: #251a1a;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 .universe-bottle .universe-frame {
   block-size: clamp(19rem, 64vh, 43rem);

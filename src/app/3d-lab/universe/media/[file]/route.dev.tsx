@@ -1,7 +1,14 @@
 import { readFile } from "node:fs/promises";
-import { modelManifest, sceneManifest } from "@/features/universe/data";
+import {
+  modelManifest,
+  sceneManifest,
+  runtimeScenes,
+} from "@/features/universe/data";
 
 const files = new Map([
+  ...runtimeScenes.map(
+    ({ filename }) => [filename, "runtime/" + filename] as const,
+  ),
   ...modelManifest
     .slice(1)
     .map(({ file }) => [file, "models/" + file] as const),

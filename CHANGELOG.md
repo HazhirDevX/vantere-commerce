@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 4.4
+
+- Refine page suspension, viewer restoration and adaptive quality.
+- Deliver smaller runtime scene files while preserving the original Phase 4 binaries.
+- Add detailed renderer pacing and optical inspection controls.
+
 ## Phase 4.2 — The Experience
 
 Shared photographic campaign observers and removed the initial hero layout flush. Added runtime NOCTIS assembly controls, component hotspots, camera studies, and an opt-in private hero-to-anatomy sequence with GSAP ScrollTrigger. Preserved the original model and public production surface.

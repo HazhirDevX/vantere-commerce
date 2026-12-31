@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "noctis-top",
+    "filename": "optimized-noctis-top.glb",
+    "original": "noctis-top.glb",
+    "originalBytes": 235164,
+    "bytes": 189908,
+    "removedAccessors": 10,
+    "sha256": "388b05b5b2b4081b9138343e6ba287927be014996fd843aea5c0f17440669756"
+  },
+  {
+    "slug": "noctis-heart",
+    "filename": "optimized-noctis-heart.glb",
+    "original": "noctis-heart.glb",
+    "originalBytes": 397904,
+    "bytes": 321748,
+    "removedAccessors": 9,
+    "sha256": "d05116bbe1c094822f06be2a2b6d47953686eaa8c9948a723c385a0f28dbdbc8"
+  },
+  {
+    "slug": "noctis-base",
+    "filename": "optimized-noctis-base.glb",
+    "original": "noctis-base.glb",
+    "originalBytes": 159744,
+    "bytes": 125896,
+    "removedAccessors": 4,
+    "sha256": "541144833f05e7c7c19b73c134a38a03d53de0715cc59249fb87beb89af7e267"
+  },
+  {
+    "slug": "noctis-presentation",
+    "filename": "optimized-noctis-presentation.glb",
+    "original": "noctis-presentation.glb",
+    "originalBytes": 110652,
+    "bytes": 99904,
+    "removedAccessors": 24,
+    "sha256": "c01aa128b9fb3d8b07f9879c37d977e2b47850a8d72588c42988b43ebde0c631"
+  }
+]
