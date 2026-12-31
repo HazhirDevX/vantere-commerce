@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "noctis-top",
+    "title": "NOCTIS · Top notes",
+    "filename": "noctis-top.glb",
+    "bytes": 235164,
+    "triangles": 8100,
+    "meshes": 10,
+    "sha256": "8ef46e9ee47cf073dd7d1054ed08a110059555790c835abea91140fe675266cd",
+    "errors": 0,
+    "warnings": 0,
+    "noteIds": ["note-bergamot", "note-black-pepper", "note-cardamom"],
+    "interpretation": true
+  },
+  {
+    "slug": "noctis-heart",
+    "title": "NOCTIS · Heart notes",
+    "filename": "noctis-heart.glb",
+    "bytes": 397904,
+    "triangles": 14724,
+    "meshes": 9,
+    "sha256": "0ccf387d3789b77d03ca6fd4897b481626926cfd97ead699f359c6689e8b2f28",
+    "errors": 0,
+    "warnings": 0,
+    "noteIds": ["note-saffron", "note-rose", "note-cedarwood"],
+    "interpretation": true
+  },
+  {
+    "slug": "noctis-base",
+    "title": "NOCTIS · Base notes",
+    "filename": "noctis-base.glb",
+    "bytes": 159744,
+    "triangles": 3552,
+    "meshes": 4,
+    "sha256": "ae2f5b7452e725977553ffecd8bcc8199fc4283bfbdf0da1c07dffb5c10a5f4a",
+    "errors": 0,
+    "warnings": 0,
+    "noteIds": ["note-oud", "note-amber", "note-musk"],
+    "interpretation": true
+  },
+  {
+    "slug": "noctis-presentation",
+    "title": "NOCTIS · Hinged presentation case",
+    "filename": "noctis-presentation.glb",
+    "bytes": 110692,
+    "triangles": 792,
+    "meshes": 36,
+    "sha256": "19a9d6c860c49fa72cb5e6edbcef0399facaf0b40e3d8093e09c87c5bd17767f",
+    "errors": 0,
+    "warnings": 0,
+    "hinge": [-0.058, 0.043, 0],
+    "pivotAxis": "+Z",
+    "closedDegrees": 0,
+    "openDegrees": 180,
+    "bottleSeat": "BottleSeat",
+    "caseDimensionsMm": [116, 54, 146],
+    "reference": "Approved campaign 14 and 15; dimensional interpretation"
+  }
+]

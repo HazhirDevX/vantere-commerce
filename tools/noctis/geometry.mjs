@@ -452,3 +452,5 @@ export function buildNoctis() {
   add("HeelSignature", "HeelGold", mark(heelV, 26, 400, 0.012, true));
   return rows;
 }
+
+export { brushed, geometry, loft, neckRing, ring };
