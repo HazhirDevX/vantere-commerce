@@ -171,8 +171,11 @@ function databaseFailure(error: unknown): CatalogError {
       "57P01",
     ].includes(code) ||
     (error instanceof Error &&
-      error.message ===
-        "Database connection configuration is missing or invalid.")
+      [
+        "Database connection configuration is missing or invalid.",
+        "Connection terminated due to connection timeout",
+        "timeout exceeded when trying to connect",
+      ].includes(error.message))
   )
     return new CatalogError(
       503,
