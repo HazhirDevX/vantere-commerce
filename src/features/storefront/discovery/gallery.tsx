@@ -1,7 +1,7 @@
 "use client";
 import { flushSync } from "react-dom";
 import { useRef, useState, type ReactNode } from "react";
-import type { Signature } from "./section";
+import type { Signature } from "./data";
 import { Photography, media } from "./photography";
 
 export function Gallery({

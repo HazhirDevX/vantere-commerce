@@ -77,6 +77,7 @@ export function CampaignImage({
       <img
         {...wide}
         fetchPriority={priority ? "high" : "low"}
+        decoding={priority ? "sync" : "async"}
         alt={decorative ? "" : wide.alt}
       />
     </picture>
