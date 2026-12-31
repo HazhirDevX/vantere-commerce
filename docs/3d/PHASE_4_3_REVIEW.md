@@ -20,7 +20,7 @@ The side contours of AZURE, VÉRDE and SANTAL VII use sampled glass geometry. SA
 
 The note scenes follow the catalogue's three groups of three. Amber and musk are abstract accords represented by a faceted translucent sculpture and folded ivory silk. These studies make no claims about ingredient sourcing or formula composition.
 
-The case is a campaign-based dimensional interpretation. It uses a fixed +Z hinge at `[-.058, .043, 0]` metres. A normalized value from zero to one sets the angle from 0° to 180°. The bottle uses the unchanged NOCTIS mesh rotated into its own right-hand cradle. Closing restores the exact zero-angle transform. The physical hinge clearances and dimensions are for visualization.
+The case is a campaign-based dimensional interpretation. It uses a fixed +Z hinge at `[-.058, .043, 0]` metres. A normalized value from zero to one sets the angle from 0° to 180°. The bottle uses the unchanged NOCTIS mesh rotated into its own right-hand cradle. The case viewer uses a glossy alpha-blended finish for the fitted bottle glass to avoid refraction artifacts near the pale lining. This adjustment applies only in the presentation scene. Closing restores the exact zero-angle transform. The physical hinge clearances and dimensions are for visualization.
 
 ## Playback and ownership
 
@@ -34,6 +34,7 @@ Run these commands from the project root using Node 24 and the repository's pinn
 pnpm install --frozen-lockfile
 node tools/noctis/export.mjs
 pnpm models:universe
+pnpm exec prettier --write docs/3d/universe/models.json docs/3d/universe/scenes.json
 pnpm exec vitest run tests/unit/universe.test.ts
 pnpm test:studio
 pnpm check

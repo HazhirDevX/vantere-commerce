@@ -27,6 +27,7 @@
 .universe-lab a,
 .universe-review a {
   color: var(--universe-accent);
+  text-decoration: underline;
   text-underline-offset: 0.21em;
 }
 .universe-stage,
