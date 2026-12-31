@@ -1,0 +1,240 @@
+.universe-lab {
+  --universe-text: #f8efe3;
+  --universe-secondary: #d8c7b1;
+  --universe-accent: #edc594;
+  --universe-line: #7e5d49;
+  min-height: 100vh;
+  padding: clamp(1.2rem, 4vw, 4rem) max(1.2rem, calc((100vw - 78rem) / 2));
+  background: #171112;
+  color: var(--universe-text);
+}
+.universe-lab h1 {
+  margin: 1.8rem 0 1rem;
+  font:
+    400 clamp(2.8rem, 8vw, 5.8rem) / 1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.universe-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 0 1.25rem;
+  border-bottom: 1px solid var(--universe-line);
+}
+.universe-lab a,
+.universe-review a {
+  color: var(--universe-accent);
+  text-underline-offset: 0.21em;
+}
+.universe-stage,
+.universe-experience {
+  --universe-text: #f8efe3;
+  --universe-secondary: #d8c7b1;
+  --universe-accent: #edc594;
+  --universe-line: #86644f;
+  min-width: 0;
+  color: var(--universe-text);
+}
+.universe-experience {
+  margin: 2.1rem auto;
+  width: min(100%, 62rem);
+}
+.universe-frame {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--universe-line);
+  overflow: hidden;
+  block-size: clamp(19rem, 63vh, 43rem);
+  background: #251a1a;
+  touch-action: pan-y;
+}
+.universe-bottle .universe-frame {
+  block-size: clamp(19rem, 64vh, 43rem);
+}
+.universe-plate,
+.universe-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.universe-plate img {
+  object-fit: contain;
+}
+.universe-ingredients .universe-plate img,
+.universe-gift .universe-plate img {
+  object-fit: cover;
+}
+.universe-lineup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 100%;
+  gap: 2px;
+}
+.universe-lineup > picture {
+  min-width: 0;
+}
+.universe-lineup img {
+  object-fit: cover;
+}
+.universe-viewport {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.universe-viewport[data-visible="true"] {
+  opacity: 1;
+  cursor: grab;
+}
+.universe-stage[data-render="webgl"]
+  .universe-frame
+  > :not(.universe-viewport) {
+  visibility: hidden;
+}
+.universe-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 0 0.7rem;
+}
+.universe-title h3 {
+  font:
+    400 clamp(1.36rem, 3vw, 2.35rem) / 1.1 Georgia,
+    serif;
+  margin: 0;
+}
+.universe-title p,
+.universe-status {
+  margin: 0.35rem 0;
+  color: var(--universe-secondary);
+}
+.universe-status {
+  min-height: 1.5rem;
+}
+.universe-actions,
+.universe-choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+}
+.universe-choices {
+  margin: 0.55rem 0 1rem;
+}
+.universe-lab button,
+.universe-stage button,
+.universe-experience button,
+.universe-lab select,
+.universe-stage select {
+  min-height: 44px;
+  border: 1px solid var(--universe-line);
+  border-radius: 0;
+  background: #211819;
+  color: var(--universe-text);
+  padding: 0.52rem 0.8rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+}
+.universe-lab button:not(:disabled),
+.universe-stage button:not(:disabled),
+.universe-experience button:not(:disabled) {
+  cursor: pointer;
+}
+.universe-lab button[aria-pressed="true"],
+.universe-stage button[aria-pressed="true"],
+.universe-experience button[aria-pressed="true"],
+.universe-title button:not(:disabled) {
+  background: #f0d1a4;
+  color: #201411;
+  border-color: #f0d1a4;
+}
+.universe-lab button:disabled,
+.universe-stage button:disabled {
+  opacity: 0.58;
+}
+.universe-lab :focus-visible,
+.universe-experience :focus-visible,
+.universe-stage :focus-visible {
+  outline: 2px solid var(--universe-accent);
+  outline-offset: 3px;
+}
+.universe-controls {
+  margin: 0.7rem 0;
+}
+.universe-controls button {
+  min-width: 44px;
+}
+.universe-progress {
+  width: min(100%, 18rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem;
+}
+.universe-progress input {
+  grid-column: 1/-1;
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--universe-accent);
+}
+.universe-review {
+  background: #261c1d;
+  padding: 1rem;
+  border: 1px solid var(--universe-line);
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.universe-review summary {
+  cursor: pointer;
+  min-height: 35px;
+}
+.universe-review .universe-actions {
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+.universe-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+}
+.universe-stats dt {
+  color: var(--universe-secondary);
+}
+.universe-stats dd {
+  margin: 0.25rem 0 0;
+}
+.universe-note {
+  color: var(--universe-secondary);
+}
+.universe-note h4 {
+  color: var(--universe-text);
+  margin: 0;
+}
+.scent-dialog .universe-bottle .universe-frame {
+  height: clamp(18rem, 55vh, 38rem);
+}
+.scent-dialog .universe-bottle .universe-frame:has(.views) {
+  height: auto;
+  min-height: 19rem;
+}
+@media (max-width: 38rem) {
+  .universe-frame,
+  .universe-bottle .universe-frame {
+    block-size: clamp(17rem, 50vh, 28rem);
+  }
+  .universe-lab h1 {
+    margin-top: 1.2rem;
+  }
+  .universe-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .universe-lineup img {
+    object-fit: contain;
+  }
+}

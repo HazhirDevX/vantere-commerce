@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StorefrontSection } from "@/components/storefront/section";
 import { frames } from "@/features/cinematic/framing";
 import { byId } from "@/features/cinematic/registry";
@@ -17,7 +18,15 @@ export type CasePlate = ReturnType<typeof responsiveSource> & {
   safe: readonly number[];
 };
 
-export function Gift({ base, review }: { base: string; review: boolean }) {
+export function Gift({
+  base,
+  review,
+  experience,
+}: {
+  base: string;
+  review: boolean;
+  experience?: ReactNode;
+}) {
   const plates = ["campaign-14", scene.primary].map((id) => {
     const plate = byId.get(id)!;
     return {
@@ -72,6 +81,7 @@ export function Gift({ base, review }: { base: string; review: boolean }) {
           </noscript>
         </div>
       </div>
+      {experience}
     </StorefrontSection>
   );
 }

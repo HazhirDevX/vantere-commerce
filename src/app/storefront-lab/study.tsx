@@ -34,11 +34,17 @@ export function Study({
   stage,
   action,
   anatomy,
+  gallery,
+  ingredientStudy,
+  giftStudy,
 }: {
   review: boolean;
   stage?: ReactNode;
   action?: ReactNode;
   anatomy?: ReactNode;
+  gallery?: Record<string, ReactNode>;
+  ingredientStudy?: ReactNode;
+  giftStudy?: ReactNode;
 }) {
   return (
     <StorefrontShell
@@ -62,9 +68,9 @@ export function Study({
       />
       <AnatomySection base={base} experience={anatomy} />
       <Collections base={base} />
-      <Discovery base={base} review={review} />
-      <Ingredients base={base} review={review} />
-      <Closing base={base} review={review} />
+      <Discovery base={base} review={review} experience={gallery} />
+      <Ingredients base={base} review={review} experience={ingredientStudy} />
+      <Closing base={base} review={review} giftExperience={giftStudy} />
     </StorefrontShell>
   );
 }

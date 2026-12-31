@@ -24,7 +24,19 @@ export default async function NoctisLab({
         >
           <BrandWordmark decorative size={150} />
         </a>
-        <a href="/storefront-lab">Storefront</a>
+        <nav aria-label="3D lab destinations">
+          <a
+            href={
+              (await searchParams).review === "1"
+                ? "/3d-lab/universe?review=1"
+                : "/3d-lab/universe"
+            }
+          >
+            The Universe
+          </a>
+          {" · "}
+          <a href="/storefront-lab">Storefront</a>
+        </nav>
       </header>
       <Lab review={(await searchParams).review === "1"} />
     </main>

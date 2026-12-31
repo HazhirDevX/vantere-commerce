@@ -21,6 +21,7 @@
     "test:e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e",
     "test:studio": "playwright test -c playwright.studio.config.ts",
+    "models:universe": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/universe/export.mjs && node tools/universe/export-scenes.mjs",
     "test:3d": "vitest run tests/unit/noctis-3d.test.ts tests/unit/noctis-assembly.test.ts",
     "test:studio:3d": "playwright test -c playwright.studio.config.ts noctis",
     "assets:check": "vitest run tests/unit/assets.test.ts tests/unit/cinematic.test.ts",

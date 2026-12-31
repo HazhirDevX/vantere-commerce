@@ -11,12 +11,13 @@ import {
 } from "@/features/products/catalog";
 import { allPhotography } from "@/features/products/data/all-photography";
 import { lineupSizes } from "@/config/storefront-navigation";
+import type { ReactNode } from "react";
 import { Gallery } from "./gallery";
 import "./discovery.css";
 
 const scene = scenes.find((s) => s.id === "S08")!;
 const views = ["front", "angle", "macro", "packaging", "lifestyle"];
-const products = catalog.fragrances.map((p) => {
+export const discoveryProducts = catalog.fragrances.map((p) => {
   const collection = catalog.collections.find((c) => c.id === p.collectionId)!;
   return {
     id: p.id,
@@ -52,9 +53,17 @@ const products = catalog.fragrances.map((p) => {
     }),
   };
 });
-export type Signature = (typeof products)[number];
+export type Signature = (typeof discoveryProducts)[number];
 
-export function Discovery({ base, review }: { base: string; review: boolean }) {
+export function Discovery({
+  base,
+  review,
+  experience,
+}: {
+  base: string;
+  review: boolean;
+  experience?: Record<string, ReactNode>;
+}) {
   return (
     <StorefrontSection id="fragrances" label={scene.title} surface="dark">
       <div className="lineup">
@@ -74,7 +83,8 @@ export function Discovery({ base, review }: { base: string; review: boolean }) {
         </div>
       </div>
       <Gallery
-        products={products}
+        products={discoveryProducts}
+        experience={experience}
         review={review}
         groups={catalog.collections.map((c) => ({
           slug: c.slug,

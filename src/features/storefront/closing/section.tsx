@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   CampaignImage,
   StorefrontSection,
@@ -9,10 +10,18 @@ import { ClosingReview } from "./review";
 import "./closing.css";
 
 const finale = scenes.find((scene) => scene.id === "S12")!;
-export function Closing({ base, review }: { base: string; review: boolean }) {
+export function Closing({
+  base,
+  review,
+  giftExperience,
+}: {
+  base: string;
+  review: boolean;
+  giftExperience?: ReactNode;
+}) {
   return (
     <>
-      <Gift base={base} review={review} />
+      <Gift base={base} review={review} experience={giftExperience} />
       <StorefrontSection id="finale" label={finale.title} surface="dark">
         <div className="finale-plate">
           <CampaignImage

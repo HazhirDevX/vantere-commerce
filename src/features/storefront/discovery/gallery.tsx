@@ -1,6 +1,6 @@
 "use client";
 import { flushSync } from "react-dom";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import type { Signature } from "./section";
 import { Photography, media } from "./photography";
 
@@ -8,10 +8,12 @@ export function Gallery({
   products,
   groups,
   review,
+  experience,
 }: {
   products: Signature[];
   groups: { slug: string; title: string }[];
   review: boolean;
+  experience?: Record<string, ReactNode>;
 }) {
   const [filter, setFilter] = useState("");
   const [selected, select] = useState<Signature>();
@@ -167,7 +169,12 @@ export function Gallery({
           </button>
         </div>
         {selected && (
-          <Detail key={selected.id} product={selected} review={review} />
+          <Detail
+            key={selected.id}
+            product={selected}
+            review={review}
+            experience={experience?.[selected.id]}
+          />
         )}
       </dialog>
     </div>
@@ -177,15 +184,17 @@ export function Gallery({
 function Detail({
   product: p,
   review,
+  experience,
 }: {
   product: Signature;
   review: boolean;
+  experience?: ReactNode;
 }) {
   const [size, setSize] = useState(100);
   const current = p.variants.find((v) => v.size === size)!;
   return (
     <div className="scent-detail">
-      <Photography product={p} review={review} />
+      {experience ?? <Photography product={p} review={review} />}
       <div className="scent-copy">
         <p className="sf-label">{p.collection}</p>
         <h3 id="scent-name" aria-live="polite">

@@ -19,6 +19,11 @@ export function ExperienceEntry({ place }: { place: Placement }) {
         const mount = document.getElementById("noctis-3d");
         if (mount) mount.dataset.activation = place;
         document.dispatchEvent(
+          new CustomEvent("vantere:graphics-owner", {
+            detail: "noctis-anatomy",
+          }),
+        );
+        document.dispatchEvent(
           new CustomEvent("noctis:explore", { detail: place }),
         );
       }}
@@ -38,6 +43,7 @@ export function ExperienceGate({ review }: { review: boolean }) {
   useEffect(() => {
     let disposed = false;
     let opening = false;
+    let operation = 0;
     let host: HTMLDivElement | undefined;
     let placement: Placement = "hero";
     const activate = (event: Event) => {
@@ -52,10 +58,11 @@ export function ExperienceGate({ review }: { review: boolean }) {
       }
       if (opening) return;
       opening = true;
+      const request = ++operation;
       setStatus("Loading the NOCTIS 3D viewer.");
       void import("./lab").then(
         ({ Lab }) => {
-          if (disposed) return;
+          if (disposed || request !== operation) return;
           const destination = document.getElementById(
             `noctis-${placement}-viewport`,
           );
@@ -67,7 +74,7 @@ export function ExperienceGate({ review }: { review: boolean }) {
           setStatus("");
         },
         () => {
-          if (disposed) return;
+          if (disposed || request !== operation) return;
           opening = false;
           setStatus(
             "The 3D viewer could not load. The photograph is available. Select Explore in 3D to retry.",
@@ -75,6 +82,15 @@ export function ExperienceGate({ review }: { review: boolean }) {
         },
       );
     };
+    const release = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === "noctis-anatomy") return;
+      opening = false;
+      operation++;
+      host?.remove();
+      host = undefined;
+      setView(null);
+    };
+    document.addEventListener("vantere:graphics-owner", release);
     document.addEventListener("noctis:explore", activate);
     const pending = mount.current?.dataset.activation;
     if (pending === "hero" || pending === "anatomy")
@@ -82,6 +98,7 @@ export function ExperienceGate({ review }: { review: boolean }) {
     return () => {
       disposed = true;
       host?.remove();
+      document.removeEventListener("vantere:graphics-owner", release);
       document.removeEventListener("noctis:explore", activate);
     };
   }, []);

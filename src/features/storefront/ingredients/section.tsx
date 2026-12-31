@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StorefrontSection } from "@/components/storefront/section";
 import { frames } from "@/features/cinematic/framing";
 import { byId } from "@/features/cinematic/registry";
@@ -25,9 +26,11 @@ const layers = [
 export function Ingredients({
   base,
   review,
+  experience,
 }: {
   base: string;
   review: boolean;
+  experience?: ReactNode;
 }) {
   const plates = layers.map(([, , , , id]) => {
     const plate = byId.get(id)!;
@@ -97,6 +100,7 @@ export function Ingredients({
           </article>
         ))}
       </LayerStudy>
+      {experience}
       <footer className="ingredient-end">
         <p className="sf-label">
           {collection.name} · {noctis.concentration}
