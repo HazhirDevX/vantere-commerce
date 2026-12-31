@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { Signature } from "./section";
+import type { Signature } from "./data";
 export const media = "/product-lab/media/";
 
 export function Photography({

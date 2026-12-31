@@ -7,7 +7,6 @@ import { destinations, lineupSizes } from "@/config/storefront-navigation";
 import { scenes } from "@/features/cinematic/scenes";
 import { Gift } from "./gift";
 import { ClosingReview } from "./review";
-import "./closing.css";
 
 const finale = scenes.find((scene) => scene.id === "S12")!;
 export function Closing({

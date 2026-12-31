@@ -1,3 +1,5 @@
+@import "../../features/storefront/closing/closing.css";
+
 .store main h2 {
   font:
     400 4.6vw/1.09 var(--display),

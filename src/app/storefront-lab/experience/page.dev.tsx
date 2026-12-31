@@ -5,7 +5,7 @@ import {
   IngredientsStudy,
 } from "@/features/universe/experiences";
 import { products, ingredients, gift } from "@/features/universe/editorial";
-import { discoveryProducts } from "@/features/storefront/discovery/section";
+import { discoveryProducts } from "@/features/storefront/discovery/data";
 import { Photography } from "@/features/storefront/discovery/photography";
 import "@/features/universe/universe.css";
 import { Study } from "../study";
