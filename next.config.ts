@@ -13,6 +13,21 @@ const policy = [
 ].join("; ");
 const config: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    "/3d-lab/universe/media/**": [
+      "./docs/3d/universe/models/*.glb",
+      "./docs/3d/universe/textures/*",
+    ],
+    "/3d-lab/media/**": [
+      "./docs/3d/assets/noctis-monolith.glb",
+      "./docs/products/references/views.svg",
+    ],
+    "/cinematic-lab/media/**": [
+      "./docs/cinematic/media/**/*.webp",
+      "./docs/products/photography/**/*.webp",
+    ],
+    "/product-lab/media/**": ["./docs/products/photography/**/*.webp"],
+  },
   pageExtensions: [
     ...(production ? [] : ["dev.tsx"]),
     "tsx",
