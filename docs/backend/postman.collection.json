@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "VANTERE protected catalog",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3155"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/v1/collections",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/collections"
+      }
+    },
+    {
+      "name": "GET /api/v1/collections/{slug}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/collections/les-ombres"
+      }
+    },
+    {
+      "name": "GET /api/v1/collections/{slug}/fragrances",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/collections/les-ombres/fragrances"
+      }
+    },
+    {
+      "name": "GET /api/v1/fragrances",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/fragrances"
+      }
+    },
+    {
+      "name": "GET /api/v1/fragrances/{slug}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/fragrances/noctis"
+      }
+    },
+    {
+      "name": "GET /api/v1/fragrances/{slug}/variants",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/fragrances/noctis/variants"
+      }
+    },
+    {
+      "name": "GET /api/v1/fragrances/{slug}/notes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/fragrances/noctis/notes"
+      }
+    },
+    {
+      "name": "GET /api/v1/variants/{sku}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/variants/VNT-NOC-100"
+      }
+    },
+    {
+      "name": "GET /api/v1/notes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/notes"
+      }
+    }
+  ]
+}

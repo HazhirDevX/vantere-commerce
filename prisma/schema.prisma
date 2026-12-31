@@ -1,0 +1,235 @@
+generator client {
+  provider   = "prisma-client"
+  output     = "../src/generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum NoteLayer {
+  TOP
+  HEART
+  BASE
+  PRIMARY
+}
+
+enum Edition {
+  Bottle
+  Travel
+}
+
+enum Currency {
+  USD
+}
+
+enum ModelKind {
+  BOTTLE
+  INGREDIENT
+  GIFT
+  COLLECTION
+}
+
+model Collection {
+  id          String            @id
+  slug        String            @unique
+  name        String
+  description String
+  sortOrder   Int               @unique
+  editorial   Json
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(3)
+  fragrances  Fragrance[]
+  assets      CollectionAsset[]
+  models      Model[]
+}
+
+model Fragrance {
+  id              String           @id
+  slug            String           @unique
+  name            String
+  collectionId    String
+  collection      Collection       @relation(fields: [collectionId], references: [id], onDelete: Restrict)
+  prefix          String
+  tagline         String
+  short           String
+  description     String
+  story           String
+  family          String
+  secondary       String
+  concentration   String
+  sortOrder       Int
+  characteristics Json
+  editorial       Json
+  createdAt       DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime         @updatedAt @db.Timestamptz(3)
+  variants        Variant[]
+  notes           FragranceNote[]
+  assets          FragranceAsset[]
+  models          Model[]
+
+  @@unique([collectionId, sortOrder])
+  @@unique([id, collectionId])
+}
+
+model Variant {
+  sku         String           @id
+  fragranceId String
+  fragrance   Fragrance        @relation(fields: [fragranceId], references: [id], onDelete: Restrict)
+  sizeMl      Int
+  edition     Edition
+  amount      Int
+  currency    Currency
+  active      Boolean          @default(true)
+  sortOrder   Int
+  createdAt   DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
+  assets      FragranceAsset[]
+
+  @@unique([fragranceId, sizeMl])
+  @@unique([fragranceId, sortOrder])
+  @@unique([sku, fragranceId])
+}
+
+model Note {
+  id          String          @id
+  slug        String          @unique
+  name        String
+  category    String
+  character   String
+  emotion     String
+  visual      String
+  color       String
+  role        String
+  description String
+  sortOrder   Int             @unique
+  fragrances  FragranceNote[]
+  models      ModelNote[]
+}
+
+model FragranceNote {
+  fragranceId String
+  noteId      String
+  layer       NoteLayer
+  position    Int
+  fragrance   Fragrance @relation(fields: [fragranceId], references: [id], onDelete: Restrict)
+  note        Note      @relation(fields: [noteId], references: [id], onDelete: Restrict)
+
+  @@id([fragranceId, layer, position])
+  @@unique([fragranceId, layer, noteId])
+  @@index([noteId])
+}
+
+model Asset {
+  id          String            @id
+  role        String
+  alt         String
+  description String
+  width       Int?
+  height      Int?
+  ratio       String?
+  version     Int               @default(1)
+  visibility  String
+  metadata    Json
+  sha256      String?           @db.Char(64)
+  fragrances  FragranceAsset[]
+  collections CollectionAsset[]
+  renditions  Rendition[]
+}
+
+model Rendition {
+  assetId  String
+  category String
+  file     String @unique
+  format   String
+  width    Int
+  height   Int
+  bytes    Int
+  sha256   String @db.Char(64)
+  asset    Asset  @relation(fields: [assetId], references: [id], onDelete: Restrict)
+
+  @@id([assetId, category])
+}
+
+model FragranceAsset {
+  fragranceId String
+  assetId     String
+  role        String
+  sortOrder   Int
+  variantSku  String?
+  fragrance   Fragrance @relation(fields: [fragranceId], references: [id], onDelete: Restrict)
+  asset       Asset     @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  variant     Variant?  @relation(fields: [variantSku, fragranceId], references: [sku, fragranceId], onDelete: Restrict)
+
+  @@id([fragranceId, assetId, role])
+  @@index([assetId])
+  @@index([variantSku, fragranceId])
+}
+
+model CollectionAsset {
+  collectionId String
+  assetId      String
+  role         String
+  sortOrder    Int
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Restrict)
+  asset        Asset      @relation(fields: [assetId], references: [id], onDelete: Restrict)
+
+  @@id([collectionId, assetId, role])
+  @@index([assetId])
+}
+
+model Model {
+  id           String      @id
+  fragranceId  String?
+  collectionId String?
+  kind         ModelKind
+  version      Int
+  capacityMl   Int?
+  units        String
+  file         String?
+  sha256       String?     @db.Char(64)
+  sourceId     String?
+  metadata     Json
+  fragrance    Fragrance?  @relation(fields: [fragranceId], references: [id], onDelete: Restrict)
+  collection   Collection? @relation(fields: [collectionId], references: [id], onDelete: Restrict)
+  source       Model?      @relation("ModelDerivatives", fields: [sourceId], references: [id], onDelete: Restrict)
+  derivatives  Model[]     @relation("ModelDerivatives")
+  materials    Material[]
+  notes        ModelNote[]
+
+  @@index([fragranceId, kind])
+  @@index([collectionId])
+  @@index([sourceId])
+}
+
+model Material {
+  modelId  String
+  id       String
+  role     String
+  version  Int
+  metadata Json
+  model    Model  @relation(fields: [modelId], references: [id], onDelete: Restrict)
+
+  @@id([modelId, id])
+}
+
+model ModelNote {
+  modelId  String
+  noteId   String
+  position Int
+  model    Model  @relation(fields: [modelId], references: [id], onDelete: Restrict)
+  note     Note   @relation(fields: [noteId], references: [id], onDelete: Restrict)
+
+  @@id([modelId, noteId])
+  @@unique([modelId, position])
+  @@index([noteId])
+}
+
+model CatalogImport {
+  checksum   String   @id @db.Char(64)
+  revision   String
+  importedAt DateTime @default(now()) @db.Timestamptz(3)
+  counts     Json
+  verified   Boolean
+}

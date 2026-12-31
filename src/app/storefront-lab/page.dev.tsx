@@ -13,6 +13,6 @@ export default async function Review({
   const review = query.review === "1";
   if (query.experience === "1")
     redirect(`/storefront-lab/experience${review ? "?review=1" : ""}`);
-  const { Study } = await import("./study");
-  return <Study review={review} />;
+  const { CatalogStudy } = await import("./catalog-study");
+  return <CatalogStudy review={review} />;
 }

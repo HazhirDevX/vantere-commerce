@@ -13,3 +13,4 @@ test-results/
 .DS_Store
 *.pem
 .pnpm-store/
+src/generated/prisma/

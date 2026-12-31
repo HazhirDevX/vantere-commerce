@@ -1,0 +1,53 @@
+# Phase 5 backend architecture
+
+The typed storefront catalog remains the verified import and recovery reference. Prisma 7.10.1 uses the PostgreSQL driver adapter with a small per-process connection pool on the Next.js Node runtime. The Coming Soon route renders without configuration or database calls.
+
+```text
+Checked-in TypeScript, images and GLB manifests
+        │ validate records, sizes and hashes
+        ▼
+Versioned Prisma migration → PostgreSQL ← explicit atomic catalog seed
+        │
+        ▼
+Repository selects → service contracts → private HTTP and review lab
+        │
+        └────────→ server-rendered fragrance discovery view
+```
+
+## Data dictionary
+
+| Model           | Key and purpose                                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Collection      | Stable ID, unique slug and order, public name and description, structured editorial fields                                 |
+| Fragrance       | Stable ID, unique slug, collection FK, ordered copy, concentrations and seven characteristic scores                        |
+| Variant         | Historical SKU as stable key, fragrance FK, exact nonnegative minor-unit USD amount, edition, supported size, active state |
+| Note            | Stable note ID and slug, descriptions and sensory metadata                                                                 |
+| FragranceNote   | Fragrance, layer and position key, note FK, unique note per layer, three positions, separate primary rank                  |
+| Asset           | Stable registry ID, editorial or campaign role, alt, dimensions, showcase classification and version                       |
+| Rendition       | Asset and responsive category key, unique file, dimensions, bytes and SHA-256                                              |
+| FragranceAsset  | Fragrance, asset and role key, optional same-fragrance SKU, order                                                          |
+| CollectionAsset | Collection, asset and role key, campaign order                                                                             |
+| Model           | Original bottle or scene, collection environment or classified runtime derivative with source FK                           |
+| Material        | Model and material reference key, role, version, texture references and checksums                                          |
+| ModelNote       | Ingredient scene and note mapping with ranked position                                                                     |
+| CatalogImport   | Snapshot checksum as key, catalog source revision, import time, counts and verification receipt                            |
+
+Prices and relationships live in typed columns. JSONB covers flexible editorial specifications, scene framing and render metadata. Media files remain in the existing registries. Migration SQL enforces check constraints and restrictive deletion. Unique and compound indexes match lookups and ordered joins. The variant association has a composite FK so an asset cannot be linked to a variant owned by another fragrance.
+
+## Import and parity
+
+Use `pnpm db:dry-run` before writes. It validates the canonical catalog, checks the asset registry and hashes every referenced rendition and original model. The initial seed acquires a transaction-level import lock, inserts only into an empty catalog, verifies the full snapshot and then records success. A repeat seed only checks parity and reports discrepancies. Application requests never run migration or seed commands.
+
+Set `DIRECT_URL` only on the operator machine or controlled migration runner. For hosted connections use verified TLS and a direct endpoint. Set only the read role's pooled `DATABASE_URL` for the runtime. At runtime `CATALOG_SOURCE=static` is the safe default. The database mode reads gallery presentation, primary notes, prices and photography server-side and visibly reports errors if the reader cannot serve its records. Existing cinematic, gift and 3D rendering assets keep their checked-in delivery logic.
+
+## Environments and recovery
+
+The dedicated Neon project is `vantere-commerce` with PostgreSQL 18 and database `vantere` in AWS US East. Production, development and preview have distinct branch endpoints. The isolated GitHub Actions job creates its own loopback PostgreSQL 18 service with disposable credentials. Local destructive constraint or rollback checks are restricted to the named loopback test database.
+
+Deploy with `pnpm db:migrate:deploy`, dry-run the import, apply the explicit seed, and run `pnpm db:parity`. Enable database reads only for the protected preview branch after parity and sign-out checks. Protect the runtime account with SELECT-only grants. Preserve the prior production revision `ff68e382dd2ac56143903e8ddfd26469db59f9a2` as the Phase 4.4 rollback. For an app-only incident switch the protected preview reader to static and redeploy. Restore database state from a verified snapshot or branch copy in isolation before changing a production pointer. Record elapsed time and parity evidence before completing recovery.
+
+References [Prisma 7 configuration](https://www.prisma.io/docs/orm/v7/reference/prisma-config-reference), [Neon connection pooling](https://neon.com/docs/connect/connection-pooling), [Neon TLS](https://neon.com/docs/connect/connect-securely), [Vercel environment scopes](https://vercel.com/docs/environment-variables/manage-across-environments).
+
+## Phase 6 readiness
+
+Stable collection slugs, fragrance slugs and SKUs support future catalog routes. Services expose approved integer prices and size availability. Product-facing routes must layer publishing, pagination, access policy and caching on these boundaries. Cart, checkout, payment, customer records and write APIs remain later work.

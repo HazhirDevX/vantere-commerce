@@ -85,3 +85,7 @@ Open the [Phase 3.4 collection review](docs/storefront/PHASE_3_4_REVIEW.md) for 
 Open the [Phase 3.3 anatomy review](docs/storefront/PHASE_3_3_REVIEW.md) for the eight NOCTIS components, material photographs and keyboard walkthrough.
 
 Open the [Phase 3.2 review](docs/storefront/PHASE_3_2_REVIEW.md) to see the NOCTIS opening, replay it and inspect the responsive poster.
+
+## Private database catalog
+
+See the [Phase 5 backend guide](docs/backend/PHASE_5_ARCHITECTURE.md) and [read-only API](docs/backend/API.md). The development default uses the checked-in catalog. An isolated PostgreSQL database can back the discovery gallery and [/backend-lab](http://127.0.0.1:3155/backend-lab).

@@ -8,3 +8,4 @@ test-results
 pnpm-lock.yaml
 public
 src/fonts
+src/generated/prisma/

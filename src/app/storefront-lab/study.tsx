@@ -13,6 +13,7 @@ import { byId } from "@/features/cinematic/registry";
 import { Inspector } from "./inspector";
 import { getMotionReviewStudies } from "@/features/cinematic/motion-review";
 import type { ReactNode } from "react";
+import type { Signature } from "@/features/storefront/discovery/data";
 import "./study.css";
 
 const base = "/cinematic-lab/media/";
@@ -37,6 +38,8 @@ export function Study({
   gallery,
   ingredientStudy,
   giftStudy,
+  signatures,
+  catalogSource,
 }: {
   review: boolean;
   stage?: ReactNode;
@@ -45,6 +48,8 @@ export function Study({
   gallery?: Record<string, ReactNode>;
   ingredientStudy?: ReactNode;
   giftStudy?: ReactNode;
+  signatures?: Signature[];
+  catalogSource?: "static" | "database";
 }) {
   return (
     <StorefrontShell
@@ -68,7 +73,13 @@ export function Study({
       />
       <AnatomySection base={base} experience={anatomy} />
       <Collections base={base} />
-      <Discovery base={base} review={review} experience={gallery} />
+      <Discovery
+        base={base}
+        review={review}
+        experience={gallery}
+        products={signatures}
+        catalogSource={catalogSource}
+      />
       <Ingredients base={base} review={review} experience={ingredientStudy} />
       <Closing base={base} review={review} giftExperience={giftStudy} />
     </StorefrontShell>

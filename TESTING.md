@@ -89,3 +89,9 @@ Run `pnpm test:studio discovery` for the price matrix, filters, keyboard, touch,
 ## Phase 4.2 verification
 
 Run `pnpm test:3d` and `pnpm test:studio:3d` for model, mechanical and browser isolation checks. The [Phase 4.2 review](docs/3d/PHASE_4_2_REVIEW.md) documents the separate Phase 4.1 performance decision, GPU testing and physical-device coverage. Retain all Lighthouse runs and distinguish the photographic storefront from interactive 3D measurements.
+
+## Phase 5 catalog verification
+
+Use Node 24 and PostgreSQL 18. Set DIRECT_URL to a direct migration connection and TEST_DATABASE_URL to the isolated loopback vantere_phase5_test database. Run pnpm db:generate, pnpm db:validate, pnpm db:dry-run, pnpm db:migrate:deploy, pnpm db:seed twice, pnpm db:parity, pnpm test:db and pnpm test:api. Use pnpm db:migrate:dev only in an isolated development environment with a disposable shadow database. Production build and public smoke tests do not require database access.
+
+For database-backed preview use the [backend architecture guide](docs/backend/PHASE_5_ARCHITECTURE.md). Public Coming Soon, protected database browsing, migration recovery and measured database timings are separate acceptance checks.

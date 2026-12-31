@@ -8,7 +8,7 @@ import { products, ingredients, gift } from "@/features/universe/editorial";
 import { discoveryProducts } from "@/features/storefront/discovery/data";
 import { Photography } from "@/features/storefront/discovery/photography";
 import "@/features/universe/universe.css";
-import { Study } from "../study";
+import { CatalogStudy } from "../catalog-study";
 import { AnatomyExperience, HeroEntry, HeroStage } from "../noctis-experience";
 
 export const metadata = {
@@ -24,7 +24,7 @@ export default async function Experience({
   if (process.env.NODE_ENV !== "development") notFound();
   const review = (await searchParams).review === "1";
   return (
-    <Study
+    <CatalogStudy
       review={review}
       stage={<HeroStage />}
       action={<HeroEntry />}

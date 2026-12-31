@@ -79,7 +79,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 
 ### Phase 5 — Database and Backend Architecture
 
-- **Status** Planned
+- **Status** Implemented. See the [backend architecture and environment gates](docs/backend/PHASE_5_ARCHITECTURE.md).
 - **Scope and features** Neon PostgreSQL, Prisma, database models, relationships, migrations, seed data, APIs, validation and business services.
 - **Objective** Create durable domain storage
 - **Dependencies** 0, 2

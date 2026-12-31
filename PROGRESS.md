@@ -41,3 +41,7 @@ GitHub and Vercel are connected. Future work introduces Neon and Prisma in Phase
 All 34 local unit, 84 production browser and 48 studio checks passed. All 420 WebPs decoded and 315 prior files matched their baseline Git objects.
 
 The c6497ee baseline passed 32 unit, 81 public and 39 studio checks. The extended suite checks the 140-frame archive, 420 derivatives, exact labels, all four collections, gesture navigation and production exclusion. See [the preliminary review](docs/products/photography/FOUR_COLLECTIONS_REVIEW.md) for remaining visual checks. Phase 2 remains open.
+
+## Phase 5 backend
+
+The [database architecture](docs/backend/PHASE_5_ARCHITECTURE.md) adds a normalized Prisma schema, reproducible import and parity checks, isolated CI and a private read-only catalog. Deployment and environment verification require separate evidence.

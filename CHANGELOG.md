@@ -86,3 +86,7 @@ Added four collections, twelve fictional identities, 41 notes, 60 priced variant
 ## Phase 2.4 · Les Ombres
 
 Approved Architectural Monolith, added 35 individually generated digital photographs and 105 optimized derivatives. Added full-screen review, zoom, thumbnail navigation, comparison grids and a development-only media handler. Preserved the launch artwork, product data and pricing.
+
+## Phase 5
+
+- Added a versioned PostgreSQL catalog schema, atomic verified import, private API and server-side discovery reader.

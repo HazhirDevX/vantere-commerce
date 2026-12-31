@@ -6,7 +6,7 @@ import { scenes } from "@/features/cinematic/scenes";
 import { catalog } from "@/features/products/catalog";
 import { lineupSizes } from "@/config/storefront-navigation";
 import type { ReactNode } from "react";
-import { discoveryProducts } from "./data";
+import { discoveryProducts, type Signature } from "./data";
 import { Gallery } from "./gallery";
 import "./discovery.css";
 
@@ -16,9 +16,13 @@ export function Discovery({
   base,
   review,
   experience,
+  products = discoveryProducts,
+  catalogSource,
 }: {
   base: string;
   review: boolean;
+  products?: Signature[];
+  catalogSource?: "static" | "database";
   experience?: Record<string, ReactNode>;
 }) {
   return (
@@ -39,8 +43,13 @@ export function Discovery({
           </a>
         </div>
       </div>
+      {catalogSource && (
+        <p className="sf-label" data-catalog-source={catalogSource}>
+          Catalog source � {catalogSource}
+        </p>
+      )}
       <Gallery
-        products={discoveryProducts}
+        products={products}
         experience={experience}
         review={review}
         groups={catalog.collections.map((c) => ({

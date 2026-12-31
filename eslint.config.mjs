@@ -6,6 +6,7 @@ import hooks from "eslint-plugin-react-hooks";
 export default defineConfig([
   globalIgnores([
     ".next/**",
+    "src/generated/prisma/**",
     "next-env.d.ts",
     "coverage/**",
     "test-results/**",
