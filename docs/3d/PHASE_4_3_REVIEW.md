@@ -26,6 +26,10 @@ The case is a campaign-based dimensional interpretation. It uses a fixed +Z hing
 
 Photographs load first. One active study owns the graphics view. Switching assets aborts previous requests, and the next photo stays visible until its model renders. Resource disposal covers mesh geometries, PBR materials, embedded textures, helpers and the reflection render target. The viewer uses demand-driven rendering, conservative mobile resolution and configurable transmission. Reduced motion disables orbit and makes case opening and closing immediate. Low, Balanced and High stay interactive. Static, unavailable graphics and rejected software rendering retain the approved photography.
 
+## Photographic startup
+
+The five isolated mobile runs on the optimized photographic route produced medians of Performance 95, Accessibility 100, Best Practices 100, largest contentful paint 2,224 ms, total blocking time 124 ms, and cumulative layout shift 0. The photographic bundle uses two initial stylesheets. The hero keeps responsive preloading and uses synchronous image decoding at the priority render. No optional Three.js, GLB, or 3D texture requests were observed before activation. The first series and recovery evidence are included in the review package.
+
 ## Reproduce and check
 
 Run these commands from the project root using Node 24 and the repository's pinned pnpm.
