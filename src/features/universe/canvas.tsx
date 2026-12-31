@@ -15,6 +15,7 @@ import {
   BoxHelper,
   Color,
   DataTexture,
+  DoubleSide,
   Fog,
   Group,
   LinearFilter,
@@ -117,6 +118,31 @@ function loadModel(asset: SceneAsset, signal: AbortSignal) {
       disposeModel(root);
       throw error;
     }
+  });
+}
+
+// The bottle sits against pale satin here. An alpha-blended glass presentation
+// avoids screen-space refraction sampling the interior walls at grazing angles.
+function prepareInstalledBottle(root: Group) {
+  root.traverse((mesh) => {
+    if (
+      !(mesh instanceof Mesh) ||
+      !(mesh.material instanceof MeshPhysicalMaterial)
+    )
+      return;
+    const material = mesh.material;
+    if (material.name !== "SmokeGlass" && material.name !== "OpticalGlass")
+      return;
+    const heel = material.name === "OpticalGlass";
+    material.color.set(heel ? "#b18260" : "#221316");
+    material.transmission = 0;
+    material.roughness = heel ? 0.13 : 0.19;
+    material.clearcoat = 0.6;
+    material.transparent = true;
+    material.opacity = heel ? 0.44 : 0.79;
+    material.depthWrite = false;
+    material.side = DoubleSide;
+    mesh.renderOrder = heel ? 3 : 2;
   });
 }
 
@@ -371,6 +397,7 @@ function Scene({
           onFailure(fallback);
           return;
         }
+        prepareInstalledBottle(items[1]);
         seat.add(items[1]);
         group.add(items[0]);
       } else group.add(...items);

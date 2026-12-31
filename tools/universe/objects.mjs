@@ -534,8 +534,8 @@ export function giftCase() {
       "Base",
       "Ivory cap cradle " + side,
       "IvorySatin",
-      [30, 29, 35],
-      [side * 39, 22.5, -43],
+      [28.4, 29, 30],
+      [side * 40, 22.5, -45],
     );
     block(
       "Base",
