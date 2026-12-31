@@ -1,3 +1,4 @@
+import { createServer } from "node:net";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { catalogResponse } from "@/server/catalog/http";
@@ -86,5 +87,39 @@ test("Invalid configuration and unreachable PostgreSQL yield sanitized service e
     } finally {
       await Promise.all(clients.map((client) => client.$disconnect()));
     }
+  }
+});
+
+test("A stalled PostgreSQL connection returns a safe 503", async () => {
+  const endpoint = createServer((socket) => {
+    socket.setTimeout(10000, () => socket.destroy());
+  });
+  await new Promise<void>((resolve) =>
+    endpoint.listen(0, "127.0.0.1", resolve),
+  );
+  const address = endpoint.address();
+  assert(address && typeof address !== "string");
+  const db = createDatabase(
+    "postgresql://isolated@127.0.0.1:" + address.port + "/vantere_phase5_test",
+  );
+  try {
+    const response = await catalogResponse(
+      new Request("http://localhost/api/v1/collections"),
+      ["collections"],
+      {
+        enabled: true,
+        getServices: async () => catalogServices(catalogRepository(db)),
+      },
+    );
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), {
+      error: {
+        code: "CATALOG_UNAVAILABLE",
+        message: "Catalog service is temporarily unavailable.",
+      },
+    });
+  } finally {
+    await db.$disconnect();
+    endpoint.close();
   }
 });
