@@ -118,11 +118,18 @@ test("one real Chromium canvas follows the scroll journey and reassembles exactl
     await page.locator(".atelier-stage").scrollIntoViewIfNeeded();
     const markers = page.locator(".atelier-hotspots button:visible");
     await expect(markers.first()).toBeVisible();
-    for (const marker of await markers.all()) {
-      const number = (await marker.innerText()).trim();
-      await expect(marker).toHaveAccessibleName(
-        new RegExp(`^${number} · Inspect `),
-      );
+    // Projected markers can change visibility while camera frames settle.
+    // Validate each marker's visible number and accessible label together.
+    const visibleMarkers = await markers.evaluateAll((buttons) =>
+      buttons.map((button) => ({
+        number: button.textContent?.trim(),
+        label: button.getAttribute("aria-label"),
+      })),
+    );
+    expect(visibleMarkers.length).toBeGreaterThan(0);
+    for (const { number, label } of visibleMarkers) {
+      expect(number).toMatch(/^\d{2}$/);
+      expect(label).toMatch(new RegExp(`^${number} · Inspect `));
     }
     await page.getByRole("button", { name: "Collapse", exact: true }).click();
     await expect(page.getByLabel("Assembly progress")).toHaveValue("0");
