@@ -40,6 +40,10 @@ Use `pnpm db:dry-run` before writes. It validates the canonical catalog, checks 
 
 Set `DIRECT_URL` only on the operator machine or controlled migration runner. For hosted connections use verified TLS and a direct endpoint. Set only the read role's pooled `DATABASE_URL` for the runtime. At runtime `CATALOG_SOURCE=static` is the safe default. The database mode reads gallery presentation, primary notes, prices and photography server-side and visibly reports errors if the reader cannot serve its records. Existing cinematic, gift and 3D rendering assets keep their checked-in delivery logic.
 
+## Gallery read performance
+
+The database-backed gallery uses Prisma's PostgreSQL relation join for its ordered catalog projection. The join returns the existing nested shape in one PostgreSQL statement, which reduces round trips on a remote connection. Prisma 7.10.1 exposes this as the `relationJoins` preview feature. Detailed product, variants and note APIs retain their existing query strategy. A database integration test checks that all prices and responsive photographic mappings survive the join.
+
 ## Environments and recovery
 
 The dedicated Neon project is `vantere-commerce` with PostgreSQL 18 and database `vantere` in AWS US East. Production, development and preview have distinct branch endpoints. The isolated GitHub Actions job creates its own loopback PostgreSQL 18 service with disposable credentials. Local destructive constraint or rollback checks are restricted to the named loopback test database.

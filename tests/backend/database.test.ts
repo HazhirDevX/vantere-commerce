@@ -63,6 +63,35 @@ test("The verified import contains every catalog relation and exact price", asyn
   );
 });
 
+test("Gallery join preserves the ordered catalog and photographic references", async () => {
+  const products = await repository.gallery();
+  assert.deepEqual(
+    products.map(({ id, variants }) => ({
+      id,
+      prices: variants.map(({ amount }) => amount),
+    })),
+    catalog.fragrances.map(({ id }) => ({
+      id,
+      prices: catalog.variants
+        .filter((variant) => variant.productId === id)
+        .map((variant) => variant.price.amount),
+    })),
+  );
+  for (const entry of products) {
+    assert.equal(entry.notes.length, 3);
+    for (const view of ["front", "angle", "macro", "packaging", "lifestyle"]) {
+      const photo = entry.assets.find(({ asset }) =>
+        asset.id.endsWith("-" + view),
+      );
+      assert(photo, entry.slug + " " + view);
+      assert.deepEqual(
+        photo.asset.renditions.map(({ category }) => category).sort(),
+        ["large", "medium", "thumb"],
+      );
+    }
+  }
+});
+
 test("Read services preserve identifiers, detailed relations and ordered notes", async () => {
   assert.equal(
     (await service.collections({ limit: 2, offset: 0 })).pagination.nextOffset,
