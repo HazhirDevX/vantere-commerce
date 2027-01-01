@@ -58,6 +58,7 @@ export function catalogRepository(db: PrismaClient) {
       }),
     fragrance: (where: FragranceSelector) =>
       db.fragrance.findUnique({
+        relationLoadStrategy: "query",
         where,
         select: {
           ...listing,
@@ -112,6 +113,7 @@ export function catalogRepository(db: PrismaClient) {
       }),
     variants: (slug: string) =>
       db.fragrance.findUnique({
+        relationLoadStrategy: "query",
         where: { slug },
         select: {
           variants: {
@@ -123,6 +125,7 @@ export function catalogRepository(db: PrismaClient) {
       }),
     pyramid: (slug: string) =>
       db.fragrance.findUnique({
+        relationLoadStrategy: "query",
         where: { slug },
         select: {
           notes: {
@@ -149,6 +152,7 @@ export function catalogRepository(db: PrismaClient) {
       }),
     gallery: () =>
       db.fragrance.findMany({
+        relationLoadStrategy: "join",
         orderBy: { sortOrder: "asc" },
         select: {
           ...listing,
