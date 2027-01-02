@@ -41,7 +41,6 @@ export function Study({
   giftStudy,
   databaseGallery,
   catalogSource,
-  inlinePortrait,
 }: {
   review: boolean;
   stage?: ReactNode;
@@ -52,7 +51,6 @@ export function Study({
   giftStudy?: ReactNode;
   databaseGallery?: ReactNode;
   catalogSource?: "static" | "database";
-  inlinePortrait?: string;
 }) {
   return (
     <StorefrontShell
@@ -71,10 +69,8 @@ export function Study({
         base={base}
         collection={destinations.collections.href}
         portraitSrcSet={
-          inlinePortrait ??
-          (photographicPreviewEnabled() ? openingPortraitSrcSet : undefined)
+          photographicPreviewEnabled() ? openingPortraitSrcSet : undefined
         }
-        portraitPreload={!inlinePortrait}
         discovery="#anatomy"
         stage={stage}
         action={action}
