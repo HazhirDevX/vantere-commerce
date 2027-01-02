@@ -87,6 +87,7 @@ Numbers under dependencies refer to phases. Releases require acceptance of every
 - **Deliverables** Schema, seed and service contracts
 - **Acceptance** Clean environment migrates and seeds reproducibly
 - **Tests** Foreign keys, rollback rehearsal and service integration
+- **Performance verification** [Gallery streaming and freshness](docs/backend/PHASE_5_ARCHITECTURE.md#gallery-streaming-and-freshness).
 
 ### Phase 6 — Product Catalog and Discovery
 

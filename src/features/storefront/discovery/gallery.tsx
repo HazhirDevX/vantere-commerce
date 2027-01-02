@@ -9,11 +9,13 @@ export function Gallery({
   groups,
   review,
   experience,
+  ownAnchor = true,
 }: {
   products: Signature[];
   groups: { slug: string; title: string }[];
   review: boolean;
   experience?: Record<string, ReactNode>;
+  ownAnchor?: boolean;
 }) {
   const [filter, setFilter] = useState("");
   const [selected, select] = useState<Signature>();
@@ -32,7 +34,11 @@ export function Gallery({
     dialog.current!.scrollTop = 0;
   }
   return (
-    <div id="signatures" tabIndex={-1} data-still={still}>
+    <div
+      id={ownAnchor ? "signatures" : undefined}
+      tabIndex={ownAnchor ? -1 : undefined}
+      data-still={still}
+    >
       {review && (
         <div className="bench" id="signature-review">
           <label>

@@ -90,3 +90,5 @@ Approved Architectural Monolith, added 35 individually generated digital photogr
 ## Phase 5
 
 - Added a versioned PostgreSQL catalog schema, atomic verified import, private API and server-side discovery reader.
+
+- Stream the database gallery below the photographic shell and coalesce catalog refreshes in a short-lived cache.

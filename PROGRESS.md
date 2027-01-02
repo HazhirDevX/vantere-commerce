@@ -45,3 +45,5 @@ The c6497ee baseline passed 32 unit, 81 public and 39 studio checks. The extende
 ## Phase 5 backend
 
 The [database architecture](docs/backend/PHASE_5_ARCHITECTURE.md) adds a normalized Prisma schema, reproducible import and parity checks, isolated CI and a private read-only catalog. Deployment and environment verification require separate evidence.
+
+The Phase 5 database reader streams beneath the gallery and caches successful projections for sixty seconds. Hosted database access and mobile performance are verified independently.

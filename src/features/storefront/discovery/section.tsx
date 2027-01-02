@@ -18,12 +18,14 @@ export function Discovery({
   experience,
   products = discoveryProducts,
   catalogSource,
+  databaseGallery,
 }: {
   base: string;
   review: boolean;
   products?: Signature[];
   catalogSource?: "static" | "database";
   experience?: Record<string, ReactNode>;
+  databaseGallery?: ReactNode;
 }) {
   return (
     <StorefrontSection id="fragrances" label={scene.title} surface="dark">
@@ -48,16 +50,39 @@ export function Discovery({
           Catalog source � {catalogSource}
         </p>
       )}
-      <Gallery
-        products={products}
-        experience={experience}
-        review={review}
-        groups={catalog.collections.map((c) => ({
-          slug: c.slug,
-          title: scenes.find((s) => s.collectionId === c.id && s.order >= 4)!
-            .title,
-        }))}
-      />
+      {databaseGallery ?? (
+        <DiscoveryGallery
+          products={products}
+          experience={experience}
+          review={review}
+        />
+      )}
     </StorefrontSection>
+  );
+}
+
+export function DiscoveryGallery({
+  products,
+  experience,
+  review,
+  ownAnchor = true,
+}: {
+  products: Signature[];
+  experience?: Record<string, ReactNode>;
+  review: boolean;
+  ownAnchor?: boolean;
+}) {
+  return (
+    <Gallery
+      products={products}
+      experience={experience}
+      review={review}
+      ownAnchor={ownAnchor}
+      groups={catalog.collections.map((c) => ({
+        slug: c.slug,
+        title: scenes.find((s) => s.collectionId === c.id && s.order >= 4)!
+          .title,
+      }))}
+    />
   );
 }

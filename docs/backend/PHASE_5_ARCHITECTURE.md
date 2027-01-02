@@ -44,6 +44,12 @@ Set `DIRECT_URL` only on the operator machine or controlled migration runner. Fo
 
 The database-backed gallery uses Prisma's PostgreSQL relation join for its ordered catalog projection. The join returns the existing nested shape in one PostgreSQL statement, which reduces round trips on a remote connection. Prisma 7.10.1 exposes this as the `relationJoins` preview feature. Detailed product, variants and note APIs retain their existing query strategy. A database integration test checks that all prices and responsive photographic mappings survive the join.
 
+## Gallery streaming and freshness
+
+The original gallery query blocked the photographic shell because the route awaited the catalog before rendering. The database reader now resolves under a Suspense boundary inside discovery. Navigation, responsive hero preload, and the independent editorial content can flush while PostgreSQL is pending. The gallery keeps its fragment target in the shell. Browsers with JavaScript disabled can follow the complete server-rendered gallery link. A failed read leaves the photography and navigation available and offers a retry.
+
+A successful catalog projection lives for sixty seconds in a process-local cache tied to that deployment's fixed database configuration. Static rendering and API reads bypass it. Concurrent misses share one pending query. A failed refresh cannot serve expired data. Authorised review can bypass the cache with `?review=1&catalog=fresh`. A new instance starts empty. After an approved import, wait for expiry or redeploy the protected preview to clear all process-local snapshots. Any future checkout must validate prices directly against the authoritative database.
+
 ## Environments and recovery
 
 The dedicated Neon project is `vantere-commerce` with PostgreSQL 18 and database `vantere` in AWS US East. Production, development and preview have distinct branch endpoints. The isolated GitHub Actions job creates its own loopback PostgreSQL 18 service with disposable credentials. Local destructive constraint or rollback checks are restricted to the named loopback test database.
