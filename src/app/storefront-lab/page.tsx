@@ -8,7 +8,11 @@ export const metadata = {
 export default async function Review({
   searchParams,
 }: {
-  searchParams: Promise<{ review?: string; experience?: string }>;
+  searchParams: Promise<{
+    review?: string;
+    experience?: string;
+    catalog?: string;
+  }>;
 }) {
   if (
     process.env.VERCEL_ENV !== "preview" ||
@@ -20,5 +24,5 @@ export default async function Review({
   if (query.experience === "1")
     redirect(`/storefront-lab/experience${review ? "?review=1" : ""}`);
   const { CatalogStudy } = await import("./catalog-study");
-  return <CatalogStudy review={review} />;
+  return <CatalogStudy review={review} catalogMode={query.catalog} />;
 }
