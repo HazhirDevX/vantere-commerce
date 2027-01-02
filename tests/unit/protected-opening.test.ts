@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   openingPortraits,
   openingPortraitSrcSet,
+  prefersInlineOpeningPortrait,
 } from "@/features/cinematic/opening-delivery";
 import { photographicPreviewEnabled } from "@/server/catalog/photographic-preview";
 
@@ -33,6 +34,17 @@ describe("protected opening delivery", () => {
         CATALOG_SOURCE: "static",
       }),
     ).toBe(false);
+  });
+
+  it("uses the in-document candidate for mobile devices only", () => {
+    expect(prefersInlineOpeningPortrait("?1", null)).toBe(true);
+    expect(prefersInlineOpeningPortrait("?0", "Apple Mobile Safari")).toBe(
+      false,
+    );
+    expect(prefersInlineOpeningPortrait(null, "Apple Mobile Safari")).toBe(
+      true,
+    );
+    expect(prefersInlineOpeningPortrait(null, "Chromium desktop")).toBe(false);
   });
 
   it("selects each versioned derivative only once", () => {

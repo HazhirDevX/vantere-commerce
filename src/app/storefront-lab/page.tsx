@@ -1,3 +1,6 @@
+import { headers } from "next/headers";
+import { prefersInlineOpeningPortrait } from "@/features/cinematic/opening-delivery";
+import { inlineOpeningPortrait } from "@/server/catalog/inline-portrait";
 import { photographicPreviewEnabled } from "@/server/catalog/photographic-preview";
 import { notFound, redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
@@ -21,5 +24,18 @@ export default async function Review({
   if (query.experience === "1")
     redirect(`/storefront-lab/experience${review ? "?review=1" : ""}`);
   const { CatalogStudy } = await import("./catalog-study");
-  return <CatalogStudy review={review} catalogMode={query.catalog} />;
+  const requestHeaders = await headers();
+  const inlinePortrait = prefersInlineOpeningPortrait(
+    requestHeaders.get("sec-ch-ua-mobile"),
+    requestHeaders.get("user-agent"),
+  )
+    ? inlineOpeningPortrait()
+    : undefined;
+  return (
+    <CatalogStudy
+      review={review}
+      catalogMode={query.catalog}
+      inlinePortrait={inlinePortrait}
+    />
+  );
 }

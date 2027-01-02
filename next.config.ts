@@ -14,6 +14,9 @@ const policy = [
 const config: NextConfig = {
   poweredByHeader: false,
   outputFileTracingIncludes: {
+    "/storefront-lab": [
+      "./docs/cinematic/delivery/noctis-v1/noctis-portrait-760.avif",
+    ],
     "/3d-lab/universe/media/**": [
       "./docs/3d/universe/models/*.glb",
       "./docs/3d/universe/runtime/*.glb",
