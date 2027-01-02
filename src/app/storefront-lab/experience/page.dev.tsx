@@ -19,13 +19,16 @@ export const metadata = {
 export default async function Experience({
   searchParams,
 }: {
-  searchParams: Promise<{ review?: string }>;
+  searchParams: Promise<{ review?: string; catalog?: string }>;
 }) {
   if (process.env.NODE_ENV !== "development") notFound();
-  const review = (await searchParams).review === "1";
+  const query = await searchParams;
+  const review = query.review === "1";
   return (
     <CatalogStudy
       review={review}
+      catalogMode={query.catalog}
+      experience
       stage={<HeroStage />}
       action={<HeroEntry />}
       anatomy={<AnatomyExperience review={review} />}

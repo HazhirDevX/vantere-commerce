@@ -1,3 +1,4 @@
+import { createCatalogCache } from "@/server/catalog/catalog-cache";
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
@@ -223,4 +224,30 @@ test("Query timing observations for this local PostgreSQL instance", async (cont
       label + " warm median ms " + times.sort((a, b) => a - b)[3].toFixed(2),
     );
   }
+});
+
+test("Catalog cache refreshes changed database values after expiry on a rolled-back fixture", async () => {
+  const rollback = new Error("rollback fixture");
+  await assert.rejects(
+    db.$transaction(async (tx) => {
+      let clock = 0;
+      const where = { sku: "VNT-NOC-100" };
+      const load = () =>
+        tx.variant.findUniqueOrThrow({ where, select: { amount: true } });
+      const cached = createCatalogCache(load, 60_000, () => clock);
+      assert.equal((await cached.read()).value.amount, 24500);
+      await tx.variant.update({ where, data: { amount: 25000 } });
+      assert.equal((await cached.read()).value.amount, 24500);
+      assert.equal((await load()).amount, 25000);
+      clock += 60_000;
+      assert.equal((await cached.read()).value.amount, 25000);
+      throw rollback;
+    }),
+    (error) => error === rollback,
+  );
+  assert.equal(
+    (await db.variant.findUniqueOrThrow({ where: { sku: "VNT-NOC-100" } }))
+      .amount,
+    24500,
+  );
 });

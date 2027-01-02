@@ -321,17 +321,21 @@ html:has(.scent-dialog[open]) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #signatures[data-still="false"]
+  :is(#signatures[data-still="false"], #signatures [data-still="false"])
     :is(.shelf li, .scent-dialog[open], .scent-copy output) {
     animation: signature-in 0.35s ease-out;
   }
-  #signatures[data-still="false"] .shelf img {
+  :is(#signatures[data-still="false"], #signatures [data-still="false"])
+    .shelf
+    img {
     transition: filter 0.45s;
   }
   .shelf summary:hover img {
     filter: brightness(1.09);
   }
-  #signatures[data-still="false"] .scent-stage img {
+  :is(#signatures[data-still="false"], #signatures [data-still="false"])
+    .scent-stage
+    img {
     transition: opacity 0.32s ease;
   }
 }
@@ -402,4 +406,8 @@ html:has(.scent-dialog[open]) {
   .scent-bar {
     column-gap: 0.65rem;
   }
+}
+.scent-catalog-notice {
+  min-block-size: 12rem;
+  padding: 2rem 0;
 }
