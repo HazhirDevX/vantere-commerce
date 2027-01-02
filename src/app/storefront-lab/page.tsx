@@ -1,3 +1,4 @@
+import { photographicPreviewEnabled } from "@/server/catalog/photographic-preview";
 import { notFound, redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 
@@ -14,11 +15,7 @@ export default async function Review({
     catalog?: string;
   }>;
 }) {
-  if (
-    process.env.VERCEL_ENV !== "preview" ||
-    process.env.VERCEL_GIT_COMMIT_REF !== "phase-5-backend-owner-preview"
-  )
-    notFound();
+  if (!photographicPreviewEnabled()) notFound();
   const query = await searchParams;
   const review = query.review === "1";
   if (query.experience === "1")

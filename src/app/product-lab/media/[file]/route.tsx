@@ -1,3 +1,4 @@
+import { photographicPreviewEnabled } from "@/server/catalog/photographic-preview";
 import { join } from "node:path";
 import { allPhotography } from "@/features/products/data/all-photography";
 import { readFile } from "node:fs/promises";
@@ -13,11 +14,7 @@ export async function GET(
   { params }: { params: Promise<{ file: string }> },
 ) {
   const path = paths.get((await params).file);
-  if (
-    process.env.VERCEL_ENV !== "preview" ||
-    process.env.VERCEL_GIT_COMMIT_REF !== "phase-5-backend-owner-preview" ||
-    !path
-  )
+  if (!photographicPreviewEnabled() || !path)
     return new Response(null, { status: 404 });
   try {
     return new Response(

@@ -1,14 +1,11 @@
+import { photographicPreviewEnabled } from "@/server/catalog/photographic-preview";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ file: string }> },
 ) {
-  if (
-    process.env.VERCEL_ENV !== "preview" ||
-    process.env.VERCEL_GIT_COMMIT_REF !== "phase-5-backend-owner-preview"
-  )
-    return new Response(null, { status: 404 });
+  if (!photographicPreviewEnabled()) return new Response(null, { status: 404 });
   const { media } = await import("@/features/cinematic/registry");
   const path = media.get((await params).file);
   if (!path) return new Response(null, { status: 404 });
