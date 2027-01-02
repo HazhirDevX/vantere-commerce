@@ -50,6 +50,14 @@ The original gallery query blocked the photographic shell because the route awai
 
 A successful catalog projection lives for sixty seconds in a process-local cache tied to that deployment's fixed database configuration. Static rendering and API reads bypass it. Concurrent misses share one pending query. A failed refresh cannot serve expired data. Authorised review can bypass the cache with `?review=1&catalog=fresh`. A new instance starts empty. After an approved import, wait for expiry or redeploy the protected preview to clear all process-local snapshots. Any future checkout must validate prices directly against the authoritative database.
 
+## Protected storefront delivery
+
+The matched hosted control uses the `phase-5-hosted-static-control` branch in the existing Vercel project. It explicitly selects the static catalog, has no database runtime credential and uses the same application revision and Vercel Authentication as the owner preview. The owner preview still selects PostgreSQL. Both storefront documents render on demand so the comparison isolates the catalog reader. The canonical public deployment still serves Coming Soon.
+
+The protected previews prerender four AVIF renditions of the approved NOCTIS portrait under `/cinematic-lab/opening/v1/`. The portrait source and preload share the same candidate list and sizes. The browser uses the existing WebP if it cannot decode AVIF. Landscape retains the approved WebP. The route is limited to the two protected preview branches and responds with a private cache policy. The rendering path serves the portrait from Vercel's delivery edge and keeps the historic image library intact.
+
+The delivery study traced the document, protected media and gallery independently. Vercel functions run in `iad1` and Neon runs in AWS US East. Serving the portrait at the edge removes its separate regional function request. Embedding the image in the document increased HTML transfer and worsened hosted LCP in the pilot, so that experiment was reverted. Review the final matched traces before advancing the hosted mobile gate.
+
 ## Environments and recovery
 
 The dedicated Neon project is `vantere-commerce` with PostgreSQL 18 and database `vantere` in AWS US East. Production, development and preview have distinct branch endpoints. The isolated GitHub Actions job creates its own loopback PostgreSQL 18 service with disposable credentials. Local destructive constraint or rollback checks are restricted to the named loopback test database.

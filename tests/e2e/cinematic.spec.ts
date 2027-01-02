@@ -16,6 +16,7 @@ test("private cinematic routes and assets stay out of production", async ({
     "cinematic-lab",
     "cinematic-lab/media/campaign-01-large.webp",
     "cinematic-lab/media/noctis-01-front-thumb.webp",
+    "cinematic-lab/opening/v1/noctis-portrait-760.avif",
     "docs/cinematic/media/campaign-01-medium.webp",
     "product-lab",
     "design-system",

@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 5 — Protected hosted delivery
+
+Added a matched static control for the protected Vercel preview. The protected storefront serves versioned NOCTIS portrait derivatives from the Vercel edge. The public test suite checks that the derivative remains unavailable from the canonical site.
+
 ## Phase 4.4
 
 - Refine page suspension, viewer restoration and adaptive quality.
