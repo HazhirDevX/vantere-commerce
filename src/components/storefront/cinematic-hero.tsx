@@ -13,12 +13,14 @@ export function CinematicHero({
   discovery,
   stage,
   action,
+  portraitSrcSet,
 }: {
   base: string;
   collection: string;
   discovery?: string;
   stage?: ReactNode;
   action?: ReactNode;
+  portraitSrcSet?: string;
 }) {
   const product = catalog.fragrances.find((p) => p.id === hero.productId);
   if (!product) throw Error("Missing flagship fragrance");
@@ -33,6 +35,7 @@ export function CinematicHero({
       base={base}
       sizes="(max-height: 39rem) and (max-aspect-ratio: 4/5) min(100vw, 44svh), (max-aspect-ratio: 4/5) and (min-width: 40rem) min(100vw, 50svh), (max-aspect-ratio: 4/5) min(100vw, 53svh), min(100vw, 154rem)"
       priority
+      portraitSrcSet={portraitSrcSet}
       stage={
         <>
           <HeroLight

@@ -42,6 +42,7 @@ type Campaign = {
   margin?: string;
   decorative?: boolean;
   sizes?: string;
+  portraitSrcSet?: string;
 };
 const portrait = "(max-aspect-ratio: 4/5)";
 export function CampaignImage({
@@ -51,6 +52,7 @@ export function CampaignImage({
   margin,
   decorative = false,
   sizes = "100vw",
+  portraitSrcSet,
 }: Campaign) {
   const source = (id: string) => {
     const plate = byId.get(id);
@@ -67,6 +69,16 @@ export function CampaignImage({
   } as CSSProperties;
   const picture = (
     <picture style={style}>
+      {portraitSrcSet && (
+        <source
+          media={portrait}
+          type="image/avif"
+          srcSet={portraitSrcSet}
+          sizes={sizes}
+          width={tall.width}
+          height={tall.height}
+        />
+      )}
       <source
         media={portrait}
         srcSet={tall.srcSet}
@@ -88,7 +100,8 @@ export function CampaignImage({
         rel="preload"
         as="image"
         media={portrait}
-        imageSrcSet={tall.srcSet}
+        type={portraitSrcSet ? "image/avif" : undefined}
+        imageSrcSet={portraitSrcSet ?? tall.srcSet}
         imageSizes={sizes}
         fetchPriority="high"
       />
@@ -118,6 +131,7 @@ export function CinematicFrame({
   priority,
   decorative,
   sizes,
+  portraitSrcSet,
   layout = "bleed",
   stage,
   caption,
@@ -144,6 +158,7 @@ export function CinematicFrame({
             base={base}
             priority={priority}
             decorative={decorative}
+            portraitSrcSet={portraitSrcSet}
             sizes={
               sizes ??
               (layout === "split" || layout === "reverse"

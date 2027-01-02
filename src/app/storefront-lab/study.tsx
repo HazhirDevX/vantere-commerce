@@ -1,3 +1,5 @@
+import { openingPortraitSrcSet } from "@/features/cinematic/opening-delivery";
+import { photographicPreviewEnabled } from "@/server/catalog/photographic-preview";
 import { Closing } from "@/features/storefront/closing/section";
 import { Discovery } from "@/features/storefront/discovery/section";
 import { AnatomySection } from "@/features/storefront/anatomy/section";
@@ -66,6 +68,9 @@ export function Study({
       <CinematicHero
         base={base}
         collection={destinations.collections.href}
+        portraitSrcSet={
+          photographicPreviewEnabled() ? openingPortraitSrcSet : undefined
+        }
         discovery="#anatomy"
         stage={stage}
         action={action}
